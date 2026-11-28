@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 
 namespace Broiler.Native.Linux.OpenGL;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=9489E2
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; CS=10; CL=1; Fingerprint=9489E2
 // Hairs-Falsified-If: ChooseConfig differs from EGLBoolean eglChooseConfig(EGLDisplay dpy, const EGLint *attrib_list, EGLConfig *configs, EGLint config_size, EGLint *num_config) in EGL/egl.h
 // Hairs-Human:        PENDING
 public static partial class LinuxEglNative
@@ -49,85 +49,85 @@ public static partial class LinuxEglNative
     public const int EGL_OPENGL_API = 0x30A2;
     public const int EGL_CONTEXT_OPENGL_CORE_PROFILE_BIT = 0x00000001;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BD56B4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=BD56B4
     // Hairs-Falsified-If: differs from EGLDisplay eglGetDisplay(EGLNativeDisplayType display_id) in EGL/egl.h
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglGetDisplay")]
     public static partial IntPtr GetDisplay(IntPtr displayId);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=89B711
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=10; CL=1; Fingerprint=89B711
     // Hairs-Falsified-If: differs from EGLBoolean eglInitialize(EGLDisplay dpy, EGLint *major, EGLint *minor) in EGL/egl.h
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglInitialize")]
     public static partial int Initialize(IntPtr display, out int major, out int minor);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C32377
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=C32377
     // Hairs-Falsified-If: differs from EGLBoolean eglTerminate(EGLDisplay dpy) in EGL/egl.h
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglTerminate")]
     public static partial int Terminate(IntPtr display);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7F31B4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=7F31B4
     // Hairs-Falsified-If: differs from EGLBoolean eglBindAPI(EGLenum api) in EGL/egl.h
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglBindAPI")]
     public static partial int BindApi(int api);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=7A0D75
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=7A0D75
     // Hairs-Falsified-If: differs from EGLBoolean eglChooseConfig(EGLDisplay dpy, const EGLint *attrib_list, EGLConfig *configs, EGLint config_size, EGLint *num_config) in EGL/egl.h, or configSize is larger than the length of configs
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglChooseConfig")]
     public static partial int ChooseConfig(IntPtr display, int[] attribList, IntPtr[] configs, int configSize, out int numConfig);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=9110AD
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=9110AD
     // Hairs-Falsified-If: differs from EGLContext eglCreateContext(EGLDisplay dpy, EGLConfig config, EGLContext share_context, const EGLint *attrib_list) in EGL/egl.h, or attribList does not end in EGL_NONE
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglCreateContext")]
     public static partial IntPtr CreateContext(IntPtr display, IntPtr config, IntPtr shareContext, int[] attribList);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CEE9B9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=CEE9B9
     // Hairs-Falsified-If: differs from EGLBoolean eglDestroyContext(EGLDisplay dpy, EGLContext ctx) in EGL/egl.h
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglDestroyContext")]
     public static partial int DestroyContext(IntPtr display, IntPtr context);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=E5C06E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; CS=10; CL=1; Fingerprint=E5C06E
     // Hairs-Falsified-If: differs from EGLSurface eglCreatePbufferSurface(EGLDisplay dpy, EGLConfig config, const EGLint *attrib_list) in EGL/egl.h, or attribList does not end in EGL_NONE
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglCreatePbufferSurface")]
     public static partial IntPtr CreatePbufferSurface(IntPtr display, IntPtr config, int[] attribList);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=26BB95
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; CS=10; CL=1; Fingerprint=26BB95
     // Hairs-Falsified-If: differs from EGLSurface eglCreateWindowSurface(EGLDisplay dpy, EGLConfig config, EGLNativeWindowType win, const EGLint *attrib_list) in EGL/egl.h, or attribList does not end in EGL_NONE
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglCreateWindowSurface")]
     public static partial IntPtr CreateWindowSurface(IntPtr display, IntPtr config, IntPtr nativeWindow, int[] attribList);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=645A11
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=645A11
     // Hairs-Falsified-If: differs from EGLBoolean eglDestroySurface(EGLDisplay dpy, EGLSurface surface) in EGL/egl.h
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglDestroySurface")]
     public static partial int DestroySurface(IntPtr display, IntPtr surface);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B3981D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=B3981D
     // Hairs-Falsified-If: differs from EGLBoolean eglMakeCurrent(EGLDisplay dpy, EGLSurface draw, EGLSurface read, EGLContext ctx) in EGL/egl.h
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglMakeCurrent")]
     public static partial int MakeCurrent(IntPtr display, IntPtr draw, IntPtr read, IntPtr context);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=BE06C5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=10; CL=1; Fingerprint=BE06C5
     // Hairs-Falsified-If: differs from EGLBoolean eglSwapBuffers(EGLDisplay dpy, EGLSurface surface) in EGL/egl.h
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglSwapBuffers")]
     public static partial int SwapBuffers(IntPtr display, IntPtr surface);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7C4EE1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=7C4EE1
     // Hairs-Falsified-If: differs from EGLint eglGetError(void) in EGL/egl.h
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglGetError")]
     public static partial int GetError();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=774421
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=774421
     // Hairs-Falsified-If: differs from __eglMustCastToProperFunctionPointerType eglGetProcAddress(const char *procname) in EGL/egl.h, or procName reaches it as other than a NUL-terminated 8-bit string
     // Hairs-Human:        PENDING
     [LibraryImport("libEGL.so.1", EntryPoint = "eglGetProcAddress")]

@@ -22,7 +22,7 @@ using System.Text;
 
 namespace Broiler.Native.Linux.Vulkan;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=E46435
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=E46435
 // Hairs-Falsified-If: an import here differs from its prototype in vulkan/vulkan_core.h, where VkInstance, VkPhysicalDevice, VkDevice and VkQueue are pointer handles, VkResult is an enum, and counts, versions and indices are uint32_t
 // Hairs-Human:        PENDING
 public static partial class LinuxVulkanNative
@@ -37,7 +37,7 @@ public static partial class LinuxVulkanNative
 
     public const uint VK_QUEUE_GRAPHICS_BIT = 0x00000001;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=29F334
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=29F334
     // Hairs-Human:        PENDING
     public static uint MakeApiVersion(uint variant, int major, int minor, int patch)
     {
@@ -53,7 +53,7 @@ public static partial class LinuxVulkanNative
         return (variant << 29) | ((uint)major << 22) | ((uint)minor << 12) | (uint)patch;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=06A932
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=06A932
     // Hairs-Falsified-If: a Vulkan 1.0 loader that does not export vkEnumerateInstanceVersion makes the method throw instead of returning version 1.0.0
     // Hairs-Human:        PENDING
     public static uint GetSupportedInstanceVersion()
@@ -70,7 +70,7 @@ public static partial class LinuxVulkanNative
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1B627A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=1B627A
     // Hairs-Falsified-If: a negative VkResult such as VK_ERROR_INITIALIZATION_FAILED (-3) returns without throwing, so the caller goes on to use the out handle of a failed call
     // Hairs-Human:        PENDING
     public static void ThrowIfFailed(int result, string operation)
@@ -81,7 +81,7 @@ public static partial class LinuxVulkanNative
         throw new LinuxVulkanException($"{operation} failed with Vulkan result {ResultName(result)} ({result}).");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=BD02CB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=10; CL=1; Fingerprint=BD02CB
     // Hairs-Human:        PENDING
     public static string FormatApiVersion(uint version)
     {
@@ -91,7 +91,7 @@ public static partial class LinuxVulkanNative
         return $"{major}.{minor}.{patch}";
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=1AD6E2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=1AD6E2
     // Hairs-Falsified-If: the 256-byte deviceName copy starts at an offset other than 20 of VkPhysicalDeviceProperties, so the reported name includes deviceType bytes or runs into pipelineCacheUUID
     // Hairs-Human:        PENDING
     public static LinuxVulkanDeviceInfo GetPhysicalDeviceInfo(IntPtr physicalDevice)
@@ -135,35 +135,35 @@ public static partial class LinuxVulkanNative
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=205D93
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=205D93
     // Hairs-Falsified-If: differs from VkResult vkEnumerateInstanceVersion(uint32_t* pApiVersion) in vulkan/vulkan_core.h
     // Hairs-Human:        PENDING
     [LibraryImport("libvulkan.so.1", EntryPoint = "vkEnumerateInstanceVersion")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     private static partial int EnumerateInstanceVersion(out uint apiVersion);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=5CE6EF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=5CE6EF
     // Hairs-Falsified-If: differs from VkResult vkCreateInstance(const VkInstanceCreateInfo* pCreateInfo, const VkAllocationCallbacks* pAllocator, VkInstance* pInstance) in vulkan/vulkan_core.h, or the VkInstanceCreateInfo passed by ref is not the 64 bytes that header lays out on 64-bit
     // Hairs-Human:        PENDING
     [LibraryImport("libvulkan.so.1", EntryPoint = "vkCreateInstance")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial int CreateInstance(ref VkInstanceCreateInfo createInfo, IntPtr allocator, out IntPtr instance);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=98A399
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=10; CL=1; Fingerprint=98A399
     // Hairs-Falsified-If: differs from void vkDestroyInstance(VkInstance instance, const VkAllocationCallbacks* pAllocator) in vulkan/vulkan_core.h
     // Hairs-Human:        PENDING
     [LibraryImport("libvulkan.so.1", EntryPoint = "vkDestroyInstance")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial void DestroyInstance(IntPtr instance, IntPtr allocator);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=0003C3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=10; CL=1; Fingerprint=0003C3
     // Hairs-Falsified-If: physicalDeviceCount is larger than physicalDevices.Length on entry to VkResult vkEnumeratePhysicalDevices(VkInstance instance, uint32_t* pPhysicalDeviceCount, VkPhysicalDevice* pPhysicalDevices) in vulkan/vulkan_core.h, which writes up to that many pointer-sized handles
     // Hairs-Human:        PENDING
     [LibraryImport("libvulkan.so.1", EntryPoint = "vkEnumeratePhysicalDevices")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial int EnumeratePhysicalDevices(IntPtr instance, ref uint physicalDeviceCount, [Out] IntPtr[]? physicalDevices);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=8B21E9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=10; CL=1; Fingerprint=8B21E9
     // Hairs-Falsified-If: queueFamilyPropertyCount is larger than queueFamilyProperties.Length on entry to void vkGetPhysicalDeviceQueueFamilyProperties(VkPhysicalDevice physicalDevice, uint32_t* pQueueFamilyPropertyCount, VkQueueFamilyProperties* pQueueFamilyProperties) in vulkan/vulkan_core.h, which writes up to that many 24-byte entries
     // Hairs-Human:        PENDING
     [LibraryImport("libvulkan.so.1", EntryPoint = "vkGetPhysicalDeviceQueueFamilyProperties")]
@@ -171,42 +171,42 @@ public static partial class LinuxVulkanNative
     public static partial void GetPhysicalDeviceQueueFamilyProperties(IntPtr physicalDevice, ref uint queueFamilyPropertyCount,
         [Out] VkQueueFamilyProperties[]? queueFamilyProperties);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=89BCFE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=89BCFE
     // Hairs-Falsified-If: the buffer passed as properties is smaller than 824 bytes, the 64-bit size of the VkPhysicalDeviceProperties that void vkGetPhysicalDeviceProperties(VkPhysicalDevice physicalDevice, VkPhysicalDeviceProperties* pProperties) in vulkan/vulkan_core.h writes
     // Hairs-Human:        PENDING
     [LibraryImport("libvulkan.so.1", EntryPoint = "vkGetPhysicalDeviceProperties")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     private static partial void GetPhysicalDeviceProperties(IntPtr physicalDevice, IntPtr properties);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=59040F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=59040F
     // Hairs-Falsified-If: differs from VkResult vkCreateDevice(VkPhysicalDevice physicalDevice, const VkDeviceCreateInfo* pCreateInfo, const VkAllocationCallbacks* pAllocator, VkDevice* pDevice) in vulkan/vulkan_core.h, or the VkDeviceCreateInfo passed by ref is not the 72 bytes that header lays out on 64-bit
     // Hairs-Human:        PENDING
     [LibraryImport("libvulkan.so.1", EntryPoint = "vkCreateDevice")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial int CreateDevice(IntPtr physicalDevice, ref VkDeviceCreateInfo createInfo, IntPtr allocator, out IntPtr device);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=19195C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=10; CL=1; Fingerprint=19195C
     // Hairs-Falsified-If: differs from void vkDestroyDevice(VkDevice device, const VkAllocationCallbacks* pAllocator) in vulkan/vulkan_core.h
     // Hairs-Human:        PENDING
     [LibraryImport("libvulkan.so.1", EntryPoint = "vkDestroyDevice")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial void DestroyDevice(IntPtr device, IntPtr allocator);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=933A0D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=933A0D
     // Hairs-Falsified-If: differs from void vkGetDeviceQueue(VkDevice device, uint32_t queueFamilyIndex, uint32_t queueIndex, VkQueue* pQueue) in vulkan/vulkan_core.h
     // Hairs-Human:        PENDING
     [LibraryImport("libvulkan.so.1", EntryPoint = "vkGetDeviceQueue")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial void GetDeviceQueue(IntPtr device, uint queueFamilyIndex, uint queueIndex, out IntPtr queue);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=3C80E2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=3C80E2
     // Hairs-Falsified-If: differs from VkResult vkDeviceWaitIdle(VkDevice device) in vulkan/vulkan_core.h
     // Hairs-Human:        PENDING
     [LibraryImport("libvulkan.so.1", EntryPoint = "vkDeviceWaitIdle")]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial int DeviceWaitIdle(IntPtr device);
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; Fingerprint=2B62F4
+    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=2B62F4
     // Hairs-Falsified-If: Marshal.SizeOf is not 48 on 64-bit, the size of VkApplicationInfo in vulkan/vulkan_core.h, or ApiVersion is not at offset 44
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -221,7 +221,7 @@ public static partial class LinuxVulkanNative
         public uint ApiVersion;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; Fingerprint=D473E7
+    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=D473E7
     // Hairs-Falsified-If: Marshal.SizeOf is not 64 on 64-bit, the size of VkInstanceCreateInfo in vulkan/vulkan_core.h, or PpEnabledExtensionNames is not at offset 56
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -237,7 +237,7 @@ public static partial class LinuxVulkanNative
         public IntPtr PpEnabledExtensionNames;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; Fingerprint=3020AD
+    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=3020AD
     // Hairs-Falsified-If: Marshal.SizeOf is not 40 on 64-bit, the size of VkDeviceQueueCreateInfo in vulkan/vulkan_core.h, or PQueuePriorities is not at offset 32
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -251,7 +251,7 @@ public static partial class LinuxVulkanNative
         public IntPtr PQueuePriorities;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; Fingerprint=CADF59
+    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=CADF59
     // Hairs-Falsified-If: Marshal.SizeOf is not 72 on 64-bit, the size of VkDeviceCreateInfo in vulkan/vulkan_core.h, or PEnabledFeatures is not at offset 64
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -269,7 +269,7 @@ public static partial class LinuxVulkanNative
         public IntPtr PEnabledFeatures;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; Fingerprint=243E73
+    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=243E73
     // Hairs-Falsified-If: Marshal.SizeOf is not 24, the size of VkQueueFamilyProperties in vulkan/vulkan_core.h, or MinImageTransferGranularity is not at offset 12
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -281,7 +281,7 @@ public static partial class LinuxVulkanNative
         public VkExtent3D MinImageTransferGranularity;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; Fingerprint=BD2FAE
+    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=BD2FAE
     // Hairs-Falsified-If: Marshal.SizeOf is not 12, the size of VkExtent3D in vulkan/vulkan_core.h with its uint32_t width, height and depth
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -292,7 +292,7 @@ public static partial class LinuxVulkanNative
         public uint Depth;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4F3114
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=4F3114
     // Hairs-Human:        PENDING
     private static string ResultName(int result) =>
         result switch
@@ -321,13 +321,13 @@ public static partial class LinuxVulkanNative
             _ => "UNKNOWN",
         };
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=B56DE7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=B56DE7
     // Hairs-Falsified-If: the value is read at the buffer plus offset times four rather than plus offset, so vendorId at offset 8 is taken from byte 32
     // Hairs-Human:        PENDING
     private static uint ReadUInt32(IntPtr buffer, int offset) =>
         unchecked((uint)Marshal.ReadInt32(buffer, offset));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CDA262
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=CDA262
     // Hairs-Human:        PENDING
     private static string FormatPhysicalDeviceType(uint deviceType) =>
         deviceType switch

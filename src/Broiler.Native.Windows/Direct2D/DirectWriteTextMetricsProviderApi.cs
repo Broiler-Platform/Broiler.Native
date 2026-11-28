@@ -20,20 +20,20 @@ using System.Runtime.InteropServices;
 
 namespace Broiler.Native.Windows.Direct2D;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=E4A9A2
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; CS=9; CL=2; Fingerprint=E4A9A2
 // Hairs-Falsified-If: CreateTextLayoutProc is not slot 18 of IDWriteFactory, HRESULT CreateTextLayout(WCHAR const* string, UINT32 stringLength, IDWriteTextFormat* textFormat, FLOAT maxWidth, FLOAT maxHeight, IDWriteTextLayout** textLayout) in dwrite.h, whose string is UTF-16 and stringLength counts its WCHARs
 // Hairs-Human:        PENDING
 public static class DirectWriteTextMetricsProviderApi
 {
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=671FA2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; CS=9; CL=2; Fingerprint=671FA2
     // Hairs-Falsified-If: CreateTextLayoutProc is not slot 18 of IDWriteFactory, HRESULT CreateTextLayout(WCHAR const* string, UINT32 stringLength, IDWriteTextFormat* textFormat, FLOAT maxWidth, FLOAT maxHeight, IDWriteTextLayout** textLayout) in dwrite.h, whose string is UTF-16 and stringLength counts its WCHARs
     // Hairs-Human:        PENDING
     [UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet = CharSet.Unicode)]
     public delegate int CreateTextLayoutProc(IntPtr self, [MarshalAs(UnmanagedType.LPWStr)] string text, uint textLength,
         IntPtr textFormat, float maxWidth, float maxHeight, out IntPtr textLayout);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=ED31D6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; CS=9; CL=2; Fingerprint=ED31D6
     // Hairs-Falsified-If: GetMetricsProc is not slot 60 of IDWriteTextLayout, HRESULT GetMetrics(DWRITE_TEXT_METRICS* textMetrics) in dwrite.h, whose DWRITE_TEXT_METRICS is 36 bytes with lineCount at offset 32
     // Hairs-Human:        PENDING
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]

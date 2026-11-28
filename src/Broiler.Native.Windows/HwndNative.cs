@@ -19,12 +19,12 @@ using System.Runtime.InteropServices;
 
 namespace Broiler.Native.Windows;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=EDAB60
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=EDAB60
 // Hairs-Falsified-If: its IsWindow import differs from BOOL IsWindow(HWND hWnd) in winuser.h
 // Hairs-Human:        PENDING
 public static partial class HwndNative
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=EF9423
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=EF9423
     // Hairs-Falsified-If: differs from BOOL IsWindow(HWND hWnd) in winuser.h, with the result marshalled as a 4-byte BOOL
     // Hairs-Human:        PENDING
     [LibraryImport("user32.dll")]

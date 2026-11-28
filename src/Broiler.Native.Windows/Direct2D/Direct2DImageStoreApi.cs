@@ -20,12 +20,12 @@ using System.Runtime.InteropServices;
 
 namespace Broiler.Native.Windows.Direct2D;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=7; Fingerprint=BF5EB3
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=7; CS=9; CL=2; Fingerprint=BF5EB3
 // Hairs-Falsified-If: CreateBitmapProc, the one delegate here, is not slot 4 of ID2D1RenderTarget, HRESULT CreateBitmap(D2D1_SIZE_U size, CONST void *srcData, UINT32 pitch, CONST D2D1_BITMAP_PROPERTIES *bitmapProperties, ID2D1Bitmap **bitmap) in d2d1.h, which reads size.height rows pitch bytes apart from srcData
 // Hairs-Human:        PENDING
 public static class Direct2DImageStoreApi
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=7; Fingerprint=B276F6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=7; CS=9; CL=2; Fingerprint=B276F6
     // Hairs-Falsified-If: CreateBitmapProc is not slot 4 of ID2D1RenderTarget, HRESULT CreateBitmap(D2D1_SIZE_U size, CONST void *srcData, UINT32 pitch, CONST D2D1_BITMAP_PROPERTIES *bitmapProperties, ID2D1Bitmap **bitmap) in d2d1.h, which reads size.height rows pitch bytes apart from srcData
     // Hairs-Human:        PENDING
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]

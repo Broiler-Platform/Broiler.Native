@@ -19,15 +19,15 @@ using System;
 
 namespace Broiler.Native.Linux.OpenGL;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3783A6
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=3783A6
 // Hairs-Human:        MaiRat; Fingerprint=3783A6
 public sealed class LinuxOpenGlException : InvalidOperationException
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=17299A
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=17299A
     // Hairs-Human:        MaiRat; Fingerprint=17299A
     public LinuxOpenGlException(string message) : base(message) { }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=0F8965
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=0F8965
     // Hairs-Human:        MaiRat; Fingerprint=0F8965
     public LinuxOpenGlException(string message, Exception innerException) : base(message, innerException) { }
 }

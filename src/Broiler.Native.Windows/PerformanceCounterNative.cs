@@ -19,19 +19,19 @@ using System.Runtime.InteropServices;
 
 namespace Broiler.Native.Windows;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=641D5D
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=641D5D
 // Hairs-Falsified-If: either import differs from BOOL QueryPerformanceCounter(LARGE_INTEGER* lpPerformanceCount) or BOOL QueryPerformanceFrequency(LARGE_INTEGER* lpFrequency) in profileapi.h
 // Hairs-Human:        PENDING
 public static partial class PerformanceCounterNative
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F43BED
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=F43BED
     // Hairs-Falsified-If: differs from BOOL QueryPerformanceCounter(LARGE_INTEGER* lpPerformanceCount) in profileapi.h, the 8-byte LARGE_INTEGER passed as an out pointer
     // Hairs-Human:        PENDING
     [LibraryImport("kernel32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool QueryPerformanceCounter(out long performanceCount);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=96C697
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=96C697
     // Hairs-Falsified-If: differs from BOOL QueryPerformanceFrequency(LARGE_INTEGER* lpFrequency) in profileapi.h, the 8-byte LARGE_INTEGER passed as an out pointer
     // Hairs-Human:        PENDING
     [LibraryImport("kernel32.dll")]

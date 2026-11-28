@@ -17,11 +17,11 @@
 
 namespace Broiler.Native.Linux.Vulkan;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=844002
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=10; CL=1; Fingerprint=844002
 // Hairs-Human:        MaiRat; Fingerprint=844002
 public sealed record LinuxVulkanDeviceInfo(string Name, string DeviceType, string ApiVersion, string DriverVersion, uint VendorId, uint DeviceId)
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=7DD4B0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=10; CL=1; Fingerprint=7DD4B0
     // Hairs-Human:        MaiRat; Fingerprint=7DD4B0
     public string ToDiagnosticString() =>
         $"Vulkan device={Name}; type={DeviceType}; api={ApiVersion}; driver={DriverVersion}; vendor=0x{VendorId:X4}; device=0x{DeviceId:X4}.";

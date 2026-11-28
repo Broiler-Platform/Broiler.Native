@@ -21,12 +21,12 @@ using System.Runtime.InteropServices;
 namespace Broiler.Native;
 
 /// <summary>Probes native library availability without retaining a loaded handle.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=82A0F5
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=8; CL=3; Fingerprint=82A0F5
 // Hairs-Falsified-If: a probe through IsAvailable leaves a library the process had not loaded before still mapped after the call returns, true or false
 // Hairs-Human:        MaiRat; Fingerprint=82A0F5
 public static class NativeLibraryProbe
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A7B31A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=8; CL=3; Fingerprint=A7B31A
     // Hairs-Falsified-If: the success path returns true without passing the TryLoad handle to NativeLibrary.Free, so a library the process had not loaded stays mapped
     // Hairs-Human:        MaiRat; Fingerprint=A7B31A
     public static bool IsAvailable(string libraryName)

@@ -25,7 +25,7 @@ namespace Broiler.Native.Windows.Direct2D;
 /// The structures mirror the native D2D1 layout so they can be passed blittably to COM methods once
 /// the vtable call sites are filled in.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=5336C0
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=5336C0
 // Hairs-Falsified-If: a structure here is not laid out as in d2d1.h and d2d1_1.h, for example D2D1_MAPPED_RECT without Bits at offset 8 on x64, so the readback after Map copies Pitch times height bytes from a pointer that is not the mapped bitmap
 // Hairs-Human:        PENDING
 public static class D2DNative
@@ -249,7 +249,7 @@ public static class D2DNative
 
     // ---- Value structures ------------------------------------------------------------------------
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; Fingerprint=9B8A78
+    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=9B8A78
     // Hairs-Falsified-If: Marshal.SizeOf is not 8 or Height is not at offset 4, the layout of D2D_SIZE_U { UINT32 width; UINT32 height; } in dcommon.h that d2d1.h names D2D1_SIZE_U
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -259,7 +259,7 @@ public static class D2DNative
         public uint Height;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; Fingerprint=A8FA51
+    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=A8FA51
     // Hairs-Falsified-If: Marshal.SizeOf is not 16 on 64-bit or Bits is not at offset 8, the layout of D2D1_MAPPED_RECT { UINT32 pitch; BYTE *bits; } in d2d1_1.h
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -270,7 +270,7 @@ public static class D2DNative
     }
 
     /// <summary>A DXGI format paired with how its alpha channel is interpreted.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; Fingerprint=89F880
+    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=89F880
     // Hairs-Falsified-If: Marshal.SizeOf is not 8 or AlphaMode is not at offset 4, the layout of D2D1_PIXEL_FORMAT { DXGI_FORMAT format; D2D1_ALPHA_MODE alphaMode; } in dcommon.h
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -280,7 +280,7 @@ public static class D2DNative
         public D2D1_ALPHA_MODE AlphaMode;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; Fingerprint=D33E87
+    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=D33E87
     // Hairs-Falsified-If: Marshal.SizeOf is not 16 or DpiX is not at offset 8, the layout of D2D1_BITMAP_PROPERTIES { D2D1_PIXEL_FORMAT pixelFormat; FLOAT dpiX; FLOAT dpiY; } in d2d1.h
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -291,7 +291,7 @@ public static class D2DNative
         public float DpiY;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; Fingerprint=651843
+    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=651843
     // Hairs-Falsified-If: Marshal.SizeOf is not 32 on 64-bit or ColorContext is not at offset 24, the layout of D2D1_BITMAP_PROPERTIES1 { D2D1_PIXEL_FORMAT pixelFormat; FLOAT dpiX; FLOAT dpiY; D2D1_BITMAP_OPTIONS bitmapOptions; ID2D1ColorContext *colorContext; } in d2d1_1.h
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -305,7 +305,7 @@ public static class D2DNative
     }
 
     /// <summary>Direct2D uses 32-bit floats and premultiplied colors at the GPU level.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=20006A
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=10; CL=1; Fingerprint=20006A
     // Hairs-Falsified-If: Marshal.SizeOf is not 16 or R, G, B and A are not at offsets 0, 4, 8 and 12, the layout of D3DCOLORVALUE { float r; float g; float b; float a; } in dxgitype.h that d2dbasetypes.h names D2D_COLOR_F
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -317,7 +317,7 @@ public static class D2DNative
         public float A;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; Fingerprint=FDCA31
+    // Hairs-AI:           Origin=AI; IP=None; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=FDCA31
     // Hairs-Falsified-If: Marshal.SizeOf is not 8 or Y is not at offset 4, the layout of D2D_POINT_2F { FLOAT x; FLOAT y; } in dcommon.h that d2d1.h names D2D1_POINT_2F
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -327,7 +327,7 @@ public static class D2DNative
         public float Y;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=5A4C8B
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=10; CL=1; Fingerprint=5A4C8B
     // Hairs-Falsified-If: Marshal.SizeOf is not 16 or Left, Top, Right and Bottom are not at offsets 0, 4, 8 and 12, the layout of D2D_RECT_F { FLOAT left; FLOAT top; FLOAT right; FLOAT bottom; } in dcommon.h
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -339,7 +339,7 @@ public static class D2DNative
         public float Bottom;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=B27539
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=10; CL=1; Fingerprint=B27539
     // Hairs-Falsified-If: Marshal.SizeOf is not 24 or RadiusX is not at offset 16, the layout of D2D1_ROUNDED_RECT { D2D1_RECT_F rect; FLOAT radiusX; FLOAT radiusY; } in d2d1.h
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -351,7 +351,7 @@ public static class D2DNative
     }
 
     /// <summary>Direct2D's 3x2 transform (row-major, translation in the last row).</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=440448
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=10; CL=1; Fingerprint=440448
     // Hairs-Falsified-If: Marshal.SizeOf is not 24 or M11, M12, M21, M22, Dx and Dy are not at offsets 0 to 20 in steps of 4, the m11, m12, m21, m22, dx, dy order of D2D_MATRIX_3X2_F in dcommon.h
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -365,13 +365,13 @@ public static class D2DNative
         public float Dy;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=F3DA9B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=10; CL=1; Fingerprint=F3DA9B
     // Hairs-Falsified-If: differs from slot 4 of ID2D1Device, HRESULT CreateDeviceContext(D2D1_DEVICE_CONTEXT_OPTIONS options, ID2D1DeviceContext **deviceContext) in d2d1_1.h, with this as the explicit first argument
     // Hairs-Human:        PENDING
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]
     public delegate int CreateDeviceContextProc(IntPtr self, D2DNative.D2D1_DEVICE_CONTEXT_OPTIONS options, out IntPtr deviceContext);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=307319
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=307319
     // Hairs-Falsified-If: differs from slot 74 of ID2D1DeviceContext, void SetTarget(ID2D1Image *image) in d2d1_1.h, with this as the explicit first argument
     // Hairs-Human:        PENDING
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]

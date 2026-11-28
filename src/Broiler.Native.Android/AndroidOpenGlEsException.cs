@@ -20,15 +20,15 @@ using System;
 namespace Broiler.Native.Android;
 
 /// <summary>An EGL or OpenGL ES operation failed.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3D13C8
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=3D13C8
 // Hairs-Human:        MaiRat; Fingerprint=3D13C8
 public sealed class AndroidOpenGlEsException : InvalidOperationException
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=AECDA5
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=AECDA5
     // Hairs-Human:        MaiRat; Fingerprint=AECDA5
     public AndroidOpenGlEsException(string message) : base(message) { }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=3A5B77
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=3A5B77
     // Hairs-Human:        MaiRat; Fingerprint=3A5B77
     public AndroidOpenGlEsException(string message, Exception innerException) : base(message, innerException) { }
 }

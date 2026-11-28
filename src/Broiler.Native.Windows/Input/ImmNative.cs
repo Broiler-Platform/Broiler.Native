@@ -3,15 +3,15 @@
 //
 // HAIRS Code Assurance
 // --------------------
-// Relevant units:   4
-// Annotated:        4/4
-// Exempt:           7
-// Human-reviewed:   0/4
+// Relevant units:   12
+// Annotated:        12/12
+// Exempt:           13
+// Human-reviewed:   0/12
 // IP risk:          Low
 // Security risk:    Low
 // Criteria:         0/0
 // Resource impact:  0/10 max
-// Unverified:       4
+// Unverified:       12
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 
 namespace Broiler.Native.Windows.Input;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=65F446
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=65F446
 // Hairs-Human:        PENDING
 public static partial class ImmNative
 {
@@ -37,6 +37,8 @@ public static partial class ImmNative
     public const uint CFS_FORCE_POSITION = 0x0020;
     public const uint IACE_DEFAULT = 0x0010;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=7B707C
+    // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
     public struct COMPOSITIONFORM
     {
@@ -45,44 +47,58 @@ public static partial class ImmNative
         public WindowNative.RECT RcArea;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D5F6DB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=D5F6DB
     // Hairs-Human:        PENDING
     [LibraryImport("imm32.dll")]
     public static partial IntPtr ImmGetContext(IntPtr hWnd);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FFAE87
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=FFAE87
     // Hairs-Human:        PENDING
     [LibraryImport("imm32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool ImmReleaseContext(IntPtr hWnd, IntPtr hImc);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E0ED61
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=E0ED61
     // Hairs-Human:        PENDING
     [LibraryImport("imm32.dll", EntryPoint = "ImmGetCompositionStringW")]
     public static partial int ImmGetCompositionString(IntPtr hImc, uint dwIndex, IntPtr lpBuf, uint dwBufLen);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=ABD253
+    // Hairs-Human:        PENDING
     [LibraryImport("imm32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool ImmSetCompositionWindow(IntPtr hImc, ref COMPOSITIONFORM lpCompForm);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=231B37
+    // Hairs-Human:        PENDING
     [LibraryImport("imm32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool ImmGetCompositionWindow(IntPtr hImc, out COMPOSITIONFORM lpCompForm);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=ABFCF8
+    // Hairs-Human:        PENDING
     [LibraryImport("imm32.dll")]
     public static partial IntPtr ImmCreateContext();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=BA1E42
+    // Hairs-Human:        PENDING
     [LibraryImport("imm32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool ImmDestroyContext(IntPtr hImc);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=C357F0
+    // Hairs-Human:        PENDING
     [LibraryImport("imm32.dll")]
     public static partial IntPtr ImmAssociateContext(IntPtr hWnd, IntPtr hImc);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=202FF9
+    // Hairs-Human:        PENDING
     [LibraryImport("imm32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool ImmAssociateContextEx(IntPtr hWnd, IntPtr hImc, uint dwFlags);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=804BD1
+    // Hairs-Human:        PENDING
     [LibraryImport("imm32.dll")]
     public static partial IntPtr ImmGetDefaultIMEWnd(IntPtr hWnd);
 }

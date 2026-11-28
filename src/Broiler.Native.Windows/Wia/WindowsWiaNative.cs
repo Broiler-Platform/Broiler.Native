@@ -26,7 +26,7 @@ namespace Broiler.Native.Windows.Wia;
 /// Windows Image Acquisition (WIA 2.0) COM identifiers, property constants, format GUIDs, and
 /// error codes from wiadef.h and wia_lh.h.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=None; Resources=0; Fingerprint=95E902
+// Hairs-AI:           Origin=AI; IP=Low; Security=None; Resources=0; CS=10; CL=1; Fingerprint=95E902
 // Hairs-Human:        PENDING
 public static partial class WindowsWiaNative
 {
@@ -146,7 +146,7 @@ public static partial class WindowsWiaNative
 }
 
 /// <summary>The propidl.h PROPSPEC: a kind selector (PRSPEC_LPWSTR or PRSPEC_PROPID) and a pointer-sized union.</summary>
-// Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=34C8C1
+// Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=10; CL=1; Fingerprint=34C8C1
 // Hairs-Falsified-If: Marshal.SizeOf of PropSpec is not 16 on 64-bit and 8 on 32-bit, or Marshal.OffsetOf Value is not 8 on 64-bit, the layout of PROPSPEC (ULONG ulKind; union { PROPID propid; LPOLESTR lpwstr; }) in propidl.h
 // Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Sequential)]
@@ -155,7 +155,7 @@ public struct PropSpec
     public uint Kind;
     public IntPtr Value;
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=CE9863
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=CE9863
     // Hairs-Human:        PENDING
     public static PropSpec FromPropertyId(uint propertyId) => new()
     {
@@ -165,7 +165,7 @@ public struct PropSpec
 }
 
 /// <summary>The wia_lh.h WiaTransferParams structure passed to IWiaTransferCallback.TransferCallback.</summary>
-// Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=C30E29
+// Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=10; CL=1; Fingerprint=C30E29
 // Hairs-Falsified-If: Marshal.SizeOf of WiaTransferParams is not 24, or Marshal.OffsetOf TransferredBytes and ErrorStatus are not 8 and 16, the layout of WiaTransferParams (LONG lMessage, LONG lPercentComplete, ULONGLONG ulTransferredBytes, HRESULT hrErrorStatus) in wia_lh.h
 // Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Sequential)]
@@ -178,20 +178,20 @@ public struct WiaTransferParams
 }
 
 /// <summary>WIA 2.0 device manager contract (IWiaDevMgr2 in wia_lh.h).</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=5CE227
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=5CE227
 // Hairs-Falsified-If: its vtable is not the IWiaDevMgr2 order of wia_lh.h, EnumDeviceInfo at slot 3 and CreateDevice at slot 4
 // Hairs-Human:        PENDING
 [GeneratedComInterface(StringMarshalling = StringMarshalling.Utf16)]
 [Guid("79C07CF1-CBDD-41EE-8EC3-F00080CADA7A")]
 public partial interface IWiaDevMgr2
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4CDAE7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=4CDAE7
     // Hairs-Falsified-If: is not slot 3 of IWiaDevMgr2, HRESULT EnumDeviceInfo(LONG lFlags, IEnumWIA_DEV_INFO **ppIEnum) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int EnumDeviceInfo(int flags, out IEnumWIA_DEV_INFO enumDevInfo);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=25B59C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=25B59C
     // Hairs-Falsified-If: is not slot 4 of IWiaDevMgr2, HRESULT CreateDevice(LONG lFlags, BSTR bstrDeviceID, IWiaItem2 **ppWiaItem2Root) in wia_lh.h, or deviceId is not marshalled as a BSTR
     // Hairs-Human:        PENDING
     [PreserveSig]
@@ -199,38 +199,38 @@ public partial interface IWiaDevMgr2
 }
 
 /// <summary>WIA device info enumerator contract (IEnumWIA_DEV_INFO in wia_lh.h).</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F753D5
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=F753D5
 // Hairs-Falsified-If: its vtable is not the IEnumWIA_DEV_INFO order of wia_lh.h, Next at slot 3 through GetCount at slot 7
 // Hairs-Human:        PENDING
 [GeneratedComInterface]
 [Guid("5E38B83C-8CF1-11D1-BF92-0060081ED811")]
 public partial interface IEnumWIA_DEV_INFO
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=0BA763
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=10; CL=1; Fingerprint=0BA763
     // Hairs-Falsified-If: is not slot 3 of IEnumWIA_DEV_INFO, HRESULT Next(ULONG celt, IWiaPropertyStorage **rgelt, ULONG *pceltFetched) in wia_lh.h, whose single-element call writes one IWiaPropertyStorage pointer that the caller must wrap and release
     // Hairs-Human:        PENDING
     [PreserveSig]
     int Next(uint count, out IntPtr propertyStorage, out uint fetched);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7524B9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=7524B9
     // Hairs-Falsified-If: is not slot 4 of IEnumWIA_DEV_INFO, HRESULT Skip(ULONG celt) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int Skip(uint count);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C17181
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=C17181
     // Hairs-Falsified-If: is not slot 5 of IEnumWIA_DEV_INFO, HRESULT Reset(void) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int Reset();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=687FC7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=687FC7
     // Hairs-Falsified-If: is not slot 6 of IEnumWIA_DEV_INFO, HRESULT Clone(IEnumWIA_DEV_INFO **ppIEnum) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int Clone(out IEnumWIA_DEV_INFO cloned);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9DEF9C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=9DEF9C
     // Hairs-Falsified-If: is not slot 7 of IEnumWIA_DEV_INFO, HRESULT GetCount(ULONG *celt) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
@@ -238,20 +238,20 @@ public partial interface IEnumWIA_DEV_INFO
 }
 
 /// <summary>WIA property storage contract (IWiaPropertyStorage in wia_lh.h).</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=2F30E1
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=2F30E1
 // Hairs-Falsified-If: its vtable is not the IWiaPropertyStorage order of wia_lh.h, ReadMultiple at slot 3 and WriteMultiple at slot 4
 // Hairs-Human:        PENDING
 [GeneratedComInterface]
 [Guid("98B5E8A0-29CC-491A-AAC0-E6DB4FDCCEB6")]
 public partial interface IWiaPropertyStorage
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=83E799
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=83E799
     // Hairs-Falsified-If: is not slot 3 of IWiaPropertyStorage, HRESULT ReadMultiple(ULONG cpspec, const PROPSPEC rgpspec[], PROPVARIANT rgpropvar[]) in wia_lh.h, or specs and values do not address cpspec contiguous PropSpec and PropVariant elements
     // Hairs-Human:        PENDING
     [PreserveSig]
     int ReadMultiple(uint count, IntPtr specs, IntPtr values);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=7491FB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=10; CL=1; Fingerprint=7491FB
     // Hairs-Falsified-If: is not slot 4 of IWiaPropertyStorage, HRESULT WriteMultiple(ULONG cpspec, const PROPSPEC rgpspec[], const PROPVARIANT rgpropvar[], PROPID propidNameFirst) in wia_lh.h, or specs and values do not address cpspec contiguous PropSpec and PropVariant elements
     // Hairs-Human:        PENDING
     [PreserveSig]
@@ -259,44 +259,44 @@ public partial interface IWiaPropertyStorage
 }
 
 /// <summary>WIA 2.0 item tree node contract (IWiaItem2 in wia_lh.h).</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=C93097
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=C93097
 // Hairs-Falsified-If: its vtable is not the IWiaItem2 order of wia_lh.h, CreateChildItem at slot 3 through GetItemType at slot 8
 // Hairs-Human:        PENDING
 [GeneratedComInterface]
 [Guid("6CBA0075-1287-407D-9B77-CF0E030435CC")]
 public partial interface IWiaItem2
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=3F7F7E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=10; CL=1; Fingerprint=3F7F7E
     // Hairs-Falsified-If: is not slot 3 of IWiaItem2, HRESULT CreateChildItem(LONG lItemFlags, LONG lCreationFlags, BSTR bstrItemName, IWiaItem2 **ppIWiaItem2) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int CreateChildItem(int itemFlags, int creationFlags, [MarshalAs(UnmanagedType.BStr)] string itemName, out IWiaItem2 childItem);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=D07BC3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=D07BC3
     // Hairs-Falsified-If: is not slot 4 of IWiaItem2, HRESULT DeleteItem(LONG lFlags) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int DeleteItem(int flags);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=824F35
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=824F35
     // Hairs-Falsified-If: is not slot 5 of IWiaItem2, HRESULT EnumChildItems(const GUID *pCategoryGUID, IEnumWiaItem2 **ppIEnumWiaItem2) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int EnumChildItems(IntPtr categoryGuid, out IEnumWiaItem2 enumItems);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=AFA0B1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=AFA0B1
     // Hairs-Falsified-If: is not slot 6 of IWiaItem2, HRESULT FindItemByName(LONG lFlags, BSTR bstrFullItemName, IWiaItem2 **ppIWiaItem2) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int FindItemByName(int flags, [MarshalAs(UnmanagedType.BStr)] string fullItemName, out IWiaItem2 item);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=47BA62
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=47BA62
     // Hairs-Falsified-If: is not slot 7 of IWiaItem2, HRESULT GetItemCategory(GUID *pItemCategoryGUID) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int GetItemCategory(out Guid itemCategoryGuid);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9068E8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=9068E8
     // Hairs-Falsified-If: is not slot 8 of IWiaItem2, HRESULT GetItemType(LONG *pItemType) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
@@ -304,38 +304,38 @@ public partial interface IWiaItem2
 }
 
 /// <summary>WIA 2.0 child item enumerator contract (IEnumWiaItem2 in wia_lh.h).</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=7BA796
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=7BA796
 // Hairs-Falsified-If: its vtable is not the IEnumWiaItem2 order of wia_lh.h, Next at slot 3 through GetCount at slot 7
 // Hairs-Human:        PENDING
 [GeneratedComInterface]
 [Guid("59970AF4-CD0D-44D9-AB24-52295630E582")]
 public partial interface IEnumWiaItem2
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=2F61EC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=10; CL=1; Fingerprint=2F61EC
     // Hairs-Falsified-If: is not slot 3 of IEnumWiaItem2, HRESULT Next(ULONG cElt, IWiaItem2 **ppIWiaItem2, ULONG *pcEltFetched) in wia_lh.h, whose single-element call writes one IWiaItem2 pointer that the caller must wrap and release
     // Hairs-Human:        PENDING
     [PreserveSig]
     int Next(uint count, out IntPtr item, out uint fetched);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7524B9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=7524B9
     // Hairs-Falsified-If: is not slot 4 of IEnumWiaItem2, HRESULT Skip(ULONG cElt) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int Skip(uint count);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=C17181
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=C17181
     // Hairs-Falsified-If: is not slot 5 of IEnumWiaItem2, HRESULT Reset(void) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int Reset();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=55BC7F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=55BC7F
     // Hairs-Falsified-If: is not slot 6 of IEnumWiaItem2, HRESULT Clone(IEnumWiaItem2 **ppIEnum) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int Clone(out IEnumWiaItem2 cloned);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=9DEF9C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=9DEF9C
     // Hairs-Falsified-If: is not slot 7 of IEnumWiaItem2, HRESULT GetCount(ULONG *cElt) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
@@ -343,26 +343,26 @@ public partial interface IEnumWiaItem2
 }
 
 /// <summary>WIA 2.0 stream transfer contract (IWiaTransfer in wia_lh.h).</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=FD96DB
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; CS=10; CL=1; Fingerprint=FD96DB
 // Hairs-Falsified-If: its vtable is not the IWiaTransfer order of wia_lh.h, Download at slot 3 through Cancel at slot 5
 // Hairs-Human:        PENDING
 [GeneratedComInterface]
 [Guid("C39D6942-2F4E-4D04-92FE-4EF4D3A1DE5A")]
 public partial interface IWiaTransfer
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=6EE19C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; CS=10; CL=1; Fingerprint=6EE19C
     // Hairs-Falsified-If: is not slot 3 of IWiaTransfer, HRESULT Download(LONG lFlags, IWiaTransferCallback *pIWiaTransferCallback) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int Download(int flags, IWiaTransferCallback callback);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=F5E17C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=F5E17C
     // Hairs-Falsified-If: is not slot 4 of IWiaTransfer, HRESULT Upload(LONG lFlags, IStream *pSource, IWiaTransferCallback *pIWiaTransferCallback) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
     int Upload(int flags, IStream source, IWiaTransferCallback callback);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=27B666
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=27B666
     // Hairs-Falsified-If: is not slot 5 of IWiaTransfer, HRESULT Cancel(void) in wia_lh.h
     // Hairs-Human:        PENDING
     [PreserveSig]
@@ -370,7 +370,7 @@ public partial interface IWiaTransfer
 }
 
 /// <summary>WIA 2.0 transfer callback contract (IWiaTransferCallback in wia_lh.h). Public visibility is required for COM QueryInterface.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=6F13B1
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=6F13B1
 // Hairs-Falsified-If: its vtable is not the IWiaTransferCallback order of wia_lh.h, TransferCallback at slot 3 and GetNextStream at slot 4 under IID 27d4ea4f-5d06-4095-8e0f-ece2e6e2d24e
 // Hairs-Human:        PENDING
 [GeneratedComInterface]
@@ -378,13 +378,13 @@ public partial interface IWiaTransfer
 [EditorBrowsable(EditorBrowsableState.Never)]
 public partial interface IWiaTransferCallback
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=EC25C3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=EC25C3
     // Hairs-Falsified-If: is not slot 3 of IWiaTransferCallback, HRESULT TransferCallback(LONG lFlags, WiaTransferParams *pWiaTransferParams) in wia_lh.h, or WiaTransferParams is not the 24-byte layout pWiaTransferParams points to
     // Hairs-Human:        PENDING
     [PreserveSig]
     int TransferCallback(int flags, ref WiaTransferParams transferParams);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=9973BF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=9973BF
     // Hairs-Falsified-If: is not slot 4 of IWiaTransferCallback, HRESULT GetNextStream(LONG lFlags, BSTR bstrItemName, BSTR bstrFullItemName, IStream **ppDestination) in wia_lh.h, or itemName and fullItemName are not marshalled as BSTRs
     // Hairs-Human:        PENDING
     [PreserveSig]

@@ -20,12 +20,12 @@ using System.Runtime.InteropServices;
 
 namespace Broiler.Native.Windows.Input;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=B1A9F1
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=10; CL=1; Fingerprint=B1A9F1
 // Hairs-Falsified-If: its import differs from BOOL RegisterRawInputDevices(PCRAWINPUTDEVICE pRawInputDevices, UINT uiNumDevices, UINT cbSize) in winuser.h
 // Hairs-Human:        PENDING
 public static partial class RawInputRegistrationNative
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=BCE2F9
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=10; CL=1; Fingerprint=BCE2F9
     // Hairs-Falsified-If: Marshal.SizeOf is not 16 on 64-bit (12 on 32-bit) or TargetWindow is not at offset 8, the layout of RAWINPUTDEVICE (USHORT usUsagePage, USHORT usUsage, DWORD dwFlags, HWND hwndTarget) in winuser.h
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -37,7 +37,7 @@ public static partial class RawInputRegistrationNative
         public IntPtr TargetWindow;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=261907
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=10; CL=1; Fingerprint=261907
     // Hairs-Falsified-If: differs from BOOL RegisterRawInputDevices(PCRAWINPUTDEVICE pRawInputDevices, UINT uiNumDevices, UINT cbSize) in winuser.h, where uiNumDevices counts the array's entries and cbSize must be sizeof(RAWINPUTDEVICE)
     // Hairs-Human:        PENDING
     [LibraryImport("user32.dll", SetLastError = true)]

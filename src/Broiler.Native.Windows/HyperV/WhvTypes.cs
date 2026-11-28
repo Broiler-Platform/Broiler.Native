@@ -1,5 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   24
+// Annotated:        24/24
+// Exempt:           155
+// Human-reviewed:   0/24
+// IP risk:          Low
+// Security risk:    Critical
+// Criteria:         11/11
+// Resource impact:  0/10 max
+// Unverified:       24
+//
+// GENERATED - DO NOT EDIT MANUALLY
 
 using System;
 using System.Runtime.InteropServices;
@@ -143,6 +157,9 @@ public enum WhvRegisterName : uint
 }
 
 /// <summary>Mirrors WHV_X64_SEGMENT_REGISTER (16 bytes).</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=4A3471
+// Hairs-Falsified-If: field order or sizes differ from WHV_X64_SEGMENT_REGISTER (16 bytes) in WinHvPlatformDefs.h
+// Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Sequential)]
 public struct WhvSegmentRegister
 {
@@ -155,6 +172,9 @@ public struct WhvSegmentRegister
 }
 
 /// <summary>Mirrors WHV_X64_TABLE_REGISTER (16 bytes) - GDTR and IDTR.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=ACC202
+// Hairs-Falsified-If: field order or sizes differ from WHV_X64_TABLE_REGISTER (16 bytes) in WinHvPlatformDefs.h
+// Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Sequential)]
 public struct WhvTableRegister
 {
@@ -166,6 +186,9 @@ public struct WhvTableRegister
 }
 
 /// <summary>Mirrors the WHV_REGISTER_VALUE union (16 bytes).</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=C660F6
+// Hairs-Falsified-If: explicit field offsets or 16-byte size differ from WHV_REGISTER_VALUE union in WinHvPlatformDefs.h
+// Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Explicit, Size = 16)]
 public struct WhvRegisterValue
 {
@@ -181,10 +204,15 @@ public struct WhvRegisterValue
     [FieldOffset(0)]
     public WhvTableRegister Table;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=F004EF
+    // Hairs-Human:        PENDING
     public static WhvRegisterValue FromUInt64(ulong value) => new WhvRegisterValue { Reg64 = value };
 }
 
 /// <summary>Mirrors WHV_X64_VP_EXIT_CONTEXT (40 bytes).</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=782DA4
+// Hairs-Falsified-If: explicit field offsets or 40-byte size differ from WHV_X64_VP_EXIT_CONTEXT in WinHvPlatformDefs.h
+// Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Explicit, Size = 40)]
 public struct WhvVpExitContext
 {
@@ -204,19 +232,30 @@ public struct WhvVpExitContext
     [FieldOffset(32)]
     public ulong Rflags;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=C94D64
+    // Hairs-Human:        PENDING
     public readonly int InstructionLength => InstructionLengthAndCr8 & 0x0F;
 
     /// <summary>CPL, bits 0-1 of the execution state word.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=D54558
+    // Hairs-Human:        PENDING
     public readonly int Cpl => ExecutionState & 0x3;
 
     /// <summary>EFER.LMA, bit 4 of the execution state word: the VP is in long mode.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=8E9981
+    // Hairs-Human:        PENDING
     public readonly bool LongModeActive => (ExecutionState & 0x10) != 0;
 
     /// <summary>CR0.PE, bit 2 of the execution state word: the VP is in protected mode.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=CAE309
+    // Hairs-Human:        PENDING
     public readonly bool ProtectedModeActive => (ExecutionState & 0x04) != 0;
 }
 
 /// <summary>Mirrors WHV_MEMORY_ACCESS_CONTEXT (40 bytes).</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=669220
+// Hairs-Falsified-If: explicit field offsets, fixed buffer size, or 40-byte size differ from WHV_MEMORY_ACCESS_CONTEXT in WinHvPlatformDefs.h
+// Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Explicit, Size = 40)]
 public unsafe struct WhvMemoryAccessContext
 {
@@ -236,14 +275,23 @@ public unsafe struct WhvMemoryAccessContext
     [FieldOffset(32)]
     public ulong Gva;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=BCFDC6
+    // Hairs-Human:        PENDING
     public readonly uint AccessType => AccessInfo & 0x3;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=DF4DBF
+    // Hairs-Human:        PENDING
     public readonly bool GpaUnmapped => (AccessInfo & 0x4) != 0;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=5059AD
+    // Hairs-Human:        PENDING
     public readonly bool GvaValid => (AccessInfo & 0x8) != 0;
 }
 
 /// <summary>Mirrors WHV_X64_IO_PORT_ACCESS_CONTEXT (96 bytes).</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=CD1722
+// Hairs-Falsified-If: explicit field offsets, fixed buffer size, or 96-byte size differ from WHV_X64_IO_PORT_ACCESS_CONTEXT in WinHvPlatformDefs.h
+// Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Explicit, Size = 96)]
 public unsafe struct WhvIoPortAccessContext
 {
@@ -278,18 +326,29 @@ public unsafe struct WhvIoPortAccessContext
     [FieldOffset(80)]
     public WhvSegmentRegister Es;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=60B7FC
+    // Hairs-Human:        PENDING
     public readonly bool IsWrite => (AccessInfo & 0x1) != 0;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=DA9549
+    // Hairs-Human:        PENDING
     public readonly int AccessSize => (int)((AccessInfo >> 1) & 0x7);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=C3C64B
+    // Hairs-Human:        PENDING
     public readonly bool IsStringOp => (AccessInfo & 0x10) != 0;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=9FAC42
+    // Hairs-Human:        PENDING
     public readonly bool HasRepPrefix => (AccessInfo & 0x20) != 0;
 }
 
 /// <summary>
 /// Mirrors WHV_RUN_VP_EXIT_CONTEXT (224 bytes on AMD64).
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=600DFB
+// Hairs-Falsified-If: explicit field offsets or 224-byte size differ from WHV_RUN_VP_EXIT_CONTEXT in WinHvPlatformDefs.h
+// Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Explicit, Size = 224)]
 public struct WhvRunVpExitContext
 {
@@ -307,6 +366,9 @@ public struct WhvRunVpExitContext
 }
 
 /// <summary>Mirrors WHV_EMULATOR_MEMORY_ACCESS_INFO (24 bytes).</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=47F137
+// Hairs-Falsified-If: sequential layout or 24-byte size differs from WHV_EMULATOR_MEMORY_ACCESS_INFO in WinHvEmulation.h
+// Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct WhvEmulatorMemoryAccessInfo
 {
@@ -321,6 +383,9 @@ public unsafe struct WhvEmulatorMemoryAccessInfo
 }
 
 /// <summary>Mirrors WHV_EMULATOR_IO_ACCESS_INFO (12 bytes).</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=B5CAD4
+// Hairs-Falsified-If: sequential layout or 12-byte size differs from WHV_EMULATOR_IO_ACCESS_INFO in WinHvEmulation.h
+// Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Sequential)]
 public struct WhvEmulatorIoAccessInfo
 {
@@ -335,6 +400,9 @@ public struct WhvEmulatorIoAccessInfo
 }
 
 /// <summary>Mirrors WHV_EMULATOR_CALLBACKS (48 bytes on 64-bit).</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; CS=10; CL=1; Fingerprint=7BC811
+// Hairs-Falsified-If: struct layout, Size field, or unmanaged [Stdcall] delegate* signatures differ from WHV_EMULATOR_CALLBACKS in WinHvEmulation.h
+// Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct WhvEmulatorCallbacks
 {
@@ -348,10 +416,15 @@ public unsafe struct WhvEmulatorCallbacks
 }
 
 /// <summary>Mirrors the WHV_EMULATOR_STATUS bit field.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=464286
+// Hairs-Falsified-If: sequential layout or bitfield interpretation differs from WHV_EMULATOR_STATUS in WinHvEmulation.h
+// Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Sequential)]
 public struct WhvEmulatorStatus
 {
     public uint AsUInt32;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=4C3248
+    // Hairs-Human:        PENDING
     public readonly bool EmulationSuccessful => (AsUInt32 & 0x1) != 0;
 }

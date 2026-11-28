@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `hairs.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PARTIAL.** Human-reviewed: 66 of 912 relevant units. `dotnet tool run hairs -- assurance check --root . --release`
+> **Status: PARTIAL.** Human-reviewed: 66 of 1008 relevant units. `dotnet tool run hairs -- assurance check --root . --release`
 > fails while any relevant unit is without a decision bound to its current fingerprint.
 
 ## 1. How To Use This File
@@ -49,13 +49,13 @@ did, which is the narrower and the more useful of the two.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 52 |
-| Code units | 2211 |
-| Relevant | 912 |
-| Exempt | 1299 |
-| Assessed | 912 of 912 (100%) |
-| Human reviewed | 66 of 912 (7%) |
-| Unverified | 846 |
+| Files scanned | 60 |
+| Code units | 2536 |
+| Relevant | 1008 |
+| Exempt | 1528 |
+| Assessed | 1008 of 1008 (100%) |
+| Human reviewed | 66 of 1008 (7%) |
+| Unverified | 942 |
 | Aliases naming a decision | 1 |
 
 ## 4. Review States
@@ -67,11 +67,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 846 |
+| HUMAN_PENDING | 942 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 66 |
 | STALE | 0 |
-| EXEMPT | 1299 |
+| EXEMPT | 1528 |
 
 ## 5. Aliases In The Tree
 
@@ -97,6 +97,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.Native.Android/AndroidOpenGlEsDriverInfo.cs` | 2 | 2 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Android/AndroidOpenGlEsException.cs` | 3 | 3 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` | 30 | 10 | 20 | 7 | Low | Critical | 10/10 |
+| `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` | 11 | 4 | 7 | 4 | Low | Critical | 3/3 |
 | `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` | 36 | 15 | 21 | 15 | Low | Critical | 15/15 |
 | `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlDriverInfo.cs` | 2 | 2 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlException.cs` | 3 | 3 | 0 | 0 | Low | Low | 0/0 |
@@ -107,9 +108,11 @@ relevant units in a state that blocks a release.
 | `src/Broiler.Native.Linux/Vulkan/LinuxVulkanDeviceInfo.cs` | 2 | 2 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/Vulkan/LinuxVulkanException.cs` | 3 | 3 | 0 | 3 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/Vulkan/LinuxVulkanNative.cs` | 70 | 25 | 45 | 25 | Low | Critical | 21/21 |
-| `src/Broiler.Native.Windows/Accessibility/UiaNative.cs` | 289 | 118 | 171 | 118 | Low | Low | 0/0 |
+| `src/Broiler.Native.Windows/Accessibility/UiaNative.cs` | 291 | 120 | 171 | 120 | Low | Low | 0/0 |
 | `src/Broiler.Native.Windows/ClipboardNative.cs` | 14 | 12 | 2 | 12 | Low | Low | 0/0 |
-| `src/Broiler.Native.Windows/ComNative.cs` | 32 | 24 | 8 | 24 | Low | Critical | 24/24 |
+| `src/Broiler.Native.Windows/ComNative.cs` | 34 | 26 | 8 | 26 | Low | Critical | 26/26 |
+| `src/Broiler.Native.Windows/Credentials/CredentialNative.cs` | 24 | 6 | 18 | 6 | Low | Critical | 5/5 |
+| `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` | 38 | 7 | 31 | 7 | Low | Critical | 6/6 |
 | `src/Broiler.Native.Windows/Direct2D/ComPtr.cs` | 14 | 11 | 3 | 11 | Low | Critical | 8/8 |
 | `src/Broiler.Native.Windows/Direct2D/ComVtable.cs` | 3 | 3 | 0 | 3 | Low | Critical | 3/3 |
 | `src/Broiler.Native.Windows/Direct2D/D2DNative.cs` | 131 | 13 | 118 | 13 | Low | Critical | 13/13 |
@@ -124,23 +127,28 @@ relevant units in a state that blocks a release.
 | `src/Broiler.Native.Windows/Direct2D/DirectWriteTextMetricsProviderApi.cs` | 3 | 3 | 0 | 3 | Low | Critical | 3/3 |
 | `src/Broiler.Native.Windows/Direct2D/DxgiNative.cs` | 47 | 3 | 44 | 3 | Low | High | 3/3 |
 | `src/Broiler.Native.Windows/Direct2D/NativeMethods.cs` | 7 | 7 | 0 | 7 | Low | Critical | 7/7 |
-| `src/Broiler.Native.Windows/DwmNative.cs` | 3 | 2 | 1 | 2 | Low | Low | 0/0 |
+| `src/Broiler.Native.Windows/DwmNative.cs` | 4 | 3 | 1 | 3 | Low | Low | 0/0 |
 | `src/Broiler.Native.Windows/HwndNative.cs` | 2 | 2 | 0 | 2 | Low | High | 2/2 |
-| `src/Broiler.Native.Windows/Input/ImmNative.cs` | 11 | 4 | 7 | 4 | Low | Low | 0/0 |
+| `src/Broiler.Native.Windows/HyperV/WhvNative.cs` | 22 | 20 | 2 | 20 | Low | Critical | 19/19 |
+| `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` | 179 | 24 | 155 | 24 | Low | Critical | 11/11 |
+| `src/Broiler.Native.Windows/Input/ImmNative.cs` | 25 | 12 | 13 | 12 | Low | Low | 0/0 |
 | `src/Broiler.Native.Windows/Input/RawInputReaderNative.cs` | 26 | 5 | 21 | 5 | Low | Critical | 5/5 |
 | `src/Broiler.Native.Windows/Input/RawInputRegistrationNative.cs` | 14 | 3 | 11 | 3 | Low | Critical | 3/3 |
 | `src/Broiler.Native.Windows/MediaFoundation/Capture/WindowsMediaFoundationNative.cs` | 117 | 87 | 30 | 87 | Low | Critical | 87/87 |
 | `src/Broiler.Native.Windows/MediaFoundation/IMFAttributes.cs` | 31 | 31 | 0 | 31 | Low | Critical | 31/31 |
 | `src/Broiler.Native.Windows/MediaFoundation/MediaEngine/MediaFoundationNative.cs` | 59 | 50 | 9 | 50 | Low | Critical | 49/49 |
 | `src/Broiler.Native.Windows/MediaFoundation/MediaFoundationPlatformNative.cs` | 22 | 5 | 17 | 5 | Low | High | 5/5 |
-| `src/Broiler.Native.Windows/OleAutNative.cs` | 6 | 6 | 0 | 6 | Low | Low | 0/0 |
+| `src/Broiler.Native.Windows/Memory/VirtualMemoryNative.cs` | 14 | 6 | 8 | 6 | Low | Critical | 4/4 |
+| `src/Broiler.Native.Windows/Network/IpHelperNative.cs` | 3 | 3 | 0 | 3 | Low | High | 2/2 |
+| `src/Broiler.Native.Windows/OleAutNative.cs` | 8 | 8 | 0 | 8 | Low | Low | 0/0 |
 | `src/Broiler.Native.Windows/PerformanceCounterNative.cs` | 3 | 3 | 0 | 3 | Low | High | 3/3 |
 | `src/Broiler.Native.Windows/Printing/PrintDeviceNative.cs` | 71 | 13 | 58 | 13 | Low | Critical | 13/13 |
 | `src/Broiler.Native.Windows/Printing/PrintSpoolerNative.cs` | 29 | 8 | 21 | 8 | Low | Critical | 8/8 |
+| `src/Broiler.Native.Windows/RegistryNative.cs` | 6 | 4 | 2 | 4 | Low | High | 1/1 |
 | `src/Broiler.Native.Windows/Wasapi/WindowsWasapiNative.cs` | 115 | 56 | 59 | 56 | Low | Critical | 56/56 |
 | `src/Broiler.Native.Windows/Wia/WindowsWiaNative.cs` | 136 | 36 | 100 | 36 | Low | Critical | 34/34 |
 | `src/Broiler.Native.Windows/Wic/WicNative.cs` | 47 | 39 | 8 | 39 | Low | Critical | 39/39 |
-| `src/Broiler.Native.Windows/WindowNative.cs` | 269 | 86 | 183 | 86 | Low | Critical | 70/70 |
+| `src/Broiler.Native.Windows/WindowNative.cs` | 276 | 93 | 183 | 93 | Low | Critical | 71/71 |
 | `src/Broiler.Native/NativeLibraryProbe.cs` | 2 | 2 | 0 | 0 | Low | High | 2/2 |
 
 ## 7. Decisions Recorded
@@ -359,6 +367,12 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an abs argument above ABS_MAX (0x3f) is encoded without rejection, and 0xC6 yields 0x80184506, which is EVIOCGNAME(24) rather than an EVIOCGABS request
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.PollFd` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, Spec=none cited, `D2661F`, PENDING
   - Falsified if: Marshal.SizeOf of PollFd is not 8, or Marshal.OffsetOf puts Events and Revents anywhere but 4 and 6, against struct pollfd { int fd; short events; short revents; } in asm-generic/poll.h
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mmap(void*, nuint, int, int, int, nint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, Spec=none cited, `34ED90`, PENDING
+  - Falsified if: differs from void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset) in sys/mman.h, or maps executable+writable memory without W^X enforcement
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mprotect(void*, nuint, int)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, Spec=none cited, `B16874`, PENDING
+  - Falsified if: differs from int mprotect(void *addr, size_t len, int prot) in sys/mman.h, or fails to validate page-aligned address and length
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Munmap(void*, nuint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=High, Spec=none cited, `C7DB4F`, PENDING
+  - Falsified if: differs from int munmap(void *addr, size_t length) in sys/mman.h, or unmaps a region still referenced by live code
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `9489E2`, PENDING
   - Falsified if: ChooseConfig differs from EGLBoolean eglChooseConfig(EGLDisplay dpy, const EGLint *attrib_list, EGLConfig *configs, EGLint config_size, EGLint *num_config) in EGL/egl.h
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `BD56B4`, PENDING
@@ -643,6 +657,10 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: differs from HRESULT CoInitializeEx(LPVOID pvReserved, DWORD dwCoInit) in combaseapi.h
 - `Broiler.Native.Windows.ComNative.CoUninitialize()` in `src/Broiler.Native.Windows/ComNative.cs` - Security=High, Spec=none cited, `1CDFE8`, PENDING
   - Falsified if: differs from void CoUninitialize(void) in combaseapi.h
+- `Broiler.Native.Windows.ComNative.OleInitialize(IntPtr)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=High, Spec=none cited, `688DE2`, PENDING
+  - Falsified if: differs from HRESULT OleInitialize(LPVOID pvReserved) in ole2.h
+- `Broiler.Native.Windows.ComNative.OleUninitialize()` in `src/Broiler.Native.Windows/ComNative.cs` - Security=High, Spec=none cited, `F36BB4`, PENDING
+  - Falsified if: differs from void OleUninitialize(void) in ole2.h
 - `Broiler.Native.Windows.ComNative.CoTaskMemFree(IntPtr)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=Critical, Spec=none cited, `396F43`, PENDING
   - Falsified if: differs from void CoTaskMemFree(LPVOID pv) in combaseapi.h
 - `Broiler.Native.Windows.ComNative.CoCreateInstance(in Guid, IntPtr, uint, in Guid, out IntPtr)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=High, Spec=none cited, `F9E5E6`, PENDING
@@ -659,6 +677,28 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: one call on a non-null pointer lowers its native reference count by other than exactly one
 - `Broiler.Native.Windows.ComNative.ReleaseComObject(object?)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=High, Spec=none cited, `EFB4EB`, PENDING
   - Falsified if: a source-generated ComObject (from a [GeneratedComInterface] out parameter or GetOrCreateComObject) is neither IsComObject nor IDisposable, so the call returns with its native reference still held until finalization
+- `Broiler.Native.Windows.Credentials.CredentialNative.CREDENTIAL` in `src/Broiler.Native.Windows/Credentials/CredentialNative.cs` - Security=High, Spec=none cited, `65AA24`, PENDING
+  - Falsified if: field layout or CharSet.Unicode marshalling differs from CREDENTIALW in wincred.h, causing CredentialBlob or string pointers to be misread
+- `Broiler.Native.Windows.Credentials.CredentialNative.CredRead(string, uint, uint, out IntPtr)` in `src/Broiler.Native.Windows/Credentials/CredentialNative.cs` - Security=High, Spec=none cited, `956F92`, PENDING
+  - Falsified if: differs from BOOL CredReadW(LPCWSTR TargetName, DWORD Type, DWORD Flags, PCREDENTIALW *Credential) in wincred.h, or the returned buffer is not freed with CredFree
+- `Broiler.Native.Windows.Credentials.CredentialNative.CredWrite(ref CREDENTIAL, uint)` in `src/Broiler.Native.Windows/Credentials/CredentialNative.cs` - Security=High, Spec=none cited, `AA7E69`, PENDING
+  - Falsified if: differs from BOOL CredWriteW(PCREDENTIALW Credential, DWORD Flags) in wincred.h
+- `Broiler.Native.Windows.Credentials.CredentialNative.CredDelete(string, uint, uint)` in `src/Broiler.Native.Windows/Credentials/CredentialNative.cs` - Security=High, Spec=none cited, `5CF218`, PENDING
+  - Falsified if: differs from BOOL CredDeleteW(LPCWSTR TargetName, DWORD Type, DWORD Flags) in wincred.h
+- `Broiler.Native.Windows.Credentials.CredentialNative.CredFree(IntPtr)` in `src/Broiler.Native.Windows/Credentials/CredentialNative.cs` - Security=Critical, Spec=none cited, `B5722B`, PENDING
+  - Falsified if: differs from VOID CredFree(PVOID Buffer) in wincred.h, or is called with a pointer not allocated by CredRead/CredEnumerate
+- `Broiler.Native.Windows.Dialogs.FileDialogNative.OPENFILENAME` in `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` - Security=High, Spec=none cited, `374DF3`, PENDING
+  - Falsified if: field order, sizes, or CharSet.Unicode layout differs from OPENFILENAMEW in commdlg.h, or StructureSize does not match Marshal.SizeOf<OPENFILENAME>()
+- `Broiler.Native.Windows.Dialogs.FileDialogNative.BROWSEINFO` in `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` - Security=High, Spec=none cited, `1D8562`, PENDING
+  - Falsified if: field order or sizes differ from BROWSEINFOW in shlobj_core.h
+- `Broiler.Native.Windows.Dialogs.FileDialogNative.GetOpenFileName(ref OPENFILENAME)` in `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` - Security=High, Spec=none cited, `B74958`, PENDING
+  - Falsified if: differs from BOOL GetOpenFileNameW(LPOPENFILENAMEW) in commdlg.h, or caller-provided File buffer size mismatches MaxFile
+- `Broiler.Native.Windows.Dialogs.FileDialogNative.GetSaveFileName(ref OPENFILENAME)` in `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` - Security=High, Spec=none cited, `9ACB44`, PENDING
+  - Falsified if: differs from BOOL GetSaveFileNameW(LPOPENFILENAMEW) in commdlg.h, or caller-provided File buffer size mismatches MaxFile
+- `Broiler.Native.Windows.Dialogs.FileDialogNative.SHBrowseForFolder(ref BROWSEINFO)` in `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` - Security=High, Spec=none cited, `5EC8D9`, PENDING
+  - Falsified if: differs from PIDLIST_ABSOLUTE SHBrowseForFolderW(LPBROWSEINFOW) in shlobj_core.h, or returned PIDL is not freed with CoTaskMemFree
+- `Broiler.Native.Windows.Dialogs.FileDialogNative.SHGetPathFromIDListEx(IntPtr, char*, int, int)` in `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` - Security=Critical, Spec=none cited, `ABB7B3`, PENDING
+  - Falsified if: differs from BOOL SHGetPathFromIDListEx(PCIDLIST_ABSOLUTE pidl, PWSTR pszPath, DWORD cchPath, GPFIDL_FLAGS uOpts) in shlobj_core.h, or length exceeds the allocated char* buffer
 - `Broiler.Native.Windows.Direct2D.ComPtr` in `src/Broiler.Native.Windows/Direct2D/ComPtr.cs` - Security=Critical, Spec=none cited, `2776DD`, PENDING
   - Falsified if: a second Dispose or Release on the same ComPtr calls IUnknown::Release (slot 2) again for the one owned reference, dropping the native count below the references held
 - `Broiler.Native.Windows.Direct2D.ComPtr.QueryInterfaceProc` in `src/Broiler.Native.Windows/Direct2D/ComPtr.cs` - Security=High, Spec=none cited, `0E802B`, PENDING
@@ -843,6 +883,66 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: its IsWindow import differs from BOOL IsWindow(HWND hWnd) in winuser.h
 - `Broiler.Native.Windows.HwndNative.IsWindow(nint)` in `src/Broiler.Native.Windows/HwndNative.cs` - Security=High, Spec=none cited, `EF9423`, PENDING
   - Falsified if: differs from BOOL IsWindow(HWND hWnd) in winuser.h, with the result marshalled as a 4-byte BOOL
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvGetCapability(WhvCapabilityCode, void*, uint, uint*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `7DA27E`, PENDING
+  - Falsified if: differs from WHvGetCapability in WinHvPlatform.h, or capabilityBufferSizeInBytes exceeds the allocated capabilityBuffer
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvCreatePartition(nint*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `80DBF5`, PENDING
+  - Falsified if: differs from WHvCreatePartition in WinHvPlatform.h, or created partition handle is leaked without WHvDeletePartition
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvSetupPartition(nint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `550215`, PENDING
+  - Falsified if: differs from WHvSetupPartition in WinHvPlatform.h
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvDeletePartition(nint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `E3BBB9`, PENDING
+  - Falsified if: differs from WHvDeletePartition in WinHvPlatform.h
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvSetPartitionProperty(nint, WhvPartitionPropertyCode, void*, uint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `11321B`, PENDING
+  - Falsified if: differs from WHvSetPartitionProperty in WinHvPlatform.h, or propertyBufferSizeInBytes exceeds the allocated propertyBuffer
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvGetPartitionProperty(nint, WhvPartitionPropertyCode, void*, uint, uint*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `B66C6B`, PENDING
+  - Falsified if: differs from WHvGetPartitionProperty in WinHvPlatform.h, or propertyBufferSizeInBytes exceeds the allocated propertyBuffer
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvMapGpaRange(nint, void*, ulong, ulong, WhvMapGpaRangeFlags)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=Critical, Spec=none cited, `63E0FA`, PENDING
+  - Falsified if: differs from WHvMapGpaRange in WinHvPlatform.h, or maps host memory beyond the pinned/allocated sourceAddress range into the guest
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvUnmapGpaRange(nint, ulong, ulong)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `360A7A`, PENDING
+  - Falsified if: differs from WHvUnmapGpaRange in WinHvPlatform.h
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvTranslateGva(nint, uint, ulong, WhvTranslateGvaFlags, WhvTranslateGvaResultCode*, ulong*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `4DF121`, PENDING
+  - Falsified if: differs from WHvTranslateGva in WinHvPlatform.h, or translationResult/gpa pointers are invalid
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvCreateVirtualProcessor(nint, uint, uint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `CA2131`, PENDING
+  - Falsified if: differs from WHvCreateVirtualProcessor in WinHvPlatform.h, or virtual processor is leaked without WHvDeleteVirtualProcessor
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvDeleteVirtualProcessor(nint, uint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `3DCB7C`, PENDING
+  - Falsified if: differs from WHvDeleteVirtualProcessor in WinHvPlatform.h
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvRunVirtualProcessor(nint, uint, void*, uint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `6D102F`, PENDING
+  - Falsified if: differs from WHvRunVirtualProcessor in WinHvPlatform.h, or exitContextSizeInBytes exceeds the allocated exitContext buffer
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvCancelRunVirtualProcessor(nint, uint, uint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `D3B342`, PENDING
+  - Falsified if: differs from WHvCancelRunVirtualProcessor in WinHvPlatform.h
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvGetVirtualProcessorRegisters(nint, uint, WhvRegisterName*, uint, WhvRegisterValue*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `4054EB`, PENDING
+  - Falsified if: differs from WHvGetVirtualProcessorRegisters in WinHvPlatform.h, or registerCount exceeds registerNames/registerValues buffer capacity
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvSetVirtualProcessorRegisters(nint, uint, WhvRegisterName*, uint, WhvRegisterValue*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `485C14`, PENDING
+  - Falsified if: differs from WHvSetVirtualProcessorRegisters in WinHvPlatform.h, or registerCount exceeds registerNames/registerValues buffer capacity
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvEmulatorCreateEmulator(WhvEmulatorCallbacks*, nint*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `EB7F8D`, PENDING
+  - Falsified if: differs from WHvEmulatorCreateEmulator in WinHvEmulation.h, or emulator handle is leaked without WHvEmulatorDestroyEmulator
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvEmulatorDestroyEmulator(nint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `9FA408`, PENDING
+  - Falsified if: differs from WHvEmulatorDestroyEmulator in WinHvEmulation.h
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvEmulatorTryIoEmulation(nint, void*, WhvVpExitContext*, WhvIoPortAccessContext*, WhvEmulatorStatus*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `53485B`, PENDING
+  - Falsified if: differs from WHvEmulatorTryIoEmulation in WinHvEmulation.h, or context/struct pointers are invalid
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvEmulatorTryMmioEmulation(nint, void*, WhvVpExitContext*, WhvMemoryAccessContext*, WhvEmulatorStatus*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, Spec=none cited, `65828D`, PENDING
+  - Falsified if: differs from WHvEmulatorTryMmioEmulation in WinHvEmulation.h, or context/struct pointers are invalid
+- `Broiler.Native.Windows.HyperV.WhvSegmentRegister` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, Spec=none cited, `4A3471`, PENDING
+  - Falsified if: field order or sizes differ from WHV_X64_SEGMENT_REGISTER (16 bytes) in WinHvPlatformDefs.h
+- `Broiler.Native.Windows.HyperV.WhvTableRegister` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, Spec=none cited, `ACC202`, PENDING
+  - Falsified if: field order or sizes differ from WHV_X64_TABLE_REGISTER (16 bytes) in WinHvPlatformDefs.h
+- `Broiler.Native.Windows.HyperV.WhvRegisterValue` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, Spec=none cited, `C660F6`, PENDING
+  - Falsified if: explicit field offsets or 16-byte size differ from WHV_REGISTER_VALUE union in WinHvPlatformDefs.h
+- `Broiler.Native.Windows.HyperV.WhvVpExitContext` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, Spec=none cited, `782DA4`, PENDING
+  - Falsified if: explicit field offsets or 40-byte size differ from WHV_X64_VP_EXIT_CONTEXT in WinHvPlatformDefs.h
+- `Broiler.Native.Windows.HyperV.WhvMemoryAccessContext` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, Spec=none cited, `669220`, PENDING
+  - Falsified if: explicit field offsets, fixed buffer size, or 40-byte size differ from WHV_MEMORY_ACCESS_CONTEXT in WinHvPlatformDefs.h
+- `Broiler.Native.Windows.HyperV.WhvIoPortAccessContext` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, Spec=none cited, `CD1722`, PENDING
+  - Falsified if: explicit field offsets, fixed buffer size, or 96-byte size differ from WHV_X64_IO_PORT_ACCESS_CONTEXT in WinHvPlatformDefs.h
+- `Broiler.Native.Windows.HyperV.WhvRunVpExitContext` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, Spec=none cited, `600DFB`, PENDING
+  - Falsified if: explicit field offsets or 224-byte size differ from WHV_RUN_VP_EXIT_CONTEXT in WinHvPlatformDefs.h
+- `Broiler.Native.Windows.HyperV.WhvEmulatorMemoryAccessInfo` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, Spec=none cited, `47F137`, PENDING
+  - Falsified if: sequential layout or 24-byte size differs from WHV_EMULATOR_MEMORY_ACCESS_INFO in WinHvEmulation.h
+- `Broiler.Native.Windows.HyperV.WhvEmulatorIoAccessInfo` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, Spec=none cited, `B5CAD4`, PENDING
+  - Falsified if: sequential layout or 12-byte size differs from WHV_EMULATOR_IO_ACCESS_INFO in WinHvEmulation.h
+- `Broiler.Native.Windows.HyperV.WhvEmulatorCallbacks` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=Critical, Spec=none cited, `7BC811`, PENDING
+  - Falsified if: struct layout, Size field, or unmanaged [Stdcall] delegate* signatures differ from WHV_EMULATOR_CALLBACKS in WinHvEmulation.h
+- `Broiler.Native.Windows.HyperV.WhvEmulatorStatus` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, Spec=none cited, `464286`, PENDING
+  - Falsified if: sequential layout or bitfield interpretation differs from WHV_EMULATOR_STATUS in WinHvEmulation.h
 - `Broiler.Native.Windows.Input.RawInputReaderNative` in `src/Broiler.Native.Windows/Input/RawInputReaderNative.cs` - Security=Critical, Spec=none cited, `33D29B`, PENDING
   - Falsified if: a struct or the import differs from its winuser.h counterpart: RAWINPUTHEADER, RAWMOUSE, RAWKEYBOARD or UINT GetRawInputData(HRAWINPUT, UINT, LPVOID, PUINT, UINT)
 - `Broiler.Native.Windows.Input.RawInputReaderNative.RawInputHeader` in `src/Broiler.Native.Windows/Input/RawInputReaderNative.cs` - Security=High, Spec=none cited, `777845`, PENDING
@@ -1203,6 +1303,18 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: differs from STDAPI MFCreateAttributes(IMFAttributes **ppMFAttributes, UINT32 cInitialSize) in mfapi.h, or the reference written to attributes is not Released once its managed wrapper holds it
 - `Broiler.Native.Windows.MediaFoundation.MediaFoundationPlatformNative.MFCreateAttributes(out IntPtr, uint)` in `src/Broiler.Native.Windows/MediaFoundation/MediaFoundationPlatformNative.cs` - Security=High, Spec=none cited, `E28897`, PENDING
   - Falsified if: differs from STDAPI MFCreateAttributes(IMFAttributes **ppMFAttributes, UINT32 cInitialSize) in mfapi.h, or the caller does not Release the IMFAttributes written to attributes
+- `Broiler.Native.Windows.Memory.VirtualMemoryNative.VirtualAlloc(void*, nuint, uint, uint)` in `src/Broiler.Native.Windows/Memory/VirtualMemoryNative.cs` - Security=Critical, Spec=none cited, `2EEA17`, PENDING
+  - Falsified if: differs from LPVOID VirtualAlloc(LPVOID, SIZE_T, DWORD, DWORD) in memoryapi.h, or allocates PAGE_EXECUTE_READWRITE without W^X enforcement
+- `Broiler.Native.Windows.Memory.VirtualMemoryNative.VirtualProtect(void*, nuint, uint, uint*)` in `src/Broiler.Native.Windows/Memory/VirtualMemoryNative.cs` - Security=Critical, Spec=none cited, `18AEA2`, PENDING
+  - Falsified if: differs from BOOL VirtualProtect(LPVOID, SIZE_T, DWORD, PDWORD) in memoryapi.h, or oldProtect is null/invalid
+- `Broiler.Native.Windows.Memory.VirtualMemoryNative.VirtualFree(void*, nuint, uint)` in `src/Broiler.Native.Windows/Memory/VirtualMemoryNative.cs` - Security=High, Spec=none cited, `B33DAD`, PENDING
+  - Falsified if: differs from BOOL VirtualFree(LPVOID, SIZE_T, DWORD) in memoryapi.h, or frees memory with non-zero size when MEM_RELEASE is set
+- `Broiler.Native.Windows.Memory.VirtualMemoryNative.FlushInstructionCache(void*, void*, nuint)` in `src/Broiler.Native.Windows/Memory/VirtualMemoryNative.cs` - Security=High, Spec=none cited, `10587E`, PENDING
+  - Falsified if: differs from BOOL FlushInstructionCache(HANDLE, LPCVOID, SIZE_T) in processthreadsapi.h
+- `Broiler.Native.Windows.Network.IpHelperNative.GetExtendedTcpTable(IntPtr, ref int, bool, int, int, uint)` in `src/Broiler.Native.Windows/Network/IpHelperNative.cs` - Security=High, Spec=none cited, `53079C`, PENDING
+  - Falsified if: differs from DWORD GetExtendedTcpTable in iphlpapi.h, or caller passes a buffer smaller than the ref size parameter
+- `Broiler.Native.Windows.Network.IpHelperNative.GetExtendedUdpTable(IntPtr, ref int, bool, int, int, uint)` in `src/Broiler.Native.Windows/Network/IpHelperNative.cs` - Security=High, Spec=none cited, `A95F84`, PENDING
+  - Falsified if: differs from DWORD GetExtendedUdpTable in iphlpapi.h, or caller passes a buffer smaller than the ref size parameter
 - `Broiler.Native.Windows.PerformanceCounterNative` in `src/Broiler.Native.Windows/PerformanceCounterNative.cs` - Security=High, Spec=none cited, `641D5D`, PENDING
   - Falsified if: either import differs from BOOL QueryPerformanceCounter(LARGE_INTEGER* lpPerformanceCount) or BOOL QueryPerformanceFrequency(LARGE_INTEGER* lpFrequency) in profileapi.h
 - `Broiler.Native.Windows.PerformanceCounterNative.QueryPerformanceCounter(out long)` in `src/Broiler.Native.Windows/PerformanceCounterNative.cs` - Security=High, Spec=none cited, `F43BED`, PENDING
@@ -1251,6 +1363,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: differs from int DeviceCapabilitiesW(LPCWSTR pDevice, LPCWSTR pPort, WORD fwCapability, LPWSTR pOutput, const DEVMODEW *pDevMode) in winspool.h, or pOutput is smaller than the element count the call returns with pOutput NULL times that capability's element size
 - `Broiler.Native.Windows.Printing.PRINTER_INFO_4W` in `src/Broiler.Native.Windows/Printing/PrintSpoolerNative.cs` - Security=High, Spec=none cited, `511DF3`, PENDING
   - Falsified if: Marshal.SizeOf is not 24 on 64-bit and 12 on 32-bit, with pPrinterName at 0, pServerName at one pointer and Attributes at two, the layout of PRINTER_INFO_4W in winspool.h
+- `Broiler.Native.Windows.RegistryNative.RegGetValue(IntPtr, string?, string?, uint, out uint, out int, ref uint)` in `src/Broiler.Native.Windows/RegistryNative.cs` - Security=High, Spec=none cited, `D38EB5`, PENDING
+  - Falsified if: differs from LSTATUS RegGetValueW in winreg.h, or pcbData is not initialized to sizeof(int) before calling
 - `Broiler.Native.Windows.Wasapi.WindowsWasapiNative` in `src/Broiler.Native.Windows/Wasapi/WindowsWasapiNative.cs` - Security=Critical, Spec=none cited, `C217C8`, PENDING
   - Falsified if: a member differs from its prototype in combaseapi.h (PropVariantClear), synchapi.h (CreateEventW, SetEvent, WaitForSingleObject) or handleapi.h (CloseHandle)
 - `Broiler.Native.Windows.Wasapi.WindowsWasapiNative.PropVariantClear(ref PropVariant)` in `src/Broiler.Native.Windows/Wasapi/WindowsWasapiNative.cs` - Security=Critical, Spec=none cited, `72B3B6`, PENDING
@@ -1649,6 +1763,8 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: the count passed to GetWindowTextW is not text.Length, so a title longer than the span is written past the end of the pinned span
 - `Broiler.Native.Windows.WindowNative.GetWindowText(IntPtr, StringBuilder, int)` in `src/Broiler.Native.Windows/WindowNative.cs` - Security=Critical, Spec=none cited, `6D9166`, PENDING
   - Falsified if: a maxCount different from the length of the char[] it pins lets GetWindowTextW write past the array's end
+- `Broiler.Native.Windows.WindowNative.EnumDisplayMonitors(IntPtr, IntPtr, delegate* unmanaged<IntPtr, IntPtr, RECT*, IntPtr, int>, IntPtr)` in `src/Broiler.Native.Windows/WindowNative.cs` - Security=High, Spec=none cited, `AE1EC1`, PENDING
+  - Falsified if: differs from BOOL EnumDisplayMonitors(HDC, LPCRECT, MONITORENUMPROC, LPARAM) in winuser.h, or the unmanaged callback pointer has an incompatible calling convention or lifetime
 - `Broiler.Native.NativeLibraryProbe` in `src/Broiler.Native/NativeLibraryProbe.cs` - Security=High, Spec=none cited, `82A0F5`, MaiRat; Fingerprint=82A0F5
   - Falsified if: a probe through IsAvailable leaves a library the process had not loaded before still mapped after the call returns, true or false
 - `Broiler.Native.NativeLibraryProbe.IsAvailable(string)` in `src/Broiler.Native/NativeLibraryProbe.cs` - Security=High, Spec=none cited, `A7B31A`, MaiRat; Fingerprint=A7B31A
@@ -1669,5 +1785,5 @@ An assessment is a comment, so changing one moves no fingerprint anywhere, and n
 mechanical checks that it is right; the check holds its values to their vocabularies and no
 further.
 
-912 of the 912 assessed units declare `Origin=AI`. Reading a declaration is the only thing
+1008 of the 1008 assessed units declare `Origin=AI`. Reading a declaration is the only thing
 that makes it read.

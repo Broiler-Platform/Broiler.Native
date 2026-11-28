@@ -23,7 +23,7 @@ namespace Broiler.Native.Windows.Direct2D;
 /// Direct3D 11 enums and constants needed to create the backing device for Direct2D interop.
 /// We only need enough to call <see cref="NativeMethods.D3D11CreateDevice"/>.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=None; Resources=0; Fingerprint=BC2851
+// Hairs-AI:           Origin=AI; IP=Low; Security=None; Resources=0; CS=10; CL=1; Fingerprint=BC2851
 // Hairs-Human:        PENDING
 public static class D3D11Native
 {

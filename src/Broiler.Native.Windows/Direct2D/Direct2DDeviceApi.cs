@@ -20,12 +20,12 @@ using System.Runtime.InteropServices;
 
 namespace Broiler.Native.Windows.Direct2D;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=A189CB
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=9; CL=2; Fingerprint=A189CB
 // Hairs-Falsified-If: CreateD2DDeviceProc, the one delegate here, is not slot 17 of ID2D1Factory1, HRESULT CreateDevice(IDXGIDevice *dxgiDevice, ID2D1Device **d2dDevice) in d2d1_1.h
 // Hairs-Human:        PENDING
 public static class Direct2DDeviceApi
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=6E40F2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=9; CL=2; Fingerprint=6E40F2
     // Hairs-Falsified-If: CreateD2DDeviceProc is not slot 17 of ID2D1Factory1, HRESULT CreateDevice(IDXGIDevice *dxgiDevice, ID2D1Device **d2dDevice) in d2d1_1.h
     // Hairs-Human:        PENDING
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]

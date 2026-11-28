@@ -20,12 +20,12 @@ using System.Runtime.InteropServices;
 
 namespace Broiler.Native.Windows.Input;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=33D29B
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; CS=10; CL=1; Fingerprint=33D29B
 // Hairs-Falsified-If: a struct or the import differs from its winuser.h counterpart: RAWINPUTHEADER, RAWMOUSE, RAWKEYBOARD or UINT GetRawInputData(HRAWINPUT, UINT, LPVOID, PUINT, UINT)
 // Hairs-Human:        PENDING
 public static partial class RawInputReaderNative
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=777845
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=10; CL=1; Fingerprint=777845
     // Hairs-Falsified-If: Marshal.SizeOf is not 24 on 64-bit (16 on 32-bit) or Device is not at offset 8, the layout of RAWINPUTHEADER (DWORD dwType, DWORD dwSize, HANDLE hDevice, WPARAM wParam) in winuser.h
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -37,7 +37,7 @@ public static partial class RawInputReaderNative
         public IntPtr WParam;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=42EB0C
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=10; CL=1; Fingerprint=42EB0C
     // Hairs-Falsified-If: Marshal.SizeOf is not 24 or Marshal.OffsetOf of ButtonFlags is not 4 or of ButtonData not 6, the layout of RAWMOUSE in winuser.h, which puts usButtonFlags and usButtonData in a union with ULONG ulButtons after USHORT usFlags
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -52,7 +52,7 @@ public static partial class RawInputReaderNative
         public uint ExtraInformation;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=09BBF5
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=10; CL=1; Fingerprint=09BBF5
     // Hairs-Falsified-If: Marshal.SizeOf is not 16 or VKey is not at offset 6 and Message at 8, the layout of RAWKEYBOARD (USHORT MakeCode, Flags, Reserved, VKey, UINT Message, ULONG ExtraInformation) in winuser.h
     // Hairs-Human:        PENDING
     [StructLayout(LayoutKind.Sequential)]
@@ -66,7 +66,7 @@ public static partial class RawInputReaderNative
         public uint ExtraInformation;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=DCA974
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; CS=10; CL=1; Fingerprint=DCA974
     // Hairs-Falsified-If: differs from UINT GetRawInputData(HRAWINPUT hRawInput, UINT uiCommand, LPVOID pData, PUINT pcbSize, UINT cbSizeHeader) in winuser.h, where pcbSize is the byte size of pData and cbSizeHeader must be sizeof(RAWINPUTHEADER)
     // Hairs-Human:        PENDING
     [LibraryImport("user32.dll", SetLastError = true)]

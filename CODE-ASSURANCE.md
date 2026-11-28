@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `HUMAN_REVIEW.md`, `hairs.manifest.json` and every generated source header from the
 product tree.
 
-**Human-reviewed: 66 of 912 relevant units.** This report records what the
+**Human-reviewed: 66 of 1008 relevant units.** This report records what the
 annotations state and no more. A decision recorded here is one person's, bound to one
 version of one declaration, and it is not a claim that the code is assured or safe.
 
@@ -13,15 +13,15 @@ version of one declaration, and it is not a claim that the code is assured or sa
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 52 |
+| Files scanned | 60 |
 | Files not covered | 0 |
-| Files carrying an annotation | 52 |
-| Code units | 2211 |
-| Relevant | 912 |
-| Exempt by predicate | 1299 |
-| Annotated | 912 of 912 (100%) |
-| Human reviewed | 66 of 912 (7%) |
-| Unverified | 846 |
+| Files carrying an annotation | 60 |
+| Code units | 2536 |
+| Relevant | 1008 |
+| Exempt by predicate | 1528 |
+| Annotated | 1008 of 1008 (100%) |
+| Human reviewed | 66 of 1008 (7%) |
+| Unverified | 942 |
 
 ## Review states
 
@@ -29,18 +29,18 @@ version of one declaration, and it is not a claim that the code is assured or sa
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 846 |
+| HUMAN_PENDING | 942 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 66 |
 | STALE | 0 |
-| EXEMPT | 1299 |
+| EXEMPT | 1528 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 60 |
-| Low | 852 |
+| Low | 948 |
 | Medium | 0 |
 | High | 0 |
 | Unknown | 0 |
@@ -51,10 +51,10 @@ version of one declaration, and it is not a claim that the code is assured or sa
 | Value | Units |
 |---|---:|
 | None | 3 |
-| Low | 194 |
+| Low | 236 |
 | Medium | 1 |
-| High | 476 |
-| Critical | 238 |
+| High | 522 |
+| Critical | 246 |
 | *not annotated* | 0 |
 
 ## Resource impact
@@ -63,7 +63,7 @@ version of one declaration, and it is not a claim that the code is assured or sa
 |---|---:|
 | Maximum | 8 / 10 |
 | Average over annotated units | 1.1 / 10 |
-| Units scored | 912 |
+| Units scored | 1008 |
 
 ## High-security review areas
 
@@ -134,6 +134,9 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.TryGetAbsInfo(int, ushort, out int, out int, out int)` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.EviocgAbs(ushort)` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.PollFd` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mmap(void*, nuint, int, int, int, nint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mprotect(void*, nuint, int)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Munmap(void*, nuint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative.Initialize(IntPtr, out int, out int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, human line PENDING
@@ -276,6 +279,8 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Windows.ComNative.s_comWrappers` in `src/Broiler.Native.Windows/ComNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.ComNative.CoInitializeEx(IntPtr, uint)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.ComNative.CoUninitialize()` in `src/Broiler.Native.Windows/ComNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.ComNative.OleInitialize(IntPtr)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.ComNative.OleUninitialize()` in `src/Broiler.Native.Windows/ComNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.ComNative.CoTaskMemFree(IntPtr)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.ComNative.CoCreateInstance(in Guid, IntPtr, uint, in Guid, out IntPtr)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.ComNative.CoCreateInstance(ref Guid, IntPtr, uint, ref Guid, out object?)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=High, human line PENDING
@@ -284,6 +289,17 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Windows.ComNative.GetOrCreateComObject<TInterface>(IntPtr)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.ComNative.ReleaseIUnknown(IntPtr)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.ComNative.ReleaseComObject(object?)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Credentials.CredentialNative.CREDENTIAL` in `src/Broiler.Native.Windows/Credentials/CredentialNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Credentials.CredentialNative.CredRead(string, uint, uint, out IntPtr)` in `src/Broiler.Native.Windows/Credentials/CredentialNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Credentials.CredentialNative.CredWrite(ref CREDENTIAL, uint)` in `src/Broiler.Native.Windows/Credentials/CredentialNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Credentials.CredentialNative.CredDelete(string, uint, uint)` in `src/Broiler.Native.Windows/Credentials/CredentialNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Credentials.CredentialNative.CredFree(IntPtr)` in `src/Broiler.Native.Windows/Credentials/CredentialNative.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Windows.Dialogs.FileDialogNative.OPENFILENAME` in `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Dialogs.FileDialogNative.BROWSEINFO` in `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Dialogs.FileDialogNative.GetOpenFileName(ref OPENFILENAME)` in `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Dialogs.FileDialogNative.GetSaveFileName(ref OPENFILENAME)` in `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Dialogs.FileDialogNative.SHBrowseForFolder(ref BROWSEINFO)` in `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Dialogs.FileDialogNative.SHGetPathFromIDListEx(IntPtr, char*, int, int)` in `src/Broiler.Native.Windows/Dialogs/FileDialogNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.Direct2D.ComPtr` in `src/Broiler.Native.Windows/Direct2D/ComPtr.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.Direct2D.ComPtr.QueryInterfaceProc` in `src/Broiler.Native.Windows/Direct2D/ComPtr.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.Direct2D.ComPtr.AddRefProc` in `src/Broiler.Native.Windows/Direct2D/ComPtr.cs` - Security=High, human line PENDING
@@ -376,6 +392,36 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Windows.Direct2D.NativeMethods.ThrowIfFailed(int, string)` in `src/Broiler.Native.Windows/Direct2D/NativeMethods.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.HwndNative` in `src/Broiler.Native.Windows/HwndNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.HwndNative.IsWindow(nint)` in `src/Broiler.Native.Windows/HwndNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvGetCapability(WhvCapabilityCode, void*, uint, uint*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvCreatePartition(nint*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvSetupPartition(nint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvDeletePartition(nint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvSetPartitionProperty(nint, WhvPartitionPropertyCode, void*, uint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvGetPartitionProperty(nint, WhvPartitionPropertyCode, void*, uint, uint*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvMapGpaRange(nint, void*, ulong, ulong, WhvMapGpaRangeFlags)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvUnmapGpaRange(nint, ulong, ulong)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvTranslateGva(nint, uint, ulong, WhvTranslateGvaFlags, WhvTranslateGvaResultCode*, ulong*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvCreateVirtualProcessor(nint, uint, uint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvDeleteVirtualProcessor(nint, uint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvRunVirtualProcessor(nint, uint, void*, uint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvCancelRunVirtualProcessor(nint, uint, uint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvGetVirtualProcessorRegisters(nint, uint, WhvRegisterName*, uint, WhvRegisterValue*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvSetVirtualProcessorRegisters(nint, uint, WhvRegisterName*, uint, WhvRegisterValue*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvEmulatorCreateEmulator(WhvEmulatorCallbacks*, nint*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvEmulatorDestroyEmulator(nint)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvEmulatorTryIoEmulation(nint, void*, WhvVpExitContext*, WhvIoPortAccessContext*, WhvEmulatorStatus*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvNative.WHvEmulatorTryMmioEmulation(nint, void*, WhvVpExitContext*, WhvMemoryAccessContext*, WhvEmulatorStatus*)` in `src/Broiler.Native.Windows/HyperV/WhvNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvSegmentRegister` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvTableRegister` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvRegisterValue` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvVpExitContext` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvMemoryAccessContext` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvIoPortAccessContext` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvRunVpExitContext` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvEmulatorMemoryAccessInfo` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvEmulatorIoAccessInfo` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvEmulatorCallbacks` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Windows.HyperV.WhvEmulatorStatus` in `src/Broiler.Native.Windows/HyperV/WhvTypes.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.Input.RawInputReaderNative` in `src/Broiler.Native.Windows/Input/RawInputReaderNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.Input.RawInputReaderNative.RawInputHeader` in `src/Broiler.Native.Windows/Input/RawInputReaderNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.Input.RawInputReaderNative.RawMouse` in `src/Broiler.Native.Windows/Input/RawInputReaderNative.cs` - Security=High, human line PENDING
@@ -556,6 +602,12 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Windows.MediaFoundation.MediaFoundationPlatformNative.MFShutdown()` in `src/Broiler.Native.Windows/MediaFoundation/MediaFoundationPlatformNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.MediaFoundation.MediaFoundationPlatformNative.MFCreateAttributes(out IMFAttributes, uint)` in `src/Broiler.Native.Windows/MediaFoundation/MediaFoundationPlatformNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.MediaFoundation.MediaFoundationPlatformNative.MFCreateAttributes(out IntPtr, uint)` in `src/Broiler.Native.Windows/MediaFoundation/MediaFoundationPlatformNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Memory.VirtualMemoryNative.VirtualAlloc(void*, nuint, uint, uint)` in `src/Broiler.Native.Windows/Memory/VirtualMemoryNative.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Windows.Memory.VirtualMemoryNative.VirtualProtect(void*, nuint, uint, uint*)` in `src/Broiler.Native.Windows/Memory/VirtualMemoryNative.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Windows.Memory.VirtualMemoryNative.VirtualFree(void*, nuint, uint)` in `src/Broiler.Native.Windows/Memory/VirtualMemoryNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Memory.VirtualMemoryNative.FlushInstructionCache(void*, void*, nuint)` in `src/Broiler.Native.Windows/Memory/VirtualMemoryNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Network.IpHelperNative.GetExtendedTcpTable(IntPtr, ref int, bool, int, int, uint)` in `src/Broiler.Native.Windows/Network/IpHelperNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.Network.IpHelperNative.GetExtendedUdpTable(IntPtr, ref int, bool, int, int, uint)` in `src/Broiler.Native.Windows/Network/IpHelperNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.PerformanceCounterNative` in `src/Broiler.Native.Windows/PerformanceCounterNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.PerformanceCounterNative.QueryPerformanceCounter(out long)` in `src/Broiler.Native.Windows/PerformanceCounterNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.PerformanceCounterNative.QueryPerformanceFrequency(out long)` in `src/Broiler.Native.Windows/PerformanceCounterNative.cs` - Security=High, human line PENDING
@@ -580,6 +632,7 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Windows.Printing.PrintSpoolerNative.DocumentProperties(IntPtr, IntPtr, string, IntPtr, IntPtr, uint)` in `src/Broiler.Native.Windows/Printing/PrintSpoolerNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.Printing.PrintSpoolerNative.DeviceCapabilities(string, string?, ushort, IntPtr, IntPtr)` in `src/Broiler.Native.Windows/Printing/PrintSpoolerNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.Printing.PRINTER_INFO_4W` in `src/Broiler.Native.Windows/Printing/PrintSpoolerNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.RegistryNative.RegGetValue(IntPtr, string?, string?, uint, out uint, out int, ref uint)` in `src/Broiler.Native.Windows/RegistryNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.Wasapi.WindowsWasapiNative` in `src/Broiler.Native.Windows/Wasapi/WindowsWasapiNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.Wasapi.WindowsWasapiNative.PropVariantClear(ref PropVariant)` in `src/Broiler.Native.Windows/Wasapi/WindowsWasapiNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.Wasapi.WindowsWasapiNative.CreateEventW(IntPtr, bool, bool, string?)` in `src/Broiler.Native.Windows/Wasapi/WindowsWasapiNative.cs` - Security=Critical, human line PENDING
@@ -779,6 +832,7 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Windows.WindowNative.GetWindowText(IntPtr, char*, int)` in `src/Broiler.Native.Windows/WindowNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.WindowNative.GetWindowText(IntPtr, Span<char>)` in `src/Broiler.Native.Windows/WindowNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.WindowNative.GetWindowText(IntPtr, StringBuilder, int)` in `src/Broiler.Native.Windows/WindowNative.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Windows.WindowNative.EnumDisplayMonitors(IntPtr, IntPtr, delegate* unmanaged<IntPtr, IntPtr, RECT*, IntPtr, int>, IntPtr)` in `src/Broiler.Native.Windows/WindowNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.NativeLibraryProbe` in `src/Broiler.Native/NativeLibraryProbe.cs` - Security=High, human line MaiRat; Fingerprint=82A0F5
 - `Broiler.Native.NativeLibraryProbe.IsAvailable(string)` in `src/Broiler.Native/NativeLibraryProbe.cs` - Security=High, human line MaiRat; Fingerprint=A7B31A
 
@@ -786,8 +840,8 @@ version of one declaration, and it is not a claim that the code is assured or sa
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 714 |
-| Units required to carry one | 714 |
+| Units carrying a criterion | 768 |
+| Units required to carry one | 768 |
 | Required and missing | 0 |
 
 A `// Hairs-Falsified-If:` line states, at the declaration, the observation that would make
@@ -814,9 +868,9 @@ that the rule is reviewable in one place rather than in several hundred.
 | CompilerSuppliedRecordOrEnumMember | 0 |
 | DelegatingOverrideOrOperator | 0 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 339 |
-| EnumMemberOfADeclaredVocabulary | 193 |
-| NamedValue | 723 |
+| FieldDeclaringStorage | 438 |
+| EnumMemberOfADeclaredVocabulary | 287 |
+| NamedValue | 759 |
 | DeclaredInSource | 0 |
 
 `NamedValue` is this component's choice (`"namedValues": "watched"`): a `const`
@@ -846,14 +900,14 @@ through a `<Compile Include>` it states, is left out of the record.
 ## Change detection
 
 `hairs.manifest.json` lists **every** code unit in the 5 covered assemblies -
-2211 of them, exempt and relevant alike - with the fingerprint of its declaration.
+2536 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. What the manifest adds is that a unit the exemption predicate treats as
 trivial is no longer invisible: a semantic change to one moves a value in a generated file
 the check compares byte for byte. `dotnet tool run hairs -- assurance check --root .` holds the manifest to the tree.
 
-Beside the units it lists **every covered file** - 52 of them - with a
+Beside the units it lists **every covered file** - 60 of them - with a
 fingerprint over the complete token stream of its compilation unit. A unit entry exists only
 for a declaration kind the scanner enumerates, and an enumeration is a whitelist: an
 `[assembly: ...]` attribute is a member of nothing and can be in no unit at all.
