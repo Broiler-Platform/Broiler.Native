@@ -10,7 +10,7 @@ The architecture of `Broiler.Native` is governed by [ADR 0001: Native API owners
 
 ### The Inverted Native Boundary
 
-Historically, native declarations were scattered across domain libraries (`Broiler.Graphics`, `Broiler.Input`, `Broiler.Media`). `Broiler.Native` unifies these low-level bindings into a dedicated, foundational layer.
+Historically, native declarations were scattered across domain libraries (`Broiler.Graphics`, `Broiler.Input`, `Broiler.Media`, `Broiler.Hosting`, and sibling components). `Broiler.Native` unifies these low-level bindings into a dedicated, foundational layer.
 
 ```mermaid
 flowchart TD
@@ -18,6 +18,7 @@ flowchart TD
         Graphics["Broiler.Graphics"]
         Input["Broiler.Input"]
         Media["Broiler.Media"]
+        Hosting["Broiler.Hosting"]
     end
 
     subgraph Native["Broiler.Native (Foundational Layer)"]
@@ -34,6 +35,8 @@ flowchart TD
     Input --> Win
     Input --> Lin
     Media --> Win
+    Hosting --> Win
+    Hosting --> Lin
     Win --> Core
     Lin --> Core
     And --> Core
@@ -87,8 +90,8 @@ pwsh --version  # or powershell -Command "$PSVersionTable.PSVersion"
 The project uses the modern solution format `Broiler.Native.slnx`:
 
 - `src/Broiler.Native/`: Core library probing (`NativeLibraryProbe`).
-- `src/Broiler.Native.Windows/`: Windows Win32, DirectX, WIC, WASAPI, Media Foundation.
-- `src/Broiler.Native.Linux/`: Linux libc/evdev, X11, OpenGL, Vulkan.
+- `src/Broiler.Native.Windows/`: Windows Win32, DWM, clipboard, registry, credentials, dialogs, UI Automation, IMM, DirectX, WIC, WIA, WASAPI, Media Foundation, printing, virtual memory, IP Helper, and Hyper-V WHV.
+- `src/Broiler.Native.Linux/`: Linux libc/evdev, Unix memory, X11, OpenGL, Vulkan, CUPS printing, and SANE scanning.
 - `src/Broiler.Native.Android/`: Android EGL, GLES, ANativeWindow, dynamic resolver.
 - `src/Broiler.Native.All/`: Meta-package referencing all native platforms.
 - `src/tests/Broiler.Native.Tests/`: Self-contained console test harness.
@@ -247,7 +250,7 @@ The repository uses GitHub Actions for continuous integration and publishing exc
 ### Continuous Integration (`ci.yml`)
 
 - Runs on every push to `main` and on pull requests.
-- Matrix builds across `ubuntu-latest` and `windows-latest`.
+- Matrix builds across `ubuntu-24.04` and `windows-latest`.
 - Runs unit tests and version resolution tests.
 - Windows runner packs and validates all 5 packages, verifies a fresh consumer restore from NuGet.org (the no-push pack dry run), and uploads them as the `nuget-packages` artifact.
 

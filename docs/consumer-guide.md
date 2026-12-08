@@ -2,7 +2,7 @@
 
 `Broiler.Native` provides high-performance, zero-allocation, NativeAOT-ready .NET 10 interop bindings for operating-system and hardware graphics, audio, input, and windowing APIs across Windows, Linux, and Android.
 
-This guide is designed for developers consuming `Broiler.Native` directly in applications or through higher-level libraries such as `Broiler.Graphics`, `Broiler.Input`, and `Broiler.Media`.
+This guide is designed for developers consuming `Broiler.Native` directly in applications or through higher-level libraries such as `Broiler.Graphics`, `Broiler.Input`, `Broiler.Media`, and `Broiler.Hosting`.
 
 ---
 
@@ -11,8 +11,8 @@ This guide is designed for developers consuming `Broiler.Native` directly in app
 | Package | Target OS | Key Functionality |
 | :--- | :--- | :--- |
 | **`Broiler.Native`** | Any (.NET 10) | Lightweight core containing `NativeLibraryProbe` for non-throwing dynamic library availability checks. Zero external dependencies. |
-| **`Broiler.Native.Windows`** | Windows (`net10.0`) | Win32 Windowing, Message Loop, Raw Input, Performance Counters, COM & `ComPtr<T>`, Direct2D, DirectWrite, DXGI, Direct3D 11, WIC (Windows Imaging Component), WASAPI audio, Media Foundation capture and playback. |
-| **`Broiler.Native.Linux`** | Linux (`net10.0`) | libc/evdev input, `poll`, X11, EGL, OpenGL dynamic function loading, OpenGL driver diagnostic queries, Vulkan instance and physical device enumeration. |
+| **`Broiler.Native.Windows`** | Windows (`net10.0`) | Win32 Windowing, Message Loop, DWM, Clipboard, Registry, Credentials, File Dialogs, UI Automation, IMM, Raw Input, Performance Counters, COM & `ComPtr<T>`, Direct2D, DirectWrite, DXGI, Direct3D 11, WIC, WIA scanning, WASAPI audio, Media Foundation capture and playback, printing (`winspool.drv` and `gdi32`), virtual memory, IP Helper, and Hyper-V WHV. |
+| **`Broiler.Native.Linux`** | Linux (`net10.0`) | libc/evdev input, `poll`, Unix memory (`mmap`/`mprotect`), X11, EGL, OpenGL dynamic function loading and driver diagnostic queries, Vulkan instance and physical device enumeration, CUPS printing (`libcups.so.2`), and SANE scanning (`libsane.so.1`). |
 | **`Broiler.Native.Android`** | Android (`net10.0`) | EGL, OpenGL ES 2.0 / 3.0, `ANativeWindow`, and an automated assembly-scoped `DllImportResolver` handling device-specific library sonames (`libEGL.so`, `libGLESv3.so`, `libGLESv2.so`, `libandroid.so`). |
 | **`Broiler.Native.All`** | Any (.NET 10) | Metapackage referencing all platform packages for multi-target or cross-platform codebases. |
 
@@ -44,8 +44,8 @@ Referencing a platform package does **not** load native libraries until an entry
 
 | Platform | Host Requirements |
 | :--- | :--- |
-| **Windows** | Windows 10 (version 1809+) or Windows 11 (x64, arm64). No C++ desktop workload or Windows SDK required at runtime. Standard OS system DLLs (`kernel32.dll`, `user32.dll`, `gdi32.dll`, `d2d1.dll`, `dwrite.dll`, `dxgi.dll`, `d3d11.dll`, `windowscodecs.dll`, `mfplat.dll`, `mf.dll`). |
-| **Linux** | Linux kernel 4.19+ with glibc 2.28+ (x86_64, aarch64). Required shared objects depend on features invoked: `libc.so.6`, `libX11.so.6` (X11), `libEGL.so.1` (EGL), `libGL.so.1` (OpenGL), `libvulkan.so.1` (Vulkan). |
+| **Windows** | Windows 10 (version 1809+) or Windows 11 (x64, arm64). No C++ desktop workload or Windows SDK required at runtime. Standard OS system DLLs (`kernel32.dll`, `user32.dll`, `gdi32.dll`, `winspool.drv`, `dwmapi.dll`, `advapi32.dll`, `comdlg32.dll`, `ole32.dll`, `oleaut32.dll`, `imm32.dll`, `iphlpapi.dll`, `d2d1.dll`, `dwrite.dll`, `dxgi.dll`, `d3d11.dll`, `windowscodecs.dll`, `mfplat.dll`, `mf.dll`); Hyper-V WHV APIs (`WinHvPlatform.dll`) require the Windows Hypervisor Platform feature. |
+| **Linux** | Linux kernel 4.19+ with glibc 2.28+ (x86_64, aarch64). Required shared objects depend on features invoked: `libc.so.6`, `libX11.so.6` (X11), `libEGL.so.1` (EGL), `libGL.so.1` (OpenGL), `libvulkan.so.1` (Vulkan), `libcups.so.2` (CUPS printing), `libsane.so.1` (SANE scanning). |
 | **Android** | Android API 21+ (64-bit ARM / x86_64). OpenGL ES 3.0 requires Android API 18+. Standard Android NDK shared objects (`libEGL.so`, `libGLESv3.so` or `libGLESv2.so`, `libandroid.so`). |
 
 ---
@@ -240,22 +240,36 @@ if (fd >= 0)
 
 ### 5. Linux Vulkan & OpenGL Driver Diagnostics (`Broiler.Native.Linux`)
 
-Enumerate physical devices and OpenGL driver details without pulling in heavy graphics framework layers:
+Inspect Vulkan physical device properties and OpenGL driver details without pulling in heavy graphics framework layers:
 
 ```csharp
 using System;
 using Broiler.Native.Linux.Vulkan;
 using Broiler.Native.Linux.OpenGL;
 
-// Vulkan enumeration
-var devices = LinuxVulkanDeviceInfo.Enumerate();
-foreach (var device in devices)
+// Vulkan physical device enumeration (with an active VkInstance)
+uint count = 0;
+LinuxVulkanNative.ThrowIfFailed(
+    LinuxVulkanNative.EnumeratePhysicalDevices(vkInstance, ref count, null),
+    "vkEnumeratePhysicalDevices");
+
+if (count > 0)
 {
-    Console.WriteLine($"Found Vulkan device: {device.DeviceName} ({device.DeviceType}) Driver: {device.DriverVersion}");
+    var physicalDevices = new IntPtr[count];
+    LinuxVulkanNative.ThrowIfFailed(
+        LinuxVulkanNative.EnumeratePhysicalDevices(vkInstance, ref count, physicalDevices),
+        "vkEnumeratePhysicalDevices");
+
+    foreach (IntPtr physicalDevice in physicalDevices)
+    {
+        LinuxVulkanDeviceInfo device = LinuxVulkanNative.GetPhysicalDeviceInfo(physicalDevice);
+        Console.WriteLine($"Found Vulkan device: {device.Name} ({device.DeviceType}) Driver: {device.DriverVersion}");
+    }
 }
 
-// OpenGL driver query
-var glInfo = LinuxOpenGlDriverInfo.Query();
+// OpenGL driver query (requires a current EGL/OpenGL context)
+var gl = new LinuxOpenGlFunctions();
+LinuxOpenGlDriverInfo glInfo = gl.GetDriverInfo();
 Console.WriteLine($"GL Renderer: {glInfo.Renderer}, Vendor: {glInfo.Vendor}, Version: {glInfo.Version}");
 ```
 
@@ -295,6 +309,6 @@ dotnet publish -c Release -r win-x64 /p:PublishAot=true
 
 ## Dependency Guidance for Broiler Consumers
 
-- If you are building a component in the `Broiler-Platform` ecosystem (e.g. `Broiler.Graphics`, `Broiler.Input`, `Broiler.Media`), declare your dependency on `Broiler.Native.*` in `Directory.Packages.props`.
+- If you are building a component in the `Broiler-Platform` ecosystem (e.g. `Broiler.Graphics`, `Broiler.Input`, `Broiler.Media`, `Broiler.Hosting`), declare your dependency on `Broiler.Native.*` in `Directory.Packages.props`.
 - In a sibling local checkout scenario, consumer builds can map to project references using `BroilerNativeRoot`.
 - Standalone builds automatically restore the packages from [NuGet.org](https://www.nuget.org/packages?q=Broiler.Native).

@@ -71,6 +71,9 @@ Graphics. Associated native driver descriptions and native exceptions move here.
 | `Broiler.VM/src/Broiler.VM.HyperV/.../Interop/Kernel32.cs`, `Broiler.VM.Profile.MachineCode/VmNativePage.Windows.cs` | `src/Broiler.Native.Windows/Memory/VirtualMemoryNative.cs` |
 | `Broiler.VM/src/Broiler.VM.HyperV/.../Interop/WhvNative.cs`, `WhvTypes.cs` | `src/Broiler.Native.Windows/HyperV/WhvNative.cs`, `WhvTypes.cs` |
 | `Broiler.VM/src/Broiler.VM.Profile.MachineCode/VmNativePage.Unix.cs` | `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` |
+| Native printing support (PR #5) | `src/Broiler.Native.Windows/Printing/PrintDeviceNative.cs`, `src/Broiler.Native.Windows/Printing/PrintSpoolerNative.cs`, `src/Broiler.Native.Linux/Printing/CupsNative.cs` |
+| Native scanner support (WIA / SANE) | `src/Broiler.Native.Windows/Wia/WindowsWiaNative.cs`, `src/Broiler.Native.Linux/Scanner/LinuxSaneNative.cs` |
+| Media Foundation shared attributes & platform startup | `src/Broiler.Native.Windows/MediaFoundation/IMFAttributes.cs`, `src/Broiler.Native.Windows/MediaFoundation/MediaFoundationPlatformNative.cs` |
 
 Additional consolidation:
 
