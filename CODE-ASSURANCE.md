@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `HUMAN_REVIEW.md`, `hairs.manifest.json` and every generated source header from the
 product tree.
 
-**Human-reviewed: 66 of 1008 relevant units.** This report records what the
+**Human-reviewed: 77 of 1008 relevant units.** This report records what the
 annotations state and no more. A decision recorded here is one person's, bound to one
 version of one declaration, and it is not a claim that the code is assured or safe.
 
@@ -20,8 +20,8 @@ version of one declaration, and it is not a claim that the code is assured or sa
 | Relevant | 1008 |
 | Exempt by predicate | 1528 |
 | Annotated | 1008 of 1008 (100%) |
-| Human reviewed | 66 of 1008 (7%) |
-| Unverified | 942 |
+| Human reviewed | 77 of 1008 (8%) |
+| Unverified | 931 |
 
 ## Review states
 
@@ -29,9 +29,9 @@ version of one declaration, and it is not a claim that the code is assured or sa
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 942 |
+| HUMAN_PENDING | 931 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
-| VERIFIED | 66 |
+| VERIFIED | 77 |
 | STALE | 0 |
 | EXEMPT | 1528 |
 
@@ -117,13 +117,13 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Android.AndroidNativeLibraries.Resolve(string, Assembly, DllImportSearchPath?)` in `src/Broiler.Native.Android/AndroidNativeLibraries.cs` - Security=High, human line MaiRat; Fingerprint=CE82F0
 - `Broiler.Native.Android.AndroidNativeLibraries.TryLoadAny(IReadOnlyList<string>, out string)` in `src/Broiler.Native.Android/AndroidNativeLibraries.cs` - Security=High, human line MaiRat; Fingerprint=C11A03
 - `Broiler.Native.Android.AndroidNativeWindowNative` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=Critical, human line PENDING
-- `Broiler.Native.Android.AndroidNativeWindowNative.FromSurface(IntPtr, IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=Critical, human line PENDING
-- `Broiler.Native.Android.AndroidNativeWindowNative.Acquire(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line PENDING
-- `Broiler.Native.Android.AndroidNativeWindowNative.Release(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line PENDING
-- `Broiler.Native.Android.AndroidNativeWindowNative.GetWidth(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line PENDING
-- `Broiler.Native.Android.AndroidNativeWindowNative.GetHeight(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line PENDING
-- `Broiler.Native.Android.AndroidNativeWindowNative.GetFormat(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line PENDING
-- `Broiler.Native.Android.AndroidNativeWindowNative.SetBuffersGeometry(IntPtr, int, int, int)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Android.AndroidNativeWindowNative.FromSurface(IntPtr, IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=Critical, human line MaiRat; Fingerprint=F68393
+- `Broiler.Native.Android.AndroidNativeWindowNative.Acquire(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line MaiRat; Fingerprint=F2F5A1
+- `Broiler.Native.Android.AndroidNativeWindowNative.Release(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line MaiRat; Fingerprint=8A97DE
+- `Broiler.Native.Android.AndroidNativeWindowNative.GetWidth(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line MaiRat; Fingerprint=914A39
+- `Broiler.Native.Android.AndroidNativeWindowNative.GetHeight(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line MaiRat; Fingerprint=ABB058
+- `Broiler.Native.Android.AndroidNativeWindowNative.GetFormat(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line MaiRat; Fingerprint=16B613
+- `Broiler.Native.Android.AndroidNativeWindowNative.SetBuffersGeometry(IntPtr, int, int, int)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line MaiRat; Fingerprint=5A7772
 - `Broiler.Native.Linux.Input.LinuxNativeMethods` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.Open(string, int)` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=High, human line MaiRat; Fingerprint=B96AC4
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.Read(int, byte[], nuint)` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, human line MaiRat; Fingerprint=B87244
@@ -134,9 +134,9 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.TryGetAbsInfo(int, ushort, out int, out int, out int)` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.EviocgAbs(ushort)` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.PollFd` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, human line PENDING
-- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mmap(void*, nuint, int, int, int, nint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, human line PENDING
-- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mprotect(void*, nuint, int)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, human line PENDING
-- `Broiler.Native.Linux.Memory.UnixMemoryNative.Munmap(void*, nuint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mmap(void*, nuint, int, int, int, nint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, human line MaiRat; Fingerprint=34ED90
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mprotect(void*, nuint, int)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, human line MaiRat; Fingerprint=B16874
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Munmap(void*, nuint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=High, human line MaiRat; Fingerprint=C7DB4F
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative.Initialize(IntPtr, out int, out int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, human line PENDING

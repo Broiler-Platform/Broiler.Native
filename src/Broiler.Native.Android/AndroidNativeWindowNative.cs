@@ -6,12 +6,12 @@
 // Relevant units:   8
 // Annotated:        8/8
 // Exempt:           2
-// Human-reviewed:   0/8
+// Human-reviewed:   7/8
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         8/8
 // Resource impact:  3/10 max
-// Unverified:       8
+// Unverified:       1
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -48,43 +48,43 @@ public static partial class AndroidNativeWindowNative
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=10; CL=1; Fingerprint=F68393
     // Hairs-Falsified-If: the reference that ANativeWindow* ANativeWindow_fromSurface(JNIEnv* env, jobject surface) in android/native_window_jni.h acquires on the returned window is not dropped by exactly one Release
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=F68393
     [LibraryImport(AndroidNativeLibraries.AndroidRuntime, EntryPoint = "ANativeWindow_fromSurface")]
     public static partial IntPtr FromSurface(IntPtr jniEnvironment, IntPtr surface);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=F2F5A1
     // Hairs-Falsified-If: a reference added by void ANativeWindow_acquire(ANativeWindow* window) in android/native_window.h is not dropped by exactly one Release
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=F2F5A1
     [LibraryImport(AndroidNativeLibraries.AndroidRuntime, EntryPoint = "ANativeWindow_acquire")]
     public static partial void Acquire(IntPtr window);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=8A97DE
     // Hairs-Falsified-If: Release drops a reference its caller did not take through FromSurface or Acquire, against void ANativeWindow_release(ANativeWindow* window) in android/native_window.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=8A97DE
     [LibraryImport(AndroidNativeLibraries.AndroidRuntime, EntryPoint = "ANativeWindow_release")]
     public static partial void Release(IntPtr window);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=914A39
     // Hairs-Falsified-If: differs from int32_t ANativeWindow_getWidth(ANativeWindow* window) in android/native_window.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=914A39
     [LibraryImport(AndroidNativeLibraries.AndroidRuntime, EntryPoint = "ANativeWindow_getWidth")]
     public static partial int GetWidth(IntPtr window);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=ABB058
     // Hairs-Falsified-If: differs from int32_t ANativeWindow_getHeight(ANativeWindow* window) in android/native_window.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=ABB058
     [LibraryImport(AndroidNativeLibraries.AndroidRuntime, EntryPoint = "ANativeWindow_getHeight")]
     public static partial int GetHeight(IntPtr window);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=16B613
     // Hairs-Falsified-If: differs from int32_t ANativeWindow_getFormat(ANativeWindow* window) in android/native_window.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=16B613
     [LibraryImport(AndroidNativeLibraries.AndroidRuntime, EntryPoint = "ANativeWindow_getFormat")]
     public static partial int GetFormat(IntPtr window);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=10; CL=1; Fingerprint=5A7772
     // Hairs-Falsified-If: differs from int32_t ANativeWindow_setBuffersGeometry(ANativeWindow* window, int32_t width, int32_t height, int32_t format) in android/native_window.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=5A7772
     [LibraryImport(AndroidNativeLibraries.AndroidRuntime, EntryPoint = "ANativeWindow_setBuffersGeometry")]
     public static partial int SetBuffersGeometry(IntPtr window, int width, int height, int format);
 }

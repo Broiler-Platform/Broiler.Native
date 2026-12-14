@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `hairs.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PARTIAL.** Human-reviewed: 66 of 1008 relevant units. `dotnet tool run hairs -- assurance check --root . --release`
+> **Status: PARTIAL.** Human-reviewed: 77 of 1008 relevant units. `dotnet tool run hairs -- assurance check --root . --release`
 > fails while any relevant unit is without a decision bound to its current fingerprint.
 
 ## 1. How To Use This File
@@ -54,8 +54,8 @@ did, which is the narrower and the more useful of the two.
 | Relevant | 1008 |
 | Exempt | 1528 |
 | Assessed | 1008 of 1008 (100%) |
-| Human reviewed | 66 of 1008 (7%) |
-| Unverified | 942 |
+| Human reviewed | 77 of 1008 (8%) |
+| Unverified | 931 |
 | Aliases naming a decision | 1 |
 
 ## 4. Review States
@@ -67,9 +67,9 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 942 |
+| HUMAN_PENDING | 931 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
-| VERIFIED | 66 |
+| VERIFIED | 77 |
 | STALE | 0 |
 | EXEMPT | 1528 |
 
@@ -81,7 +81,7 @@ declaration has changed since.
 
 | Alias | Units | Files | Current | Outrun |
 |---|---:|---:|---:|---:|
-| MaiRat | 66 | 10 | 66 | 0 |
+| MaiRat | 77 | 12 | 77 | 0 |
 
 ## 6. Coverage By File
 
@@ -93,11 +93,11 @@ relevant units in a state that blocks a release.
 | `src/Broiler.Native.Android/AndroidEglNative.cs` | 46 | 17 | 29 | 0 | Low | Critical | 17/17 |
 | `src/Broiler.Native.Android/AndroidGlesNative.cs` | 52 | 27 | 25 | 0 | Low | Critical | 27/27 |
 | `src/Broiler.Native.Android/AndroidNativeLibraries.cs` | 11 | 5 | 6 | 0 | Low | High | 5/5 |
-| `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` | 10 | 8 | 2 | 8 | Low | Critical | 8/8 |
+| `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` | 10 | 8 | 2 | 1 | Low | Critical | 8/8 |
 | `src/Broiler.Native.Android/AndroidOpenGlEsDriverInfo.cs` | 2 | 2 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Android/AndroidOpenGlEsException.cs` | 3 | 3 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` | 30 | 10 | 20 | 7 | Low | Critical | 10/10 |
-| `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` | 11 | 4 | 7 | 4 | Low | Critical | 3/3 |
+| `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` | 11 | 4 | 7 | 0 | Low | Critical | 3/3 |
 | `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` | 36 | 15 | 21 | 15 | Low | Critical | 15/15 |
 | `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlDriverInfo.cs` | 2 | 2 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlException.cs` | 3 | 3 | 0 | 0 | Low | Low | 0/0 |
@@ -205,6 +205,13 @@ states it.
 - `Broiler.Native.Android.AndroidNativeLibraries.EnsureRegistered()` in `src/Broiler.Native.Android/AndroidNativeLibraries.cs` - MaiRat; Fingerprint=AFC9D0
 - `Broiler.Native.Android.AndroidNativeLibraries.Resolve(string, Assembly, DllImportSearchPath?)` in `src/Broiler.Native.Android/AndroidNativeLibraries.cs` - MaiRat; Fingerprint=CE82F0
 - `Broiler.Native.Android.AndroidNativeLibraries.TryLoadAny(IReadOnlyList<string>, out string)` in `src/Broiler.Native.Android/AndroidNativeLibraries.cs` - MaiRat; Fingerprint=C11A03
+- `Broiler.Native.Android.AndroidNativeWindowNative.FromSurface(IntPtr, IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - MaiRat; Fingerprint=F68393
+- `Broiler.Native.Android.AndroidNativeWindowNative.Acquire(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - MaiRat; Fingerprint=F2F5A1
+- `Broiler.Native.Android.AndroidNativeWindowNative.Release(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - MaiRat; Fingerprint=8A97DE
+- `Broiler.Native.Android.AndroidNativeWindowNative.GetWidth(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - MaiRat; Fingerprint=914A39
+- `Broiler.Native.Android.AndroidNativeWindowNative.GetHeight(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - MaiRat; Fingerprint=ABB058
+- `Broiler.Native.Android.AndroidNativeWindowNative.GetFormat(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - MaiRat; Fingerprint=16B613
+- `Broiler.Native.Android.AndroidNativeWindowNative.SetBuffersGeometry(IntPtr, int, int, int)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - MaiRat; Fingerprint=5A7772
 - `Broiler.Native.Android.AndroidOpenGlEsDriverInfo` in `src/Broiler.Native.Android/AndroidOpenGlEsDriverInfo.cs` - MaiRat; Fingerprint=87D2FA
 - `Broiler.Native.Android.AndroidOpenGlEsDriverInfo.ToDiagnosticString()` in `src/Broiler.Native.Android/AndroidOpenGlEsDriverInfo.cs` - MaiRat; Fingerprint=345A91
 - `Broiler.Native.Android.AndroidOpenGlEsException` in `src/Broiler.Native.Android/AndroidOpenGlEsException.cs` - MaiRat; Fingerprint=3D13C8
@@ -213,6 +220,10 @@ states it.
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.Open(string, int)` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - MaiRat; Fingerprint=B96AC4
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.Read(int, byte[], nuint)` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - MaiRat; Fingerprint=B87244
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.Poll(PollFd[], nuint, int)` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - MaiRat; Fingerprint=D0C8DE
+- `Broiler.Native.Linux.Memory.UnixMemoryNative` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - MaiRat; Fingerprint=112BAC
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mmap(void*, nuint, int, int, int, nint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - MaiRat; Fingerprint=34ED90
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mprotect(void*, nuint, int)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - MaiRat; Fingerprint=B16874
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Munmap(void*, nuint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - MaiRat; Fingerprint=C7DB4F
 - `Broiler.Native.Linux.OpenGL.LinuxOpenGlDriverInfo` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlDriverInfo.cs` - MaiRat; Fingerprint=1A8EF8
 - `Broiler.Native.Linux.OpenGL.LinuxOpenGlDriverInfo.ToDiagnosticString()` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlDriverInfo.cs` - MaiRat; Fingerprint=77BC4A
 - `Broiler.Native.Linux.OpenGL.LinuxOpenGlException` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlException.cs` - MaiRat; Fingerprint=3783A6
@@ -333,19 +344,19 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a successful probe leaves the probed library loaded because the handle it opened is not freed before the name is reported
 - `Broiler.Native.Android.AndroidNativeWindowNative` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=Critical, Spec=none cited, `8121EE`, PENDING
   - Falsified if: an import here differs from its prototype in android/native_window.h or android/native_window_jni.h, where the window is ANativeWindow*, env and surface are JNIEnv* and jobject, and widths, heights, formats and results are int32_t
-- `Broiler.Native.Android.AndroidNativeWindowNative.FromSurface(IntPtr, IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=Critical, Spec=none cited, `F68393`, PENDING
+- `Broiler.Native.Android.AndroidNativeWindowNative.FromSurface(IntPtr, IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=Critical, Spec=none cited, `F68393`, MaiRat; Fingerprint=F68393
   - Falsified if: the reference that ANativeWindow* ANativeWindow_fromSurface(JNIEnv* env, jobject surface) in android/native_window_jni.h acquires on the returned window is not dropped by exactly one Release
-- `Broiler.Native.Android.AndroidNativeWindowNative.Acquire(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `F2F5A1`, PENDING
+- `Broiler.Native.Android.AndroidNativeWindowNative.Acquire(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `F2F5A1`, MaiRat; Fingerprint=F2F5A1
   - Falsified if: a reference added by void ANativeWindow_acquire(ANativeWindow* window) in android/native_window.h is not dropped by exactly one Release
-- `Broiler.Native.Android.AndroidNativeWindowNative.Release(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `8A97DE`, PENDING
+- `Broiler.Native.Android.AndroidNativeWindowNative.Release(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `8A97DE`, MaiRat; Fingerprint=8A97DE
   - Falsified if: Release drops a reference its caller did not take through FromSurface or Acquire, against void ANativeWindow_release(ANativeWindow* window) in android/native_window.h
-- `Broiler.Native.Android.AndroidNativeWindowNative.GetWidth(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `914A39`, PENDING
+- `Broiler.Native.Android.AndroidNativeWindowNative.GetWidth(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `914A39`, MaiRat; Fingerprint=914A39
   - Falsified if: differs from int32_t ANativeWindow_getWidth(ANativeWindow* window) in android/native_window.h
-- `Broiler.Native.Android.AndroidNativeWindowNative.GetHeight(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `ABB058`, PENDING
+- `Broiler.Native.Android.AndroidNativeWindowNative.GetHeight(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `ABB058`, MaiRat; Fingerprint=ABB058
   - Falsified if: differs from int32_t ANativeWindow_getHeight(ANativeWindow* window) in android/native_window.h
-- `Broiler.Native.Android.AndroidNativeWindowNative.GetFormat(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `16B613`, PENDING
+- `Broiler.Native.Android.AndroidNativeWindowNative.GetFormat(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `16B613`, MaiRat; Fingerprint=16B613
   - Falsified if: differs from int32_t ANativeWindow_getFormat(ANativeWindow* window) in android/native_window.h
-- `Broiler.Native.Android.AndroidNativeWindowNative.SetBuffersGeometry(IntPtr, int, int, int)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `5A7772`, PENDING
+- `Broiler.Native.Android.AndroidNativeWindowNative.SetBuffersGeometry(IntPtr, int, int, int)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `5A7772`, MaiRat; Fingerprint=5A7772
   - Falsified if: differs from int32_t ANativeWindow_setBuffersGeometry(ANativeWindow* window, int32_t width, int32_t height, int32_t format) in android/native_window.h
 - `Broiler.Native.Linux.Input.LinuxNativeMethods` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, Spec=none cited, `C79A53`, PENDING
   - Falsified if: Read differs from ssize_t read(size_t count; int fd, void buf[count], size_t count) in unistd.h as read(2) gives it, or a caller passes a count larger than its buffer
@@ -367,11 +378,11 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an abs argument above ABS_MAX (0x3f) is encoded without rejection, and 0xC6 yields 0x80184506, which is EVIOCGNAME(24) rather than an EVIOCGABS request
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.PollFd` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, Spec=none cited, `D2661F`, PENDING
   - Falsified if: Marshal.SizeOf of PollFd is not 8, or Marshal.OffsetOf puts Events and Revents anywhere but 4 and 6, against struct pollfd { int fd; short events; short revents; } in asm-generic/poll.h
-- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mmap(void*, nuint, int, int, int, nint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, Spec=none cited, `34ED90`, PENDING
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mmap(void*, nuint, int, int, int, nint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, Spec=none cited, `34ED90`, MaiRat; Fingerprint=34ED90
   - Falsified if: differs from void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset) in sys/mman.h, or maps executable+writable memory without W^X enforcement
-- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mprotect(void*, nuint, int)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, Spec=none cited, `B16874`, PENDING
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Mprotect(void*, nuint, int)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, Spec=none cited, `B16874`, MaiRat; Fingerprint=B16874
   - Falsified if: differs from int mprotect(void *addr, size_t len, int prot) in sys/mman.h, or fails to validate page-aligned address and length
-- `Broiler.Native.Linux.Memory.UnixMemoryNative.Munmap(void*, nuint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=High, Spec=none cited, `C7DB4F`, PENDING
+- `Broiler.Native.Linux.Memory.UnixMemoryNative.Munmap(void*, nuint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=High, Spec=none cited, `C7DB4F`, MaiRat; Fingerprint=C7DB4F
   - Falsified if: differs from int munmap(void *addr, size_t length) in sys/mman.h, or unmaps a region still referenced by live code
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `9489E2`, PENDING
   - Falsified if: ChooseConfig differs from EGLBoolean eglChooseConfig(EGLDisplay dpy, const EGLint *attrib_list, EGLConfig *configs, EGLint config_size, EGLint *num_config) in EGL/egl.h
