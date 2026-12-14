@@ -6,12 +6,12 @@
 // Relevant units:   8
 // Annotated:        8/8
 // Exempt:           2
-// Human-reviewed:   7/8
+// Human-reviewed:   8/8
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         8/8
 // Resource impact:  3/10 max
-// Unverified:       1
+// Unverified:       0
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -37,7 +37,7 @@ namespace Broiler.Native.Android;
 /// </remarks>
 // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; CS=10; CL=1; Fingerprint=8121EE
 // Hairs-Falsified-If: an import here differs from its prototype in android/native_window.h or android/native_window_jni.h, where the window is ANativeWindow*, env and surface are JNIEnv* and jobject, and widths, heights, formats and results are int32_t
-// Hairs-Human:        PENDING
+// Hairs-Human:        MaiRat; Fingerprint=8121EE
 public static partial class AndroidNativeWindowNative
 {
     /// <summary>Matches <c>WINDOW_FORMAT_RGBA_8888</c>.</summary>

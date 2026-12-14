@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `HUMAN_REVIEW.md`, `hairs.manifest.json` and every generated source header from the
 product tree.
 
-**Human-reviewed: 77 of 1008 relevant units.** This report records what the
+**Human-reviewed: 78 of 1008 relevant units.** This report records what the
 annotations state and no more. A decision recorded here is one person's, bound to one
 version of one declaration, and it is not a claim that the code is assured or safe.
 
@@ -20,8 +20,8 @@ version of one declaration, and it is not a claim that the code is assured or sa
 | Relevant | 1008 |
 | Exempt by predicate | 1528 |
 | Annotated | 1008 of 1008 (100%) |
-| Human reviewed | 77 of 1008 (8%) |
-| Unverified | 931 |
+| Human reviewed | 78 of 1008 (8%) |
+| Unverified | 930 |
 
 ## Review states
 
@@ -29,9 +29,9 @@ version of one declaration, and it is not a claim that the code is assured or sa
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 931 |
+| HUMAN_PENDING | 930 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
-| VERIFIED | 77 |
+| VERIFIED | 78 |
 | STALE | 0 |
 | EXEMPT | 1528 |
 
@@ -116,7 +116,7 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Android.AndroidNativeLibraries.EnsureRegistered()` in `src/Broiler.Native.Android/AndroidNativeLibraries.cs` - Security=High, human line MaiRat; Fingerprint=AFC9D0
 - `Broiler.Native.Android.AndroidNativeLibraries.Resolve(string, Assembly, DllImportSearchPath?)` in `src/Broiler.Native.Android/AndroidNativeLibraries.cs` - Security=High, human line MaiRat; Fingerprint=CE82F0
 - `Broiler.Native.Android.AndroidNativeLibraries.TryLoadAny(IReadOnlyList<string>, out string)` in `src/Broiler.Native.Android/AndroidNativeLibraries.cs` - Security=High, human line MaiRat; Fingerprint=C11A03
-- `Broiler.Native.Android.AndroidNativeWindowNative` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Android.AndroidNativeWindowNative` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=Critical, human line MaiRat; Fingerprint=8121EE
 - `Broiler.Native.Android.AndroidNativeWindowNative.FromSurface(IntPtr, IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=Critical, human line MaiRat; Fingerprint=F68393
 - `Broiler.Native.Android.AndroidNativeWindowNative.Acquire(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line MaiRat; Fingerprint=F2F5A1
 - `Broiler.Native.Android.AndroidNativeWindowNative.Release(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, human line MaiRat; Fingerprint=8A97DE

@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `hairs.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PARTIAL.** Human-reviewed: 77 of 1008 relevant units. `dotnet tool run hairs -- assurance check --root . --release`
+> **Status: PARTIAL.** Human-reviewed: 78 of 1008 relevant units. `dotnet tool run hairs -- assurance check --root . --release`
 > fails while any relevant unit is without a decision bound to its current fingerprint.
 
 ## 1. How To Use This File
@@ -54,8 +54,8 @@ did, which is the narrower and the more useful of the two.
 | Relevant | 1008 |
 | Exempt | 1528 |
 | Assessed | 1008 of 1008 (100%) |
-| Human reviewed | 77 of 1008 (8%) |
-| Unverified | 931 |
+| Human reviewed | 78 of 1008 (8%) |
+| Unverified | 930 |
 | Aliases naming a decision | 1 |
 
 ## 4. Review States
@@ -67,9 +67,9 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 931 |
+| HUMAN_PENDING | 930 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
-| VERIFIED | 77 |
+| VERIFIED | 78 |
 | STALE | 0 |
 | EXEMPT | 1528 |
 
@@ -81,7 +81,7 @@ declaration has changed since.
 
 | Alias | Units | Files | Current | Outrun |
 |---|---:|---:|---:|---:|
-| MaiRat | 77 | 12 | 77 | 0 |
+| MaiRat | 78 | 12 | 78 | 0 |
 
 ## 6. Coverage By File
 
@@ -93,7 +93,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.Native.Android/AndroidEglNative.cs` | 46 | 17 | 29 | 0 | Low | Critical | 17/17 |
 | `src/Broiler.Native.Android/AndroidGlesNative.cs` | 52 | 27 | 25 | 0 | Low | Critical | 27/27 |
 | `src/Broiler.Native.Android/AndroidNativeLibraries.cs` | 11 | 5 | 6 | 0 | Low | High | 5/5 |
-| `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` | 10 | 8 | 2 | 1 | Low | Critical | 8/8 |
+| `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` | 10 | 8 | 2 | 0 | Low | Critical | 8/8 |
 | `src/Broiler.Native.Android/AndroidOpenGlEsDriverInfo.cs` | 2 | 2 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Android/AndroidOpenGlEsException.cs` | 3 | 3 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` | 30 | 10 | 20 | 7 | Low | Critical | 10/10 |
@@ -205,6 +205,7 @@ states it.
 - `Broiler.Native.Android.AndroidNativeLibraries.EnsureRegistered()` in `src/Broiler.Native.Android/AndroidNativeLibraries.cs` - MaiRat; Fingerprint=AFC9D0
 - `Broiler.Native.Android.AndroidNativeLibraries.Resolve(string, Assembly, DllImportSearchPath?)` in `src/Broiler.Native.Android/AndroidNativeLibraries.cs` - MaiRat; Fingerprint=CE82F0
 - `Broiler.Native.Android.AndroidNativeLibraries.TryLoadAny(IReadOnlyList<string>, out string)` in `src/Broiler.Native.Android/AndroidNativeLibraries.cs` - MaiRat; Fingerprint=C11A03
+- `Broiler.Native.Android.AndroidNativeWindowNative` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - MaiRat; Fingerprint=8121EE
 - `Broiler.Native.Android.AndroidNativeWindowNative.FromSurface(IntPtr, IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - MaiRat; Fingerprint=F68393
 - `Broiler.Native.Android.AndroidNativeWindowNative.Acquire(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - MaiRat; Fingerprint=F2F5A1
 - `Broiler.Native.Android.AndroidNativeWindowNative.Release(IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - MaiRat; Fingerprint=8A97DE
@@ -342,7 +343,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: an import name other than libEGL.so or libGLESv3.so, such as libandroid.so, is redirected to an EGL or GLES candidate instead of returning zero to the runtime's own probing
 - `Broiler.Native.Android.AndroidNativeLibraries.TryLoadAny(IReadOnlyList<string>, out string)` in `src/Broiler.Native.Android/AndroidNativeLibraries.cs` - Security=High, Spec=none cited, `C11A03`, MaiRat; Fingerprint=C11A03
   - Falsified if: a successful probe leaves the probed library loaded because the handle it opened is not freed before the name is reported
-- `Broiler.Native.Android.AndroidNativeWindowNative` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=Critical, Spec=none cited, `8121EE`, PENDING
+- `Broiler.Native.Android.AndroidNativeWindowNative` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=Critical, Spec=none cited, `8121EE`, MaiRat; Fingerprint=8121EE
   - Falsified if: an import here differs from its prototype in android/native_window.h or android/native_window_jni.h, where the window is ANativeWindow*, env and surface are JNIEnv* and jobject, and widths, heights, formats and results are int32_t
 - `Broiler.Native.Android.AndroidNativeWindowNative.FromSurface(IntPtr, IntPtr)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=Critical, Spec=none cited, `F68393`, MaiRat; Fingerprint=F68393
   - Falsified if: the reference that ANativeWindow* ANativeWindow_fromSurface(JNIEnv* env, jobject surface) in android/native_window_jni.h acquires on the returned window is not dropped by exactly one Release
