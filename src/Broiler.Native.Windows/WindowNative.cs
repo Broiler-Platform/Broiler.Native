@@ -22,7 +22,7 @@ using System.Runtime.InteropServices;
 namespace Broiler.Native.Windows;
 
 // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; CS=10; CL=1; Fingerprint=3B0E79
-// Hairs-Falsified-If: GetWindowText(IntPtr, Span<char>) passes a count other than text.Length to GetWindowTextW, so a title longer than the span is written past its end
+// Hairs-Falsified-If: a P/Invoke import, struct layout, or length-bounded wrapper here differs from its Windows SDK definition in winuser.h, windef.h, wingdi.h, or libloaderapi.h
 // Hairs-Human:        PENDING
 public static partial class WindowNative
 {

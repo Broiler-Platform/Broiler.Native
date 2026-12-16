@@ -21,7 +21,7 @@ using System.Runtime.InteropServices;
 namespace Broiler.Native.Windows.Direct2D;
 
 // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=7; CS=9; CL=2; Fingerprint=1DD226
-// Hairs-Falsified-If: CreateBitmap1Proc is not slot 57 of ID2D1DeviceContext, HRESULT CreateBitmap(D2D1_SIZE_U size, CONST void *sourceData, UINT32 pitch, CONST D2D1_BITMAP_PROPERTIES1 *bitmapProperties, ID2D1Bitmap1 **bitmap) in d2d1_1.h, which reads size.height rows pitch bytes apart from sourceData
+// Hairs-Falsified-If: a vtable delegate here differs in slot or signature from ID2D1DeviceContext or ID2D1Bitmap1 in d2d1.h and d2d1_1.h
 // Hairs-Human:        PENDING
 public static class Direct2DOffscreenSurfaceApi
 {

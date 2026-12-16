@@ -21,7 +21,7 @@ using System.Runtime.InteropServices;
 namespace Broiler.Native.Windows.Direct2D;
 
 // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; CS=9; CL=2; Fingerprint=6C4DE2
-// Hairs-Falsified-If: GetStringProc is not slot 8 of IDWriteLocalizedStrings, HRESULT GetString(UINT32 index, WCHAR* stringBuffer, UINT32 size) in dwrite.h, whose size is the capacity of stringBuffer in WCHARs, terminating null included
+// Hairs-Falsified-If: a vtable delegate here differs in slot or signature from IDWriteFactory, IDWriteFontCollection, IDWriteFontFamily, or IDWriteLocalizedStrings in dwrite.h
 // Hairs-Human:        PENDING
 public static class DirectWriteFontFamiliesApi
 {

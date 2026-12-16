@@ -6,12 +6,12 @@
 // Relevant units:   38
 // Annotated:        38/38
 // Exempt:           53
-// Human-reviewed:   0/38
+// Human-reviewed:   8/38
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         25/25
 // Resource impact:  3/10 max
-// Unverified:       38
+// Unverified:       30
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -60,50 +60,50 @@ public static partial class LinuxX11Native
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=10; CL=1; Fingerprint=929967
     // Hairs-Falsified-If: differs from Display *XOpenDisplay(_Xconst char *display_name) in X11/Xlib.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=929967
     [LibraryImport("libX11.so.6", EntryPoint = "XOpenDisplay")]
     public static partial IntPtr OpenDisplay(IntPtr displayName);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=876CC0
     // Hairs-Falsified-If: differs from int XCloseDisplay(Display *display) in X11/Xlib.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=876CC0
     [LibraryImport("libX11.so.6", EntryPoint = "XCloseDisplay")]
     public static partial int CloseDisplay(IntPtr display);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=84D7AA
     // Hairs-Falsified-If: differs from int XDefaultScreen(Display *display) in X11/Xlib.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=84D7AA
     [LibraryImport("libX11.so.6", EntryPoint = "XDefaultScreen")]
     public static partial int DefaultScreen(IntPtr display);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=0B2C4A
     // Hairs-Falsified-If: differs from Window XRootWindow(Display *display, int screen_number) in X11/Xlib.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=0B2C4A
     [LibraryImport("libX11.so.6", EntryPoint = "XRootWindow")]
     public static partial IntPtr RootWindow(IntPtr display, int screenNumber);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=224BE2
     // Hairs-Falsified-If: differs from unsigned long XBlackPixel(Display *display, int screen_number) in X11/Xlib.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=224BE2
     [LibraryImport("libX11.so.6", EntryPoint = "XBlackPixel")]
     public static partial IntPtr BlackPixel(IntPtr display, int screenNumber);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=10; CL=1; Fingerprint=48663B
     // Hairs-Falsified-If: differs from unsigned long XWhitePixel(Display *display, int screen_number) in X11/Xlib.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=48663B
     [LibraryImport("libX11.so.6", EntryPoint = "XWhitePixel")]
     public static partial IntPtr WhitePixel(IntPtr display, int screenNumber);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=10; CL=1; Fingerprint=464005
     // Hairs-Falsified-If: differs from Window XCreateSimpleWindow(Display *display, Window parent, int x, int y, unsigned int width, unsigned int height, unsigned int border_width, unsigned long border, unsigned long background) in X11/Xlib.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=464005
     [LibraryImport("libX11.so.6", EntryPoint = "XCreateSimpleWindow")]
     public static partial IntPtr CreateSimpleWindow(IntPtr display, IntPtr parent,
         int x, int y, uint width, uint height, uint borderWidth, IntPtr border, IntPtr background);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=10; CL=1; Fingerprint=EEE573
     // Hairs-Falsified-If: windowName is not marshalled as a NUL-terminated 8-bit string, the _Xconst char *window_name of int XStoreName(Display *display, Window w, _Xconst char *window_name) in X11/Xlib.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=EEE573
     [LibraryImport("libX11.so.6", EntryPoint = "XStoreName")]
     public static partial int StoreName(IntPtr display, IntPtr window, [MarshalAs(UnmanagedType.LPStr)] string windowName);
 

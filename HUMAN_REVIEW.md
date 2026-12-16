@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `hairs.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PARTIAL.** Human-reviewed: 78 of 1008 relevant units. `dotnet tool run hairs -- assurance check --root . --release`
+> **Status: PARTIAL.** Human-reviewed: 129 of 1008 relevant units. `dotnet tool run hairs -- assurance check --root . --release`
 > fails while any relevant unit is without a decision bound to its current fingerprint.
 
 ## 1. How To Use This File
@@ -54,8 +54,8 @@ did, which is the narrower and the more useful of the two.
 | Relevant | 1008 |
 | Exempt | 1528 |
 | Assessed | 1008 of 1008 (100%) |
-| Human reviewed | 78 of 1008 (8%) |
-| Unverified | 930 |
+| Human reviewed | 129 of 1008 (13%) |
+| Unverified | 879 |
 | Aliases naming a decision | 1 |
 
 ## 4. Review States
@@ -67,9 +67,9 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 930 |
+| HUMAN_PENDING | 879 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
-| VERIFIED | 78 |
+| VERIFIED | 129 |
 | STALE | 0 |
 | EXEMPT | 1528 |
 
@@ -81,7 +81,7 @@ declaration has changed since.
 
 | Alias | Units | Files | Current | Outrun |
 |---|---:|---:|---:|---:|
-| MaiRat | 78 | 12 | 78 | 0 |
+| MaiRat | 129 | 15 | 129 | 0 |
 
 ## 6. Coverage By File
 
@@ -98,11 +98,11 @@ relevant units in a state that blocks a release.
 | `src/Broiler.Native.Android/AndroidOpenGlEsException.cs` | 3 | 3 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` | 30 | 10 | 20 | 7 | Low | Critical | 10/10 |
 | `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` | 11 | 4 | 7 | 0 | Low | Critical | 3/3 |
-| `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` | 36 | 15 | 21 | 15 | Low | Critical | 15/15 |
+| `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` | 36 | 15 | 21 | 1 | Low | Critical | 15/15 |
 | `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlDriverInfo.cs` | 2 | 2 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlException.cs` | 3 | 3 | 0 | 0 | Low | Low | 0/0 |
-| `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` | 96 | 29 | 67 | 29 | Low | Critical | 29/29 |
-| `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` | 91 | 38 | 53 | 38 | Low | Critical | 25/25 |
+| `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` | 96 | 29 | 67 | 0 | Low | Critical | 29/29 |
+| `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` | 91 | 38 | 53 | 30 | Low | Critical | 25/25 |
 | `src/Broiler.Native.Linux/Printing/CupsNative.cs` | 37 | 18 | 19 | 18 | Low | Critical | 17/17 |
 | `src/Broiler.Native.Linux/Scanner/LinuxSaneNative.cs` | 98 | 19 | 79 | 19 | Low | Critical | 19/19 |
 | `src/Broiler.Native.Linux/Vulkan/LinuxVulkanDeviceInfo.cs` | 2 | 2 | 0 | 0 | Low | Low | 0/0 |
@@ -225,11 +225,62 @@ states it.
 - `Broiler.Native.Linux.Memory.UnixMemoryNative.Mmap(void*, nuint, int, int, int, nint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - MaiRat; Fingerprint=34ED90
 - `Broiler.Native.Linux.Memory.UnixMemoryNative.Mprotect(void*, nuint, int)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - MaiRat; Fingerprint=B16874
 - `Broiler.Native.Linux.Memory.UnixMemoryNative.Munmap(void*, nuint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - MaiRat; Fingerprint=C7DB4F
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=BD56B4
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.Initialize(IntPtr, out int, out int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=89B711
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.Terminate(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=C32377
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.BindApi(int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=7F31B4
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.ChooseConfig(IntPtr, int[], IntPtr[], int, out int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=7A0D75
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.CreateContext(IntPtr, IntPtr, IntPtr, int[])` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=9110AD
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.DestroyContext(IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=CEE9B9
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.CreatePbufferSurface(IntPtr, IntPtr, int[])` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=E5C06E
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.CreateWindowSurface(IntPtr, IntPtr, IntPtr, int[])` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=26BB95
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.DestroySurface(IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=645A11
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.MakeCurrent(IntPtr, IntPtr, IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=B3981D
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.SwapBuffers(IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=BE06C5
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetError()` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=7C4EE1
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetProcAddress(string)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=774421
 - `Broiler.Native.Linux.OpenGL.LinuxOpenGlDriverInfo` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlDriverInfo.cs` - MaiRat; Fingerprint=1A8EF8
 - `Broiler.Native.Linux.OpenGL.LinuxOpenGlDriverInfo.ToDiagnosticString()` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlDriverInfo.cs` - MaiRat; Fingerprint=77BC4A
 - `Broiler.Native.Linux.OpenGL.LinuxOpenGlException` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlException.cs` - MaiRat; Fingerprint=3783A6
 - `Broiler.Native.Linux.OpenGL.LinuxOpenGlException.LinuxOpenGlException(string)` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlException.cs` - MaiRat; Fingerprint=17299A
 - `Broiler.Native.Linux.OpenGL.LinuxOpenGlException.LinuxOpenGlException(string, Exception)` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlException.cs` - MaiRat; Fingerprint=0F8965
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=B1E919
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.LinuxOpenGlFunctions()` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=A9BC99
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.LoadCurrentContext()` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=9FD27C
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GetString(uint)` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=525EF7
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GetDriverInfo()` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=AAF5FB
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.ThrowIfError(string)` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=470A06
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.Load<TDelegate>(string)` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=0A9223
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlGenTexturesProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=A6564B
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlDeleteTexturesProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=987158
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlBindTextureProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=86B3EB
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlTexParameteriProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=72149D
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlTexImage2DProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=53B054
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlGenFramebuffersProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=918023
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlDeleteFramebuffersProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=74B8E4
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlBindFramebufferProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=E22C59
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlFramebufferTexture2DProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=89CAEA
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlCheckFramebufferStatusProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=7B20CF
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlViewportProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=45AE3A
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlClearColorProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=181780
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlClearProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=ED39A6
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlReadPixelsProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=4D8968
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlBlitFramebufferProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=2FE5E1
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlPixelStoreiProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=C7EF03
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlEnableProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=DE694A
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlDisableProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=524E32
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlScissorProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=EB992B
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlFlushProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=89AA1E
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlGetErrorProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=8ACE41
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlGetStringProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - MaiRat; Fingerprint=C7F9A4
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.OpenDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - MaiRat; Fingerprint=929967
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.CloseDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - MaiRat; Fingerprint=876CC0
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.DefaultScreen(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - MaiRat; Fingerprint=84D7AA
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.RootWindow(IntPtr, int)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - MaiRat; Fingerprint=0B2C4A
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.BlackPixel(IntPtr, int)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - MaiRat; Fingerprint=224BE2
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.WhitePixel(IntPtr, int)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - MaiRat; Fingerprint=48663B
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.CreateSimpleWindow(IntPtr, IntPtr, int, int, uint, uint, uint, IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - MaiRat; Fingerprint=464005
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.StoreName(IntPtr, IntPtr, string)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - MaiRat; Fingerprint=EEE573
 - `Broiler.Native.Linux.Vulkan.LinuxVulkanDeviceInfo` in `src/Broiler.Native.Linux/Vulkan/LinuxVulkanDeviceInfo.cs` - MaiRat; Fingerprint=844002
 - `Broiler.Native.Linux.Vulkan.LinuxVulkanDeviceInfo.ToDiagnosticString()` in `src/Broiler.Native.Linux/Vulkan/LinuxVulkanDeviceInfo.cs` - MaiRat; Fingerprint=7DD4B0
 - `Broiler.Native.NativeLibraryProbe` in `src/Broiler.Native/NativeLibraryProbe.cs` - MaiRat; Fingerprint=82A0F5
@@ -360,7 +411,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.Native.Android.AndroidNativeWindowNative.SetBuffersGeometry(IntPtr, int, int, int)` in `src/Broiler.Native.Android/AndroidNativeWindowNative.cs` - Security=High, Spec=none cited, `5A7772`, MaiRat; Fingerprint=5A7772
   - Falsified if: differs from int32_t ANativeWindow_setBuffersGeometry(ANativeWindow* window, int32_t width, int32_t height, int32_t format) in android/native_window.h
 - `Broiler.Native.Linux.Input.LinuxNativeMethods` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, Spec=none cited, `C79A53`, PENDING
-  - Falsified if: Read differs from ssize_t read(size_t count; int fd, void buf[count], size_t count) in unistd.h as read(2) gives it, or a caller passes a count larger than its buffer
+  - Falsified if: an import, ioctl request, or PollFd layout here differs from unistd.h, fcntl.h, poll.h, sys/ioctl.h, linux/input.h, or asm-generic/poll.h, or a buffer length is not bounded by the caller's array
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.Open(string, int)` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=High, Spec=none cited, `B96AC4`, MaiRat; Fingerprint=B96AC4
   - Falsified if: pathname reaches int open(const char *path, int flags, ...) in fcntl.h, the open(2) prototype, as other than the NUL-terminated UTF-8 bytes of the managed string, for example cut short at an embedded NUL
 - `Broiler.Native.Linux.Input.LinuxNativeMethods.Read(int, byte[], nuint)` in `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` - Security=Critical, Spec=none cited, `B87244`, MaiRat; Fingerprint=B87244
@@ -386,110 +437,110 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.Native.Linux.Memory.UnixMemoryNative.Munmap(void*, nuint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=High, Spec=none cited, `C7DB4F`, MaiRat; Fingerprint=C7DB4F
   - Falsified if: differs from int munmap(void *addr, size_t length) in sys/mman.h, or unmaps a region still referenced by live code
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `9489E2`, PENDING
-  - Falsified if: ChooseConfig differs from EGLBoolean eglChooseConfig(EGLDisplay dpy, const EGLint *attrib_list, EGLConfig *configs, EGLint config_size, EGLint *num_config) in EGL/egl.h
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `BD56B4`, PENDING
+  - Falsified if: an import here differs from its prototype in EGL/egl.h, where EGLDisplay, EGLConfig, EGLSurface and EGLContext are void *, EGLBoolean and EGLenum are unsigned int, and EGLint is int
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `BD56B4`, MaiRat; Fingerprint=BD56B4
   - Falsified if: differs from EGLDisplay eglGetDisplay(EGLNativeDisplayType display_id) in EGL/egl.h
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.Initialize(IntPtr, out int, out int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `89B711`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.Initialize(IntPtr, out int, out int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `89B711`, MaiRat; Fingerprint=89B711
   - Falsified if: differs from EGLBoolean eglInitialize(EGLDisplay dpy, EGLint *major, EGLint *minor) in EGL/egl.h
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.Terminate(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `C32377`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.Terminate(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `C32377`, MaiRat; Fingerprint=C32377
   - Falsified if: differs from EGLBoolean eglTerminate(EGLDisplay dpy) in EGL/egl.h
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.BindApi(int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `7F31B4`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.BindApi(int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `7F31B4`, MaiRat; Fingerprint=7F31B4
   - Falsified if: differs from EGLBoolean eglBindAPI(EGLenum api) in EGL/egl.h
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.ChooseConfig(IntPtr, int[], IntPtr[], int, out int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `7A0D75`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.ChooseConfig(IntPtr, int[], IntPtr[], int, out int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `7A0D75`, MaiRat; Fingerprint=7A0D75
   - Falsified if: differs from EGLBoolean eglChooseConfig(EGLDisplay dpy, const EGLint *attrib_list, EGLConfig *configs, EGLint config_size, EGLint *num_config) in EGL/egl.h, or configSize is larger than the length of configs
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.CreateContext(IntPtr, IntPtr, IntPtr, int[])` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `9110AD`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.CreateContext(IntPtr, IntPtr, IntPtr, int[])` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `9110AD`, MaiRat; Fingerprint=9110AD
   - Falsified if: differs from EGLContext eglCreateContext(EGLDisplay dpy, EGLConfig config, EGLContext share_context, const EGLint *attrib_list) in EGL/egl.h, or attribList does not end in EGL_NONE
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.DestroyContext(IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `CEE9B9`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.DestroyContext(IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `CEE9B9`, MaiRat; Fingerprint=CEE9B9
   - Falsified if: differs from EGLBoolean eglDestroyContext(EGLDisplay dpy, EGLContext ctx) in EGL/egl.h
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.CreatePbufferSurface(IntPtr, IntPtr, int[])` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `E5C06E`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.CreatePbufferSurface(IntPtr, IntPtr, int[])` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `E5C06E`, MaiRat; Fingerprint=E5C06E
   - Falsified if: differs from EGLSurface eglCreatePbufferSurface(EGLDisplay dpy, EGLConfig config, const EGLint *attrib_list) in EGL/egl.h, or attribList does not end in EGL_NONE
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.CreateWindowSurface(IntPtr, IntPtr, IntPtr, int[])` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `26BB95`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.CreateWindowSurface(IntPtr, IntPtr, IntPtr, int[])` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `26BB95`, MaiRat; Fingerprint=26BB95
   - Falsified if: differs from EGLSurface eglCreateWindowSurface(EGLDisplay dpy, EGLConfig config, EGLNativeWindowType win, const EGLint *attrib_list) in EGL/egl.h, or attribList does not end in EGL_NONE
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.DestroySurface(IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `645A11`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.DestroySurface(IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `645A11`, MaiRat; Fingerprint=645A11
   - Falsified if: differs from EGLBoolean eglDestroySurface(EGLDisplay dpy, EGLSurface surface) in EGL/egl.h
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.MakeCurrent(IntPtr, IntPtr, IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `B3981D`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.MakeCurrent(IntPtr, IntPtr, IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `B3981D`, MaiRat; Fingerprint=B3981D
   - Falsified if: differs from EGLBoolean eglMakeCurrent(EGLDisplay dpy, EGLSurface draw, EGLSurface read, EGLContext ctx) in EGL/egl.h
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.SwapBuffers(IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `BE06C5`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.SwapBuffers(IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `BE06C5`, MaiRat; Fingerprint=BE06C5
   - Falsified if: differs from EGLBoolean eglSwapBuffers(EGLDisplay dpy, EGLSurface surface) in EGL/egl.h
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetError()` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `7C4EE1`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetError()` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `7C4EE1`, MaiRat; Fingerprint=7C4EE1
   - Falsified if: differs from EGLint eglGetError(void) in EGL/egl.h
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetProcAddress(string)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `774421`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetProcAddress(string)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `774421`, MaiRat; Fingerprint=774421
   - Falsified if: differs from __eglMustCastToProperFunctionPointerType eglGetProcAddress(const char *procname) in EGL/egl.h, or procName reaches it as other than a NUL-terminated 8-bit string
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `B1E919`, PENDING
-  - Falsified if: GlReadPixelsProc differs from void glReadPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void *pixels) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.LinuxOpenGlFunctions()` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `A9BC99`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `B1E919`, MaiRat; Fingerprint=B1E919
+  - Falsified if: an entry point here is paired with or declared as a delegate whose signature differs from its prototype in GL/glcorearb.h, or a GL call proceeds without a bound EGL context
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.LinuxOpenGlFunctions()` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `A9BC99`, MaiRat; Fingerprint=A9BC99
   - Falsified if: an entry-point name is paired with a delegate type whose parameter list differs from that function's gl.h prototype (for example glReadPixels loaded as GlTexImage2DProc), so calls through that field hand the driver a mismatched argument list
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.LoadCurrentContext()` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `9FD27C`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.LoadCurrentContext()` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `9FD27C`, MaiRat; Fingerprint=9FD27C
   - Falsified if: it returns a function table when no EGL context is current on the calling thread, and the first GL call through that table dispatches into a driver with no context bound
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GetString(uint)` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `525EF7`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GetString(uint)` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `525EF7`, MaiRat; Fingerprint=525EF7
   - Falsified if: a NULL from glGetString, returned when no context is current, is passed to PtrToStringAnsi or reported as an empty string rather than as unavailable
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GetDriverInfo()` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `AAF5FB`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GetDriverInfo()` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `AAF5FB`, MaiRat; Fingerprint=AAF5FB
   - Falsified if: two of the GL_VENDOR, GL_RENDERER, GL_VERSION and GL_SHADING_LANGUAGE_VERSION queries are passed in swapped positions, so Renderer holds the version string
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.ThrowIfError(string)` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `470A06`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.ThrowIfError(string)` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `470A06`, MaiRat; Fingerprint=470A06
   - Falsified if: glGetError is read only once, so when several error flags are recorded the remaining ones survive and a later ThrowIfError reports them against an unrelated operation
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.Load<TDelegate>(string)` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `0A9223`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.Load<TDelegate>(string)` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `0A9223`, MaiRat; Fingerprint=0A9223
   - Falsified if: a function name the driver does not implement still yields a non-zero pointer from eglGetProcAddress, which EGL permits, so Load returns a delegate and the first call jumps into an unsupported entry
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlGenTexturesProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `A6564B`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlGenTexturesProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `A6564B`, MaiRat; Fingerprint=A6564B
   - Falsified if: differs from void glGenTextures(GLsizei n, GLuint *textures) in GL/glcorearb.h, or n is greater than the 1 GLuint its out parameter holds
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlDeleteTexturesProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `987158`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlDeleteTexturesProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `987158`, MaiRat; Fingerprint=987158
   - Falsified if: differs from void glDeleteTextures(GLsizei n, const GLuint *textures) in GL/glcorearb.h, or n is greater than the 1 GLuint its ref parameter holds
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlBindTextureProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `86B3EB`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlBindTextureProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `86B3EB`, MaiRat; Fingerprint=86B3EB
   - Falsified if: differs from void glBindTexture(GLenum target, GLuint texture) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlTexParameteriProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `72149D`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlTexParameteriProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `72149D`, MaiRat; Fingerprint=72149D
   - Falsified if: differs from void glTexParameteri(GLenum target, GLenum pname, GLint param) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlTexImage2DProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `53B054`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlTexImage2DProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `53B054`, MaiRat; Fingerprint=53B054
   - Falsified if: differs from void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const void *pixels) in GL/glcorearb.h, or pixels points to fewer bytes than width, height, format, type and GL_UNPACK_ALIGNMENT describe
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlGenFramebuffersProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `918023`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlGenFramebuffersProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `918023`, MaiRat; Fingerprint=918023
   - Falsified if: differs from void glGenFramebuffers(GLsizei n, GLuint *framebuffers) in GL/glcorearb.h, or n is greater than the 1 GLuint its out parameter holds
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlDeleteFramebuffersProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `74B8E4`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlDeleteFramebuffersProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `74B8E4`, MaiRat; Fingerprint=74B8E4
   - Falsified if: differs from void glDeleteFramebuffers(GLsizei n, const GLuint *framebuffers) in GL/glcorearb.h, or n is greater than the 1 GLuint its ref parameter holds
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlBindFramebufferProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `E22C59`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlBindFramebufferProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `E22C59`, MaiRat; Fingerprint=E22C59
   - Falsified if: differs from void glBindFramebuffer(GLenum target, GLuint framebuffer) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlFramebufferTexture2DProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `89CAEA`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlFramebufferTexture2DProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `89CAEA`, MaiRat; Fingerprint=89CAEA
   - Falsified if: differs from void glFramebufferTexture2D(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlCheckFramebufferStatusProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `7B20CF`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlCheckFramebufferStatusProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `7B20CF`, MaiRat; Fingerprint=7B20CF
   - Falsified if: differs from GLenum glCheckFramebufferStatus(GLenum target) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlViewportProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `45AE3A`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlViewportProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `45AE3A`, MaiRat; Fingerprint=45AE3A
   - Falsified if: differs from void glViewport(GLint x, GLint y, GLsizei width, GLsizei height) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlClearColorProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `181780`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlClearColorProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `181780`, MaiRat; Fingerprint=181780
   - Falsified if: differs from void glClearColor(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlClearProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `ED39A6`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlClearProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `ED39A6`, MaiRat; Fingerprint=ED39A6
   - Falsified if: differs from void glClear(GLbitfield mask) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlReadPixelsProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `4D8968`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlReadPixelsProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `4D8968`, MaiRat; Fingerprint=4D8968
   - Falsified if: differs from void glReadPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void *pixels) in GL/glcorearb.h, or pixels points to fewer bytes than width, height, format, type and GL_PACK_ALIGNMENT describe
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlBlitFramebufferProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `2FE5E1`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlBlitFramebufferProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `2FE5E1`, MaiRat; Fingerprint=2FE5E1
   - Falsified if: differs from void glBlitFramebuffer(GLint srcX0, GLint srcY0, GLint srcX1, GLint srcY1, GLint dstX0, GLint dstY0, GLint dstX1, GLint dstY1, GLbitfield mask, GLenum filter) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlPixelStoreiProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `C7EF03`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlPixelStoreiProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=Critical, Spec=none cited, `C7EF03`, MaiRat; Fingerprint=C7EF03
   - Falsified if: differs from void glPixelStorei(GLenum pname, GLint param) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlEnableProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `DE694A`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlEnableProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `DE694A`, MaiRat; Fingerprint=DE694A
   - Falsified if: differs from void glEnable(GLenum cap) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlDisableProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `524E32`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlDisableProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `524E32`, MaiRat; Fingerprint=524E32
   - Falsified if: differs from void glDisable(GLenum cap) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlScissorProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `EB992B`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlScissorProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `EB992B`, MaiRat; Fingerprint=EB992B
   - Falsified if: differs from void glScissor(GLint x, GLint y, GLsizei width, GLsizei height) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlFlushProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `89AA1E`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlFlushProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `89AA1E`, MaiRat; Fingerprint=89AA1E
   - Falsified if: differs from void glFlush(void) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlGetErrorProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `8ACE41`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlGetErrorProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `8ACE41`, MaiRat; Fingerprint=8ACE41
   - Falsified if: differs from GLenum glGetError(void) in GL/glcorearb.h
-- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlGetStringProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `C7F9A4`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxOpenGlFunctions.GlGetStringProc` in `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` - Security=High, Spec=none cited, `C7F9A4`, MaiRat; Fingerprint=C7F9A4
   - Falsified if: differs from const GLubyte *glGetString(GLenum name) in GL/glcorearb.h, or its return is marshalled as a string, which frees memory the GL implementation owns
 - `Broiler.Native.Linux.OpenGL.LinuxX11Native` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=Critical, Spec=none cited, `96F4E9`, PENDING
   - Falsified if: an import here differs from its prototype in X11/Xlib.h, where the connection is Display*, Window, Atom and Time are unsigned long in X11/X.h, and Bool and Status are int
-- `Broiler.Native.Linux.OpenGL.LinuxX11Native.OpenDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=Critical, Spec=none cited, `929967`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.OpenDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=Critical, Spec=none cited, `929967`, MaiRat; Fingerprint=929967
   - Falsified if: differs from Display *XOpenDisplay(_Xconst char *display_name) in X11/Xlib.h
-- `Broiler.Native.Linux.OpenGL.LinuxX11Native.CloseDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `876CC0`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.CloseDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `876CC0`, MaiRat; Fingerprint=876CC0
   - Falsified if: differs from int XCloseDisplay(Display *display) in X11/Xlib.h
-- `Broiler.Native.Linux.OpenGL.LinuxX11Native.DefaultScreen(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `84D7AA`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.DefaultScreen(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `84D7AA`, MaiRat; Fingerprint=84D7AA
   - Falsified if: differs from int XDefaultScreen(Display *display) in X11/Xlib.h
-- `Broiler.Native.Linux.OpenGL.LinuxX11Native.RootWindow(IntPtr, int)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `0B2C4A`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.RootWindow(IntPtr, int)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `0B2C4A`, MaiRat; Fingerprint=0B2C4A
   - Falsified if: differs from Window XRootWindow(Display *display, int screen_number) in X11/Xlib.h
-- `Broiler.Native.Linux.OpenGL.LinuxX11Native.BlackPixel(IntPtr, int)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `224BE2`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.BlackPixel(IntPtr, int)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `224BE2`, MaiRat; Fingerprint=224BE2
   - Falsified if: differs from unsigned long XBlackPixel(Display *display, int screen_number) in X11/Xlib.h
-- `Broiler.Native.Linux.OpenGL.LinuxX11Native.WhitePixel(IntPtr, int)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `48663B`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.WhitePixel(IntPtr, int)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `48663B`, MaiRat; Fingerprint=48663B
   - Falsified if: differs from unsigned long XWhitePixel(Display *display, int screen_number) in X11/Xlib.h
-- `Broiler.Native.Linux.OpenGL.LinuxX11Native.CreateSimpleWindow(IntPtr, IntPtr, int, int, uint, uint, uint, IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `464005`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.CreateSimpleWindow(IntPtr, IntPtr, int, int, uint, uint, uint, IntPtr, IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `464005`, MaiRat; Fingerprint=464005
   - Falsified if: differs from Window XCreateSimpleWindow(Display *display, Window parent, int x, int y, unsigned int width, unsigned int height, unsigned int border_width, unsigned long border, unsigned long background) in X11/Xlib.h
-- `Broiler.Native.Linux.OpenGL.LinuxX11Native.StoreName(IntPtr, IntPtr, string)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `EEE573`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxX11Native.StoreName(IntPtr, IntPtr, string)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `EEE573`, MaiRat; Fingerprint=EEE573
   - Falsified if: windowName is not marshalled as a NUL-terminated 8-bit string, the _Xconst char *window_name of int XStoreName(Display *display, Window w, _Xconst char *window_name) in X11/Xlib.h
 - `Broiler.Native.Linux.OpenGL.LinuxX11Native.SelectInput(IntPtr, IntPtr, long)` in `src/Broiler.Native.Linux/OpenGL/LinuxX11Native.cs` - Security=High, Spec=none cited, `46FCB1`, PENDING
   - Falsified if: differs from int XSelectInput(Display *display, Window w, long event_mask) in X11/Xlib.h
@@ -774,7 +825,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.Native.Windows.Direct2D.Direct2DImageStoreApi.CreateBitmapProc` in `src/Broiler.Native.Windows/Direct2D/Direct2DImageStoreApi.cs` - Security=Critical, Spec=none cited, `B276F6`, PENDING
   - Falsified if: CreateBitmapProc is not slot 4 of ID2D1RenderTarget, HRESULT CreateBitmap(D2D1_SIZE_U size, CONST void *srcData, UINT32 pitch, CONST D2D1_BITMAP_PROPERTIES *bitmapProperties, ID2D1Bitmap **bitmap) in d2d1.h, which reads size.height rows pitch bytes apart from srcData
 - `Broiler.Native.Windows.Direct2D.Direct2DOffscreenSurfaceApi` in `src/Broiler.Native.Windows/Direct2D/Direct2DOffscreenSurfaceApi.cs` - Security=Critical, Spec=none cited, `1DD226`, PENDING
-  - Falsified if: CreateBitmap1Proc is not slot 57 of ID2D1DeviceContext, HRESULT CreateBitmap(D2D1_SIZE_U size, CONST void *sourceData, UINT32 pitch, CONST D2D1_BITMAP_PROPERTIES1 *bitmapProperties, ID2D1Bitmap1 **bitmap) in d2d1_1.h, which reads size.height rows pitch bytes apart from sourceData
+  - Falsified if: a vtable delegate here differs in slot or signature from ID2D1DeviceContext or ID2D1Bitmap1 in d2d1.h and d2d1_1.h
 - `Broiler.Native.Windows.Direct2D.Direct2DOffscreenSurfaceApi.CreateBitmap1Proc` in `src/Broiler.Native.Windows/Direct2D/Direct2DOffscreenSurfaceApi.cs` - Security=Critical, Spec=none cited, `A118A6`, PENDING
   - Falsified if: CreateBitmap1Proc is not slot 57 of ID2D1DeviceContext, HRESULT CreateBitmap(D2D1_SIZE_U size, CONST void *sourceData, UINT32 pitch, CONST D2D1_BITMAP_PROPERTIES1 *bitmapProperties, ID2D1Bitmap1 **bitmap) in d2d1_1.h, which reads size.height rows pitch bytes apart from sourceData
 - `Broiler.Native.Windows.Direct2D.Direct2DOffscreenSurfaceApi.CopyFromBitmapProc` in `src/Broiler.Native.Windows/Direct2D/Direct2DOffscreenSurfaceApi.cs` - Security=Critical, Spec=none cited, `622C7A`, PENDING
@@ -784,7 +835,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.Native.Windows.Direct2D.Direct2DOffscreenSurfaceApi.UnmapProc` in `src/Broiler.Native.Windows/Direct2D/Direct2DOffscreenSurfaceApi.cs` - Security=High, Spec=none cited, `4A016C`, PENDING
   - Falsified if: UnmapProc is not slot 15 of ID2D1Bitmap1, HRESULT Unmap() in d2d1_1.h
 - `Broiler.Native.Windows.Direct2D.Direct2DRendererApi` in `src/Broiler.Native.Windows/Direct2D/Direct2DRendererApi.cs` - Security=Critical, Spec=none cited, `5AD2D2`, PENDING
-  - Falsified if: DrawTextProc is not slot 27 of ID2D1RenderTarget, void DrawText(CONST WCHAR *string, UINT32 stringLength, IDWriteTextFormat *textFormat, CONST D2D1_RECT_F *layoutRect, ID2D1Brush *defaultFillBrush, D2D1_DRAW_TEXT_OPTIONS options, DWRITE_MEASURING_MODE measuringMode) in d2d1.h, whose string is UTF-16 and stringLength counts its WCHARs
+  - Falsified if: a vtable delegate here differs in slot or signature from ID2D1RenderTarget, ID2D1Resource, ID2D1Factory, ID2D1PathGeometry, or ID2D1SimplifiedGeometrySink in d2d1.h
 - `Broiler.Native.Windows.Direct2D.Direct2DRendererApi.BeginDrawProc` in `src/Broiler.Native.Windows/Direct2D/Direct2DRendererApi.cs` - Security=High, Spec=none cited, `19DEFC`, PENDING
   - Falsified if: BeginDrawProc is not slot 48 of ID2D1RenderTarget, void BeginDraw() in d2d1.h
 - `Broiler.Native.Windows.Direct2D.Direct2DRendererApi.EndDrawProc` in `src/Broiler.Native.Windows/Direct2D/Direct2DRendererApi.cs` - Security=Critical, Spec=none cited, `908727`, PENDING
@@ -834,7 +885,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.Native.Windows.Direct2D.Direct2DRendererApi.PopAxisAlignedClipProc` in `src/Broiler.Native.Windows/Direct2D/Direct2DRendererApi.cs` - Security=High, Spec=none cited, `F1D399`, PENDING
   - Falsified if: PopAxisAlignedClipProc is not slot 46 of ID2D1RenderTarget, void PopAxisAlignedClip() in d2d1.h
 - `Broiler.Native.Windows.Direct2D.Direct2DSurfaceApi` in `src/Broiler.Native.Windows/Direct2D/Direct2DSurfaceApi.cs` - Security=Critical, Spec=none cited, `062529`, PENDING
-  - Falsified if: CreateSwapChainForHwndProc is not slot 15 of IDXGIFactory2, HRESULT CreateSwapChainForHwnd(IUnknown *pDevice, HWND hWnd, const DXGI_SWAP_CHAIN_DESC1 *pDesc, const DXGI_SWAP_CHAIN_FULLSCREEN_DESC *pFullscreenDesc, IDXGIOutput *pRestrictToOutput, IDXGISwapChain1 **ppSwapChain) in dxgi1_2.h, whose pDesc points at a 48-byte DXGI_SWAP_CHAIN_DESC1
+  - Falsified if: a vtable delegate here differs in slot or signature from IDXGIFactory2, IDXGISwapChain, ID2D1DeviceContext, or ID2D1RenderTarget in dxgi.h, dxgi1_2.h, d2d1.h, and d2d1_1.h
 - `Broiler.Native.Windows.Direct2D.Direct2DSurfaceApi.CreateSwapChainForCompositionProc` in `src/Broiler.Native.Windows/Direct2D/Direct2DSurfaceApi.cs` - Security=High, Spec=none cited, `7753C7`, PENDING
   - Falsified if: CreateSwapChainForCompositionProc is not slot 24 of IDXGIFactory2, HRESULT CreateSwapChainForComposition(IUnknown *pDevice, const DXGI_SWAP_CHAIN_DESC1 *pDesc, IDXGIOutput *pRestrictToOutput, IDXGISwapChain1 **ppSwapChain) in dxgi1_2.h, whose pDesc points at a 48-byte DXGI_SWAP_CHAIN_DESC1
 - `Broiler.Native.Windows.Direct2D.Direct2DSurfaceApi.CreateSwapChainForHwndProc` in `src/Broiler.Native.Windows/Direct2D/Direct2DSurfaceApi.cs` - Security=Critical, Spec=none cited, `25B49B`, PENDING
@@ -850,7 +901,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.Native.Windows.Direct2D.Direct2DSurfaceApi.PresentProc` in `src/Broiler.Native.Windows/Direct2D/Direct2DSurfaceApi.cs` - Security=High, Spec=none cited, `F5376C`, PENDING
   - Falsified if: PresentProc is not slot 8 of IDXGISwapChain, HRESULT Present(UINT SyncInterval, UINT Flags) in dxgi.h
 - `Broiler.Native.Windows.Direct2D.DirectWriteFontFamiliesApi` in `src/Broiler.Native.Windows/Direct2D/DirectWriteFontFamiliesApi.cs` - Security=Critical, Spec=none cited, `6C4DE2`, PENDING
-  - Falsified if: GetStringProc is not slot 8 of IDWriteLocalizedStrings, HRESULT GetString(UINT32 index, WCHAR* stringBuffer, UINT32 size) in dwrite.h, whose size is the capacity of stringBuffer in WCHARs, terminating null included
+  - Falsified if: a vtable delegate here differs in slot or signature from IDWriteFactory, IDWriteFontCollection, IDWriteFontFamily, or IDWriteLocalizedStrings in dwrite.h
 - `Broiler.Native.Windows.Direct2D.DirectWriteFontFamiliesApi.GetSystemFontCollectionProc` in `src/Broiler.Native.Windows/Direct2D/DirectWriteFontFamiliesApi.cs` - Security=High, Spec=none cited, `C6C363`, PENDING
   - Falsified if: GetSystemFontCollectionProc is not slot 3 of IDWriteFactory, HRESULT GetSystemFontCollection(IDWriteFontCollection** fontCollection, BOOL checkForUpdates) in dwrite.h, whose checkForUpdates is a 4-byte BOOL
 - `Broiler.Native.Windows.Direct2D.DirectWriteFontFamiliesApi.GetFontFamilyCountProc` in `src/Broiler.Native.Windows/Direct2D/DirectWriteFontFamiliesApi.cs` - Security=High, Spec=none cited, `9E781E`, PENDING
@@ -866,7 +917,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.Native.Windows.Direct2D.DirectWriteFontFamiliesApi.GetStringProc` in `src/Broiler.Native.Windows/Direct2D/DirectWriteFontFamiliesApi.cs` - Security=Critical, Spec=none cited, `15EEF0`, PENDING
   - Falsified if: GetStringProc is not slot 8 of IDWriteLocalizedStrings, HRESULT GetString(UINT32 index, WCHAR* stringBuffer, UINT32 size) in dwrite.h, whose size is the capacity of stringBuffer in WCHARs, terminating null included
 - `Broiler.Native.Windows.Direct2D.DirectWriteTextMetricsProviderApi` in `src/Broiler.Native.Windows/Direct2D/DirectWriteTextMetricsProviderApi.cs` - Security=Critical, Spec=none cited, `E4A9A2`, PENDING
-  - Falsified if: CreateTextLayoutProc is not slot 18 of IDWriteFactory, HRESULT CreateTextLayout(WCHAR const* string, UINT32 stringLength, IDWriteTextFormat* textFormat, FLOAT maxWidth, FLOAT maxHeight, IDWriteTextLayout** textLayout) in dwrite.h, whose string is UTF-16 and stringLength counts its WCHARs
+  - Falsified if: a vtable delegate here differs in slot or signature from IDWriteFactory or IDWriteTextLayout in dwrite.h
 - `Broiler.Native.Windows.Direct2D.DirectWriteTextMetricsProviderApi.CreateTextLayoutProc` in `src/Broiler.Native.Windows/Direct2D/DirectWriteTextMetricsProviderApi.cs` - Security=Critical, Spec=none cited, `671FA2`, PENDING
   - Falsified if: CreateTextLayoutProc is not slot 18 of IDWriteFactory, HRESULT CreateTextLayout(WCHAR const* string, UINT32 stringLength, IDWriteTextFormat* textFormat, FLOAT maxWidth, FLOAT maxHeight, IDWriteTextLayout** textLayout) in dwrite.h, whose string is UTF-16 and stringLength counts its WCHARs
 - `Broiler.Native.Windows.Direct2D.DirectWriteTextMetricsProviderApi.GetMetricsProc` in `src/Broiler.Native.Windows/Direct2D/DirectWriteTextMetricsProviderApi.cs` - Security=High, Spec=none cited, `ED31D6`, PENDING
@@ -1636,7 +1687,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
 - `Broiler.Native.Windows.Wic.WicNative.IWICImagingFactory.CreateFormatConverter(out IWICFormatConverter)` in `src/Broiler.Native.Windows/Wic/WicNative.cs` - Security=High, Spec=none cited, `903F42`, PENDING
   - Falsified if: is not slot 10 of IWICImagingFactory, HRESULT CreateFormatConverter(IWICFormatConverter **ppIFormatConverter) in wincodec.h
 - `Broiler.Native.Windows.WindowNative` in `src/Broiler.Native.Windows/WindowNative.cs` - Security=Critical, Spec=none cited, `3B0E79`, PENDING
-  - Falsified if: GetWindowText(IntPtr, Span<char>) passes a count other than text.Length to GetWindowTextW, so a title longer than the span is written past its end
+  - Falsified if: a P/Invoke import, struct layout, or length-bounded wrapper here differs from its Windows SDK definition in winuser.h, windef.h, wingdi.h, or libloaderapi.h
 - `Broiler.Native.Windows.WindowNative.SetWindowLongPtr(IntPtr, int, IntPtr)` in `src/Broiler.Native.Windows/WindowNative.cs` - Security=High, Spec=none cited, `16DDCC`, PENDING
   - Falsified if: on a 64-bit process the call reaches SetWindowLongW rather than SetWindowLongPtrW, so the GCHandle pointer stored at GWLP_USERDATA keeps only its low 32 bits and GCHandle.FromIntPtr later resolves a truncated handle
 - `Broiler.Native.Windows.WindowNative.GetWindowLongPtr(IntPtr, int)` in `src/Broiler.Native.Windows/WindowNative.cs` - Security=High, Spec=none cited, `DD2B69`, PENDING

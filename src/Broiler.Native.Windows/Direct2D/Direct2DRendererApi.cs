@@ -21,7 +21,7 @@ using System.Runtime.InteropServices;
 namespace Broiler.Native.Windows.Direct2D;
 
 // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; CS=9; CL=2; Fingerprint=5AD2D2
-// Hairs-Falsified-If: DrawTextProc is not slot 27 of ID2D1RenderTarget, void DrawText(CONST WCHAR *string, UINT32 stringLength, IDWriteTextFormat *textFormat, CONST D2D1_RECT_F *layoutRect, ID2D1Brush *defaultFillBrush, D2D1_DRAW_TEXT_OPTIONS options, DWRITE_MEASURING_MODE measuringMode) in d2d1.h, whose string is UTF-16 and stringLength counts its WCHARs
+// Hairs-Falsified-If: a vtable delegate here differs in slot or signature from ID2D1RenderTarget, ID2D1Resource, ID2D1Factory, ID2D1PathGeometry, or ID2D1SimplifiedGeometrySink in d2d1.h
 // Hairs-Human:        PENDING
 public static class Direct2DRendererApi
 {

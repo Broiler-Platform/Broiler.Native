@@ -21,7 +21,7 @@ using System.Runtime.InteropServices;
 namespace Broiler.Native.Windows.Direct2D;
 
 // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; CS=9; CL=2; Fingerprint=062529
-// Hairs-Falsified-If: CreateSwapChainForHwndProc is not slot 15 of IDXGIFactory2, HRESULT CreateSwapChainForHwnd(IUnknown *pDevice, HWND hWnd, const DXGI_SWAP_CHAIN_DESC1 *pDesc, const DXGI_SWAP_CHAIN_FULLSCREEN_DESC *pFullscreenDesc, IDXGIOutput *pRestrictToOutput, IDXGISwapChain1 **ppSwapChain) in dxgi1_2.h, whose pDesc points at a 48-byte DXGI_SWAP_CHAIN_DESC1
+// Hairs-Falsified-If: a vtable delegate here differs in slot or signature from IDXGIFactory2, IDXGISwapChain, ID2D1DeviceContext, or ID2D1RenderTarget in dxgi.h, dxgi1_2.h, d2d1.h, and d2d1_1.h
 // Hairs-Human:        PENDING
 public static class Direct2DSurfaceApi
 {

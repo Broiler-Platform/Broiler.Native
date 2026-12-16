@@ -22,7 +22,7 @@ using System.Runtime.InteropServices;
 namespace Broiler.Native.Linux.Input;
 
 // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; CS=10; CL=1; Fingerprint=C79A53
-// Hairs-Falsified-If: Read differs from ssize_t read(size_t count; int fd, void buf[count], size_t count) in unistd.h as read(2) gives it, or a caller passes a count larger than its buffer
+// Hairs-Falsified-If: an import, ioctl request, or PollFd layout here differs from unistd.h, fcntl.h, poll.h, sys/ioctl.h, linux/input.h, or asm-generic/poll.h, or a buffer length is not bounded by the caller's array
 // Hairs-Human:        PENDING
 public static partial class LinuxNativeMethods
 {

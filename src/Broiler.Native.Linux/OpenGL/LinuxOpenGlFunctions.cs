@@ -6,12 +6,12 @@
 // Relevant units:   29
 // Annotated:        29/29
 // Exempt:           67
-// Human-reviewed:   0/29
+// Human-reviewed:   29/29
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         29/29
 // Resource impact:  6/10 max
-// Unverified:       29
+// Unverified:       0
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -21,8 +21,8 @@ using System.Runtime.InteropServices;
 namespace Broiler.Native.Linux.OpenGL;
 
 // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=6; CS=9; CL=2; Fingerprint=B1E919
-// Hairs-Falsified-If: GlReadPixelsProc differs from void glReadPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void *pixels) in GL/glcorearb.h
-// Hairs-Human:        PENDING
+// Hairs-Falsified-If: an entry point here is paired with or declared as a delegate whose signature differs from its prototype in GL/glcorearb.h, or a GL call proceeds without a bound EGL context
+// Hairs-Human:        MaiRat; Fingerprint=B1E919
 public sealed class LinuxOpenGlFunctions
 {
     public const int GL_NO_ERROR = 0;
@@ -76,7 +76,7 @@ public sealed class LinuxOpenGlFunctions
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=9; CL=2; Fingerprint=A9BC99
     // Hairs-Falsified-If: an entry-point name is paired with a delegate type whose parameter list differs from that function's gl.h prototype (for example glReadPixels loaded as GlTexImage2DProc), so calls through that field hand the driver a mismatched argument list
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=A9BC99
     private LinuxOpenGlFunctions()
     {
         _genTextures = Load<GlGenTexturesProc>("glGenTextures");
@@ -105,7 +105,7 @@ public sealed class LinuxOpenGlFunctions
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=9; CL=2; Fingerprint=9FD27C
     // Hairs-Falsified-If: it returns a function table when no EGL context is current on the calling thread, and the first GL call through that table dispatches into a driver with no context bound
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=9FD27C
     public static LinuxOpenGlFunctions LoadCurrentContext() => new();
 
     public void GenTextures(int n, out uint texture) => _genTextures(n, out texture);
@@ -154,7 +154,7 @@ public sealed class LinuxOpenGlFunctions
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=9; CL=2; Fingerprint=525EF7
     // Hairs-Falsified-If: a NULL from glGetString, returned when no context is current, is passed to PtrToStringAnsi or reported as an empty string rather than as unavailable
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=525EF7
     public string GetString(uint name)
     {
         IntPtr value = _getString(name);
@@ -165,13 +165,13 @@ public sealed class LinuxOpenGlFunctions
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=9; CL=2; Fingerprint=AAF5FB
     // Hairs-Falsified-If: two of the GL_VENDOR, GL_RENDERER, GL_VERSION and GL_SHADING_LANGUAGE_VERSION queries are passed in swapped positions, so Renderer holds the version string
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=AAF5FB
     public LinuxOpenGlDriverInfo GetDriverInfo() =>
         new(GetString(GL_VENDOR), GetString(GL_RENDERER), GetString(GL_VERSION), GetString(GL_SHADING_LANGUAGE_VERSION));
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=9; CL=2; Fingerprint=470A06
     // Hairs-Falsified-If: glGetError is read only once, so when several error flags are recorded the remaining ones survive and a later ThrowIfError reports them against an unrelated operation
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=470A06
     public void ThrowIfError(string operation)
     {
         uint error = _getError();
@@ -181,7 +181,7 @@ public sealed class LinuxOpenGlFunctions
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=9; CL=2; Fingerprint=0A9223
     // Hairs-Falsified-If: a function name the driver does not implement still yields a non-zero pointer from eglGetProcAddress, which EGL permits, so Load returns a delegate and the first call jumps into an unsupported entry
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=0A9223
     private static TDelegate Load<TDelegate>(string name) where TDelegate : Delegate
     {
         IntPtr address = LinuxEglNative.GetProcAddress(name);
@@ -193,133 +193,133 @@ public sealed class LinuxOpenGlFunctions
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=9; CL=2; Fingerprint=A6564B
     // Hairs-Falsified-If: differs from void glGenTextures(GLsizei n, GLuint *textures) in GL/glcorearb.h, or n is greater than the 1 GLuint its out parameter holds
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=A6564B
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlGenTexturesProc(int n, out uint textures);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=9; CL=2; Fingerprint=987158
     // Hairs-Falsified-If: differs from void glDeleteTextures(GLsizei n, const GLuint *textures) in GL/glcorearb.h, or n is greater than the 1 GLuint its ref parameter holds
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=987158
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlDeleteTexturesProc(int n, ref uint textures);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=86B3EB
     // Hairs-Falsified-If: differs from void glBindTexture(GLenum target, GLuint texture) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=86B3EB
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlBindTextureProc(int target, uint texture);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=72149D
     // Hairs-Falsified-If: differs from void glTexParameteri(GLenum target, GLenum pname, GLint param) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=72149D
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlTexParameteriProc(int target, int pname, int param);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=6; CS=9; CL=2; Fingerprint=53B054
     // Hairs-Falsified-If: differs from void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const void *pixels) in GL/glcorearb.h, or pixels points to fewer bytes than width, height, format, type and GL_UNPACK_ALIGNMENT describe
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=53B054
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlTexImage2DProc(int target, int level, int internalFormat, int width, int height, int border, int format, int type, IntPtr pixels);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=9; CL=2; Fingerprint=918023
     // Hairs-Falsified-If: differs from void glGenFramebuffers(GLsizei n, GLuint *framebuffers) in GL/glcorearb.h, or n is greater than the 1 GLuint its out parameter holds
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=918023
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlGenFramebuffersProc(int n, out uint framebuffers);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; CS=9; CL=2; Fingerprint=74B8E4
     // Hairs-Falsified-If: differs from void glDeleteFramebuffers(GLsizei n, const GLuint *framebuffers) in GL/glcorearb.h, or n is greater than the 1 GLuint its ref parameter holds
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=74B8E4
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlDeleteFramebuffersProc(int n, ref uint framebuffers);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=E22C59
     // Hairs-Falsified-If: differs from void glBindFramebuffer(GLenum target, GLuint framebuffer) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=E22C59
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlBindFramebufferProc(int target, uint framebuffer);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=89CAEA
     // Hairs-Falsified-If: differs from void glFramebufferTexture2D(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=89CAEA
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlFramebufferTexture2DProc(int target, int attachment, int textureTarget, uint texture, int level);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=7B20CF
     // Hairs-Falsified-If: differs from GLenum glCheckFramebufferStatus(GLenum target) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=7B20CF
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate uint GlCheckFramebufferStatusProc(int target);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=45AE3A
     // Hairs-Falsified-If: differs from void glViewport(GLint x, GLint y, GLsizei width, GLsizei height) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=45AE3A
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlViewportProc(int x, int y, int width, int height);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=181780
     // Hairs-Falsified-If: differs from void glClearColor(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=181780
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlClearColorProc(float red, float green, float blue, float alpha);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=9; CL=2; Fingerprint=ED39A6
     // Hairs-Falsified-If: differs from void glClear(GLbitfield mask) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=ED39A6
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlClearProc(int mask);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=6; CS=9; CL=2; Fingerprint=4D8968
     // Hairs-Falsified-If: differs from void glReadPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void *pixels) in GL/glcorearb.h, or pixels points to fewer bytes than width, height, format, type and GL_PACK_ALIGNMENT describe
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=4D8968
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlReadPixelsProc(int x, int y, int width, int height, int format, int type, IntPtr pixels);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; CS=9; CL=2; Fingerprint=2FE5E1
     // Hairs-Falsified-If: differs from void glBlitFramebuffer(GLint srcX0, GLint srcY0, GLint srcX1, GLint srcY1, GLint dstX0, GLint dstY0, GLint dstX1, GLint dstY1, GLbitfield mask, GLenum filter) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=2FE5E1
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlBlitFramebufferProc(int srcX0, int srcY0, int srcX1, int srcY1, int dstX0, int dstY0, int dstX1, int dstY1, int mask, int filter);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; CS=9; CL=2; Fingerprint=C7EF03
     // Hairs-Falsified-If: differs from void glPixelStorei(GLenum pname, GLint param) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=C7EF03
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlPixelStoreiProc(int pname, int param);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=DE694A
     // Hairs-Falsified-If: differs from void glEnable(GLenum cap) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=DE694A
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlEnableProc(int cap);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=524E32
     // Hairs-Falsified-If: differs from void glDisable(GLenum cap) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=524E32
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlDisableProc(int cap);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=EB992B
     // Hairs-Falsified-If: differs from void glScissor(GLint x, GLint y, GLsizei width, GLsizei height) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=EB992B
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlScissorProc(int x, int y, int width, int height);
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=9; CL=2; Fingerprint=89AA1E
     // Hairs-Falsified-If: differs from void glFlush(void) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=89AA1E
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void GlFlushProc();
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=8ACE41
     // Hairs-Falsified-If: differs from GLenum glGetError(void) in GL/glcorearb.h
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=8ACE41
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate uint GlGetErrorProc();
 
     // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=C7F9A4
     // Hairs-Falsified-If: differs from const GLubyte *glGetString(GLenum name) in GL/glcorearb.h, or its return is marshalled as a string, which frees memory the GL implementation owns
-    // Hairs-Human:        PENDING
+    // Hairs-Human:        MaiRat; Fingerprint=C7F9A4
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate IntPtr GlGetStringProc(uint name);
 }
