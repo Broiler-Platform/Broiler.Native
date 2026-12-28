@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `HUMAN_REVIEW.md`, `hairs.manifest.json` and every generated source header from the
 product tree.
 
-**Human-reviewed: 129 of 1008 relevant units.** This report records what the
+**Human-reviewed: 130 of 1008 relevant units.** This report records what the
 annotations state and no more. A decision recorded here is one person's, bound to one
 version of one declaration, and it is not a claim that the code is assured or safe.
 
@@ -16,12 +16,12 @@ version of one declaration, and it is not a claim that the code is assured or sa
 | Files scanned | 60 |
 | Files not covered | 0 |
 | Files carrying an annotation | 60 |
-| Code units | 2536 |
+| Code units | 2534 |
 | Relevant | 1008 |
-| Exempt by predicate | 1528 |
+| Exempt by predicate | 1526 |
 | Annotated | 1008 of 1008 (100%) |
-| Human reviewed | 129 of 1008 (13%) |
-| Unverified | 879 |
+| Human reviewed | 130 of 1008 (13%) |
+| Unverified | 878 |
 
 ## Review states
 
@@ -29,11 +29,11 @@ version of one declaration, and it is not a claim that the code is assured or sa
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 879 |
+| HUMAN_PENDING | 878 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
-| VERIFIED | 129 |
+| VERIFIED | 130 |
 | STALE | 0 |
-| EXEMPT | 1528 |
+| EXEMPT | 1526 |
 
 ## IP risk
 
@@ -137,7 +137,7 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Linux.Memory.UnixMemoryNative.Mmap(void*, nuint, int, int, int, nint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, human line MaiRat; Fingerprint=34ED90
 - `Broiler.Native.Linux.Memory.UnixMemoryNative.Mprotect(void*, nuint, int)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=Critical, human line MaiRat; Fingerprint=B16874
 - `Broiler.Native.Linux.Memory.UnixMemoryNative.Munmap(void*, nuint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=High, human line MaiRat; Fingerprint=C7DB4F
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, human line MaiRat; Fingerprint=9489E2
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, human line MaiRat; Fingerprint=BD56B4
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative.Initialize(IntPtr, out int, out int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, human line MaiRat; Fingerprint=89B711
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative.Terminate(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, human line MaiRat; Fingerprint=C32377
@@ -863,7 +863,7 @@ that the rule is reviewable in one place rather than in several hundred.
 | Case | Units |
 |---|---:|
 | TrivialPropertyOrAccessor | 20 |
-| ParameterAssigningConstructor | 3 |
+| ParameterAssigningConstructor | 1 |
 | TrivialExpressionBodiedMember | 21 |
 | CompilerSuppliedRecordOrEnumMember | 0 |
 | DelegatingOverrideOrOperator | 0 |
@@ -900,7 +900,7 @@ through a `<Compile Include>` it states, is left out of the record.
 ## Change detection
 
 `hairs.manifest.json` lists **every** code unit in the 5 covered assemblies -
-2536 of them, exempt and relevant alike - with the fingerprint of its declaration.
+2534 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. What the manifest adds is that a unit the exemption predicate treats as

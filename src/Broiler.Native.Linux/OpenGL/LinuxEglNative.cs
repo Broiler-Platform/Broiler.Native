@@ -6,12 +6,12 @@
 // Relevant units:   15
 // Annotated:        15/15
 // Exempt:           21
-// Human-reviewed:   14/15
+// Human-reviewed:   15/15
 // IP risk:          Low
 // Security risk:    Critical
 // Criteria:         15/15
 // Resource impact:  5/10 max
-// Unverified:       1
+// Unverified:       0
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -22,7 +22,7 @@ namespace Broiler.Native.Linux.OpenGL;
 
 // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; CS=10; CL=1; Fingerprint=9489E2
 // Hairs-Falsified-If: an import here differs from its prototype in EGL/egl.h, where EGLDisplay, EGLConfig, EGLSurface and EGLContext are void *, EGLBoolean and EGLenum are unsigned int, and EGLint is int
-// Hairs-Human:        PENDING
+// Hairs-Human:        MaiRat; Fingerprint=9489E2
 public static partial class LinuxEglNative
 {
     public const int EGL_FALSE = 0;

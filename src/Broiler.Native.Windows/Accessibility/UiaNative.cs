@@ -5,7 +5,7 @@
 // --------------------
 // Relevant units:   120
 // Annotated:        120/120
-// Exempt:           171
+// Exempt:           169
 // Human-reviewed:   0/120
 // IP risk:          Low
 // Security risk:    Low
@@ -22,38 +22,24 @@ using System.Runtime.InteropServices.Marshalling;
 
 namespace Broiler.Native.Windows.Accessibility;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=8EEEA0
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=C52C04
 // Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Sequential)]
-public struct UiaRect
+public struct UiaRect(double left, double top, double width, double height)
 {
-    public double Left;
-    public double Top;
-    public double Width;
-    public double Height;
-
-    public UiaRect(double left, double top, double width, double height)
-    {
-        Left = left;
-        Top = top;
-        Width = width;
-        Height = height;
-    }
+    public double Left = left;
+    public double Top = top;
+    public double Width = width;
+    public double Height = height;
 }
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=4A8927
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=AE3161
 // Hairs-Human:        PENDING
 [StructLayout(LayoutKind.Sequential)]
-public struct UiaPoint
+public struct UiaPoint(double x, double y)
 {
-    public double X;
-    public double Y;
-
-    public UiaPoint(double x, double y)
-    {
-        X = x;
-        Y = y;
-    }
+    public double X = x;
+    public double Y = y;
 }
 
 [Flags]
@@ -184,9 +170,9 @@ public struct AutomationVariant
     // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=047E8E
     // Hairs-Human:        PENDING
     public static AutomationVariant From(ComVariant value) => Unsafe.BitCast<ComVariant, AutomationVariant>(value);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=11287A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=BC61AA
     // Hairs-Human:        PENDING
-    public ComVariant ToVariant() => Unsafe.BitCast<AutomationVariant, ComVariant>(this);
+    public readonly ComVariant ToVariant() => Unsafe.BitCast<AutomationVariant, ComVariant>(this);
 }
 
 // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=10; CL=1; Fingerprint=6A22EF

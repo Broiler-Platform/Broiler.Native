@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `hairs.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PARTIAL.** Human-reviewed: 129 of 1008 relevant units. `dotnet tool run hairs -- assurance check --root . --release`
+> **Status: PARTIAL.** Human-reviewed: 130 of 1008 relevant units. `dotnet tool run hairs -- assurance check --root . --release`
 > fails while any relevant unit is without a decision bound to its current fingerprint.
 
 ## 1. How To Use This File
@@ -50,12 +50,12 @@ did, which is the narrower and the more useful of the two.
 | Metric | Value |
 |---|---:|
 | Files scanned | 60 |
-| Code units | 2536 |
+| Code units | 2534 |
 | Relevant | 1008 |
-| Exempt | 1528 |
+| Exempt | 1526 |
 | Assessed | 1008 of 1008 (100%) |
-| Human reviewed | 129 of 1008 (13%) |
-| Unverified | 879 |
+| Human reviewed | 130 of 1008 (13%) |
+| Unverified | 878 |
 | Aliases naming a decision | 1 |
 
 ## 4. Review States
@@ -67,11 +67,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 879 |
+| HUMAN_PENDING | 878 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
-| VERIFIED | 129 |
+| VERIFIED | 130 |
 | STALE | 0 |
-| EXEMPT | 1528 |
+| EXEMPT | 1526 |
 
 ## 5. Aliases In The Tree
 
@@ -81,7 +81,7 @@ declaration has changed since.
 
 | Alias | Units | Files | Current | Outrun |
 |---|---:|---:|---:|---:|
-| MaiRat | 129 | 15 | 129 | 0 |
+| MaiRat | 130 | 15 | 130 | 0 |
 
 ## 6. Coverage By File
 
@@ -98,7 +98,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.Native.Android/AndroidOpenGlEsException.cs` | 3 | 3 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/Input/LinuxNativeMethods.cs` | 30 | 10 | 20 | 7 | Low | Critical | 10/10 |
 | `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` | 11 | 4 | 7 | 0 | Low | Critical | 3/3 |
-| `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` | 36 | 15 | 21 | 1 | Low | Critical | 15/15 |
+| `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` | 36 | 15 | 21 | 0 | Low | Critical | 15/15 |
 | `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlDriverInfo.cs` | 2 | 2 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlException.cs` | 3 | 3 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/OpenGL/LinuxOpenGlFunctions.cs` | 96 | 29 | 67 | 0 | Low | Critical | 29/29 |
@@ -108,7 +108,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.Native.Linux/Vulkan/LinuxVulkanDeviceInfo.cs` | 2 | 2 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/Vulkan/LinuxVulkanException.cs` | 3 | 3 | 0 | 3 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/Vulkan/LinuxVulkanNative.cs` | 70 | 25 | 45 | 25 | Low | Critical | 21/21 |
-| `src/Broiler.Native.Windows/Accessibility/UiaNative.cs` | 291 | 120 | 171 | 120 | Low | Low | 0/0 |
+| `src/Broiler.Native.Windows/Accessibility/UiaNative.cs` | 289 | 120 | 169 | 120 | Low | Low | 0/0 |
 | `src/Broiler.Native.Windows/ClipboardNative.cs` | 14 | 12 | 2 | 12 | Low | Low | 0/0 |
 | `src/Broiler.Native.Windows/ComNative.cs` | 34 | 26 | 8 | 26 | Low | Critical | 26/26 |
 | `src/Broiler.Native.Windows/Credentials/CredentialNative.cs` | 24 | 6 | 18 | 6 | Low | Critical | 5/5 |
@@ -225,6 +225,7 @@ states it.
 - `Broiler.Native.Linux.Memory.UnixMemoryNative.Mmap(void*, nuint, int, int, int, nint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - MaiRat; Fingerprint=34ED90
 - `Broiler.Native.Linux.Memory.UnixMemoryNative.Mprotect(void*, nuint, int)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - MaiRat; Fingerprint=B16874
 - `Broiler.Native.Linux.Memory.UnixMemoryNative.Munmap(void*, nuint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - MaiRat; Fingerprint=C7DB4F
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=9489E2
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=BD56B4
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative.Initialize(IntPtr, out int, out int)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=89B711
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative.Terminate(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - MaiRat; Fingerprint=C32377
@@ -436,7 +437,7 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: differs from int mprotect(void *addr, size_t len, int prot) in sys/mman.h, or fails to validate page-aligned address and length
 - `Broiler.Native.Linux.Memory.UnixMemoryNative.Munmap(void*, nuint)` in `src/Broiler.Native.Linux/Memory/UnixMemoryNative.cs` - Security=High, Spec=none cited, `C7DB4F`, MaiRat; Fingerprint=C7DB4F
   - Falsified if: differs from int munmap(void *addr, size_t length) in sys/mman.h, or unmaps a region still referenced by live code
-- `Broiler.Native.Linux.OpenGL.LinuxEglNative` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `9489E2`, PENDING
+- `Broiler.Native.Linux.OpenGL.LinuxEglNative` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=Critical, Spec=none cited, `9489E2`, MaiRat; Fingerprint=9489E2
   - Falsified if: an import here differs from its prototype in EGL/egl.h, where EGLDisplay, EGLConfig, EGLSurface and EGLContext are void *, EGLBoolean and EGLenum are unsigned int, and EGLint is int
 - `Broiler.Native.Linux.OpenGL.LinuxEglNative.GetDisplay(IntPtr)` in `src/Broiler.Native.Linux/OpenGL/LinuxEglNative.cs` - Security=High, Spec=none cited, `BD56B4`, MaiRat; Fingerprint=BD56B4
   - Falsified if: differs from EGLDisplay eglGetDisplay(EGLNativeDisplayType display_id) in EGL/egl.h
