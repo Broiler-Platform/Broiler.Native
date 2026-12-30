@@ -24,7 +24,7 @@ the host's platform suite explicitly because those projects are excluded from th
 normal solution build. DOM uses `dotnet test`; the other components use console runners.
 
 `eng/pack.ps1` enumerates **every packable project**, including excluded providers,
-and verifies all 5 packages, versions, internal dependencies, README, icon,
+and verifies their number, versions, internal dependencies, README, icon,
 assemblies, API documentation, and symbols. Tests, demos, and diagnostic tools do
 not ship. Use Windows to pack the complete set. The output directory must contain
 no previous packages; choose `-Output <empty-directory>` for another run. Optional

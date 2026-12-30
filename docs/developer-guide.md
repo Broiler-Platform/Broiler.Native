@@ -7,6 +7,7 @@ This document details the architectural conventions, development setup, coding g
 ## 1. Architecture and Scope
 
 The architecture of `Broiler.Native` is governed by [ADR 0001: Native API ownership and dependency direction](adr/0001-native-api-ownership.md).
+[ADR 0002](adr/0002-generated-opengl-es-bindings.md) adds the one package whose bindings are generated.
 
 ### The Inverted Native Boundary
 
@@ -26,12 +27,14 @@ flowchart TD
         Win["Broiler.Native.Windows"]
         Lin["Broiler.Native.Linux"]
         And["Broiler.Native.Android"]
+        Gles["Broiler.Native.OpenGLES"]
         Core["Broiler.Native"]
     end
 
     Graphics --> Win
     Graphics --> Lin
     Graphics --> And
+    Graphics --> Gles
     Input --> Win
     Input --> Lin
     Media --> Win
@@ -40,9 +43,11 @@ flowchart TD
     Win --> Core
     Lin --> Core
     And --> Core
+    Gles --> Core
     All --> Win
     All --> Lin
     All --> And
+    All --> Gles
 ```
 
 ### Scope Rules
@@ -93,8 +98,11 @@ The project uses the modern solution format `Broiler.Native.slnx`:
 - `src/Broiler.Native.Windows/`: Windows Win32, DWM, clipboard, registry, credentials, dialogs, UI Automation, IMM, DirectX, WIC, WIA, WASAPI, Media Foundation, printing, virtual memory, IP Helper, and Hyper-V WHV.
 - `src/Broiler.Native.Linux/`: Linux libc/evdev, Unix memory, X11, OpenGL, Vulkan, CUPS printing, and SANE scanning.
 - `src/Broiler.Native.Android/`: Android EGL, GLES, ANativeWindow, dynamic resolver.
+- `src/Broiler.Native.OpenGLES/`: OpenGL ES 3.0 for Linux, Android and Windows, and EGL without a window. `Generated/` is written by the generator.
 - `src/Broiler.Native.All/`: Meta-package referencing all native platforms.
+- `src/generators/Broiler.Native.OpenGLES.Generator/`: Writes the generated files from the Khronos registry and `commands.json`. Not shipped.
 - `src/tests/Broiler.Native.Tests/`: Self-contained console test harness.
+- `src/tests/Broiler.Native.OpenGLES.Tests/`: Calls every OpenGL ES command, without unsafe code.
 
 ### Build Commands
 
@@ -112,23 +120,30 @@ dotnet build Broiler.Native.slnx -c Debug
 
 ### Running Tests
 
-The test suite runs as a console runner following the Broiler platform conventions:
+The test suites run as console runners following the Broiler platform conventions:
 
 ```sh
 # Run via dotnet directly:
 dotnet run --project src/tests/Broiler.Native.Tests -c Release --no-build
+dotnet run --project src/tests/Broiler.Native.OpenGLES.Tests -c Release --no-build
 
-# Or via the cross-platform shell script:
+# Or both via the cross-platform shell script:
 bash ./eng/run-tests.sh Release
 ```
 
-The test runner asserts:
+The first suite asserts:
 1. **COM Interface Uniqueness**: Every COM GUID has exactly one public contract.
 2. **Single Import Ownership**: Shared Windows entry points (e.g., `CoInitializeEx`, `MFStartup`) are imported by exactly one class.
 3. **ABI Layout Integrity**: Unmanaged struct byte sizes match native headers exactly.
 4. **Dependency Cleanliness**: No native assembly references any non-Native Broiler components.
 5. **NativeAOT Compatibility**: COM interfaces and streaming operate cleanly under NativeAOT without relying on legacy runtime marshalling.
 6. **Probe Resilience**: Dynamic library probes report missing libraries cleanly without throwing.
+
+The second suite calls every OpenGL ES command and looks at what it did. On Linux it does so on a context
+of OpenGL ES and on one of desktop OpenGL. The software driver that comes with the system package `libegl1`
+is enough. On Windows it needs the driver of a graphics card. Without a driver, most tests are left out and
+the suite says so; with `BROILER_REQUIRE_OPENGL=1` it fails instead, and CI uses that. Tests that need no
+driver use a fake one, made of delegates, to show what cannot be seen on a good driver.
 
 ### Testing Version Resolution Scripts
 
@@ -210,6 +225,26 @@ public sealed class LinuxOpenGlException(int errorCode, string message) : Except
 }
 ```
 
+### 5. Generated OpenGL ES Bindings
+
+Never edit the files in `src/Broiler.Native.OpenGLES/Generated`. To add a command:
+
+1. Add it to a group in `src/generators/Broiler.Native.OpenGLES.Generator/commands.json`, or add a group
+   with its reason and the extensions that bring it.
+2. Run the generator. It stops at a pointer that the registry does not describe. Then say in `pointers`
+   what it means, or list the command in `byHand` and write the method in `GlesFunctions.Special.cs`.
+3. Call the command in `src/tests/Broiler.Native.OpenGLES.Tests`.
+4. Let the second reader compare the result with the registry. It also reports commands without a test.
+
+```sh
+node eng/fetch-gl-registry.mjs
+dotnet run --project src/generators/Broiler.Native.OpenGLES.Generator -c Release
+node eng/check-gl-bindings.mjs
+```
+
+With `--check` the generator writes nothing, and only says whether the files are what it would write. CI
+runs that and the second reader. For a newer registry, change the revision and the hash in `commands.json`.
+
 ---
 
 ## 5. Packaging and Local Verification
@@ -223,7 +258,7 @@ pwsh -File eng/pack.ps1 -Configuration Release
 ```
 
 `pack.ps1` validates the output artifacts:
-- Confirms all 5 packages share the same package version.
+- Confirms that all packages share the same package version.
 - Verifies embedded package metadata (`README.md`, `icon.png`, license expression).
 - Asserts inclusion of XML API documentation and source link symbol archives (`.snupkg`).
 - Verifies exact version matching across inter-package dependencies.
@@ -252,7 +287,8 @@ The repository uses GitHub Actions for continuous integration and publishing exc
 - Runs on every push to `main` and on pull requests.
 - Matrix builds across `ubuntu-24.04` and `windows-latest`.
 - Runs unit tests and version resolution tests.
-- Windows runner packs and validates all 5 packages, verifies a fresh consumer restore from NuGet.org (the no-push pack dry run), and uploads them as the `nuget-packages` artifact.
+- Ubuntu runner tests the OpenGL ES bindings with a software driver, once as usual and once as a trimmed Native AOT program, and checks the generated files with the generator and with a second reader.
+- Windows runner packs and validates all packages, verifies a fresh consumer restore from NuGet.org (the no-push pack dry run), and uploads them as the `nuget-packages` artifact.
 
 ### Review assurance (`review.yml`)
 

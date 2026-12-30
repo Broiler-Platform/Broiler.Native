@@ -14,6 +14,7 @@ This guide is designed for developers consuming `Broiler.Native` directly in app
 | **`Broiler.Native.Windows`** | Windows (`net10.0`) | Win32 Windowing, Message Loop, DWM, Clipboard, Registry, Credentials, File Dialogs, UI Automation, IMM, Raw Input, Performance Counters, COM & `ComPtr<T>`, Direct2D, DirectWrite, DXGI, Direct3D 11, WIC, WIA scanning, WASAPI audio, Media Foundation capture and playback, printing (`winspool.drv` and `gdi32`), virtual memory, IP Helper, and Hyper-V WHV. |
 | **`Broiler.Native.Linux`** | Linux (`net10.0`) | libc/evdev input, `poll`, Unix memory (`mmap`/`mprotect`), X11, EGL, OpenGL dynamic function loading and driver diagnostic queries, Vulkan instance and physical device enumeration, CUPS printing (`libcups.so.2`), and SANE scanning (`libsane.so.1`). |
 | **`Broiler.Native.Android`** | Android (`net10.0`) | EGL, OpenGL ES 2.0 / 3.0, `ANativeWindow`, and an automated assembly-scoped `DllImportResolver` handling device-specific library sonames (`libEGL.so`, `libGLESv3.so`, `libGLESv2.so`, `libandroid.so`). |
+| **`Broiler.Native.OpenGLES`** | Linux, Android, Windows (`net10.0`) | OpenGL ES 3.0 with spans instead of pointers, for contexts of OpenGL ES or of desktop OpenGL 4.3 and later, and EGL without a window. See [section 7](#7-opengl-es-30-on-linux-android-and-windows-broilernativeopengles). |
 | **`Broiler.Native.All`** | Any (.NET 10) | Metapackage referencing all platform packages for multi-target or cross-platform codebases. |
 
 ### Installing via NuGet
@@ -28,6 +29,7 @@ dotnet add package Broiler.Native
 dotnet add package Broiler.Native.Windows
 dotnet add package Broiler.Native.Linux
 dotnet add package Broiler.Native.Android
+dotnet add package Broiler.Native.OpenGLES
 
 # Or all platforms at once:
 dotnet add package Broiler.Native.All
@@ -44,7 +46,7 @@ Referencing a platform package does **not** load native libraries until an entry
 
 | Platform | Host Requirements |
 | :--- | :--- |
-| **Windows** | Windows 10 (version 1809+) or Windows 11 (x64, arm64). No C++ desktop workload or Windows SDK required at runtime. Standard OS system DLLs (`kernel32.dll`, `user32.dll`, `gdi32.dll`, `winspool.drv`, `dwmapi.dll`, `advapi32.dll`, `comdlg32.dll`, `ole32.dll`, `oleaut32.dll`, `imm32.dll`, `iphlpapi.dll`, `d2d1.dll`, `dwrite.dll`, `dxgi.dll`, `d3d11.dll`, `windowscodecs.dll`, `mfplat.dll`, `mf.dll`); Hyper-V WHV APIs (`WinHvPlatform.dll`) require the Windows Hypervisor Platform feature. |
+| **Windows** | Windows 10 (version 1809+) or Windows 11 (x64, arm64). No C++ desktop workload or Windows SDK required at runtime. Standard OS system DLLs (`kernel32.dll`, `user32.dll`, `gdi32.dll`, `winspool.drv`, `dwmapi.dll`, `advapi32.dll`, `comdlg32.dll`, `ole32.dll`, `oleaut32.dll`, `imm32.dll`, `iphlpapi.dll`, `d2d1.dll`, `dwrite.dll`, `dxgi.dll`, `d3d11.dll`, `windowscodecs.dll`, `mfplat.dll`, `mf.dll`); Hyper-V WHV APIs (`WinHvPlatform.dll`) require the Windows Hypervisor Platform feature. OpenGL needs the driver of the graphics card with OpenGL 4.3 or later: Windows itself only has OpenGL 1.1. |
 | **Linux** | Linux kernel 4.19+ with glibc 2.28+ (x86_64, aarch64). Required shared objects depend on features invoked: `libc.so.6`, `libX11.so.6` (X11), `libEGL.so.1` (EGL), `libGL.so.1` (OpenGL), `libvulkan.so.1` (Vulkan), `libcups.so.2` (CUPS printing), `libsane.so.1` (SANE scanning). |
 | **Android** | Android API 21+ (64-bit ARM / x86_64). OpenGL ES 3.0 requires Android API 18+. Standard Android NDK shared objects (`libEGL.so`, `libGLESv3.so` or `libGLESv2.so`, `libandroid.so`). |
 
@@ -288,6 +290,81 @@ AndroidNativeLibraries.EnsureRegistered();
 // Safe call to Android EGL/GLES
 IntPtr display = AndroidEglNative.eglGetDisplay(IntPtr.Zero);
 ```
+
+### 7. OpenGL ES 3.0 on Linux, Android and Windows (`Broiler.Native.OpenGLES`)
+
+`GlesFunctions` has all 246 commands of OpenGL ES 3.0. Spans take the place of pointers, so the calling
+project needs no unsafe code. First a context has to be current. On Linux and Android, EGL makes one:
+
+```csharp
+using System;
+using Broiler.Native.OpenGLES;
+using static Broiler.Native.OpenGLES.EglConstants;
+using static Broiler.Native.OpenGLES.GlesConstants;
+
+if (!GlesLibrary.TryOpenSystem(out GlesLibrary? library, out string diagnostic))
+    throw new InvalidOperationException(diagnostic);
+
+// Linux: a display without a screen. On Android it is library.Egl.OpenDisplay().
+EglDisplay display = library.Egl.OpenPlatformDisplay(EGL_PLATFORM_SURFACELESS_MESA);
+library.Egl.BindAPI(EGL_OPENGL_ES_API);
+
+// EGL only offers configurations for windows unless it is asked for others.
+var configs = new nint[1];
+display.ChooseConfig([EGL_RENDERABLE_TYPE, EGL_OPENGL_ES3_BIT, EGL_SURFACE_TYPE, EGL_PBUFFER_BIT], configs, out _);
+nint context = display.CreateContext(configs[0], 0, [EGL_CONTEXT_MAJOR_VERSION, 3]);
+if (context == 0 || !display.MakeCurrent(0, 0, context))
+    throw new InvalidOperationException($"There is no context (EGL error 0x{library.Egl.GetError():X}).");
+
+GlesFunctions gl = GlesFunctions.LoadCurrentContext(library.GetProcAddress);
+Console.WriteLine($"{gl.GetString(GL_RENDERER)}, OpenGL ES {gl.Version}");
+```
+
+Windows has no OpenGL ES, but OpenGL 4.3 has the same commands. The driver of the graphics card provides
+it through WGL, which is in `Broiler.Native.Windows`:
+
+```csharp
+using Broiler.Native.OpenGLES;
+using Broiler.Native.Windows.OpenGL;
+using static Broiler.Native.Windows.OpenGL.WglNative;
+
+// Open and dispose this on a thread that handles messages, such as the one with your windows.
+using WglDisplay display = WglDisplay.Open();
+nint context = display.CreateContext(
+[
+    WGL_CONTEXT_MAJOR_VERSION_ARB, 4, WGL_CONTEXT_MINOR_VERSION_ARB, 3,
+    WGL_CONTEXT_PROFILE_MASK_ARB, WGL_CONTEXT_CORE_PROFILE_BIT_ARB,
+]);
+display.MakeCurrent(context);
+GlesFunctions gl = GlesFunctions.LoadCurrentContext(display.GetProcAddress);
+```
+
+From here on, the code is the same everywhere:
+
+```csharp
+var buffers = new uint[1];
+gl.GenBuffers(buffers);
+gl.BindBuffer(GL_ARRAY_BUFFER, buffers[0]);
+gl.BufferData(GL_ARRAY_BUFFER, MemoryMarshal.AsBytes<float>([-1, -1, 3, -1, -1, 3]), GL_STATIC_DRAW);
+if (gl.GetError() != GL_NO_ERROR)
+    throw new InvalidOperationException("The driver did not take the vertices.");
+```
+
+What to know:
+
+- **One table belongs to one context**, and works while that context is current on the calling thread.
+- **A driver that is missing, too old or incomplete is one error** when the table is loaded. A
+  `GlesException` or `WindowsOpenGlException` says what is missing.
+- **Extensions are flags.** `HasRobustness`, `HasTimerQueries` and the others say whether the driver has a
+  group of commands. Without it they throw a `NotSupportedException`.
+- **The caller works out the size of pictures.** How many bytes `TexImage2D` reads depends on settings of
+  the driver, so it cannot tell that a span is too short. Such parameters are marked `[UncheckedLength]`.
+- **Do not hand on names that a stranger chose.** Some drivers crash when they are asked for a state that
+  they do not know. Mesa 25.2.8 does for `GL_DEVICE_LUID_EXT`.
+- **A desktop context differs in a few defaults.** For example, it ignores the point size of a shader until
+  `GL_PROGRAM_POINT_SIZE` is on. `gl.IsDesktop` tells the two apart.
+- **Another OpenGL ES library** can come from a folder that you name: `GlesLibrary.OpenFrom`. The search
+  path is never used for it.
 
 ---
 
