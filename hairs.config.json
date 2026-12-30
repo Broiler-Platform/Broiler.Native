@@ -1,8 +1,8 @@
 {
   "$comment": [
-    "Per-declaration assurance for Broiler.Native. Product projects only: the five packable projects eng/pack.ps1 packs and verifies. Broiler.Native.All is a references-only meta-package with no sources. src/tests/Broiler.Native.Tests (IsPackable=false) is not listed, so it is not covered.",
-    "No tracked source is generated (the LibraryImport and GeneratedComInterface generators write only to obj/), so nothing is excluded.",
-    "No source here is third-party-derived: the bindings were moved from Broiler.Graphics, Broiler.Input and Broiler.Media (docs/native-api-inventory.md), none of them from files those components mark as HTML Renderer code, so there are no spdxOverrides.",
+    "Per-declaration assurance for Broiler.Native: the packable projects eng/pack.ps1 packs and verifies, and the generator of Broiler.Native.OpenGLES. Broiler.Native.All is a references-only meta-package with no sources. The test projects under src/tests (IsPackable=false) are not listed, so they are not covered.",
+    "The two generated files of Broiler.Native.OpenGLES are the only tracked sources that are generated (the LibraryImport and GeneratedComInterface generators write only to obj/). They are excluded, and what writes them is covered instead: the generator, with its input commands.json and the samples in ADR 0002, is the unit of review.",
+    "No source here is third-party-derived: the bindings were moved from Broiler.Graphics, Broiler.Input and Broiler.Media (docs/native-api-inventory.md), none of them from files those components mark as HTML Renderer code, so there are no spdxOverrides. The excluded generated files come from the Khronos registry; the generator writes their notice, and THIRD_PARTY_NOTICES.md names it.",
     "Named values are watched, not assessed: most of them are defines, IIDs, handles and enums transcribed from platform SDK headers, so they carry no annotation block and the manifest records their fingerprints. The declarations that use them (P/Invoke, COM interfaces, native delegates, struct layouts) are still assessed.",
     "A falsification criterion is written only for Security=High or Critical, and the check reports one on a block assessed None, Low or Medium."
   ],
@@ -13,9 +13,16 @@
     "src/Broiler.Native.Windows/Broiler.Native.Windows.csproj",
     "src/Broiler.Native.Linux/Broiler.Native.Linux.csproj",
     "src/Broiler.Native.Android/Broiler.Native.Android.csproj",
+    "src/Broiler.Native.OpenGLES/Broiler.Native.OpenGLES.csproj",
+    "src/generators/Broiler.Native.OpenGLES.Generator/Broiler.Native.OpenGLES.Generator.csproj",
     "src/Broiler.Native.All/Broiler.Native.All.csproj"
   ],
-  "exclude": [],
+  "exclude": [
+    {
+      "glob": "src/Broiler.Native.OpenGLES/Generated/*.g.cs",
+      "reason": "Generated. The generator, its input commands.json and the samples in ADR 0002 are reviewed instead. CI runs the generator again, and eng/check-gl-bindings.mjs compares the files with the Khronos registry on its own."
+    }
+  ],
   "exemptionPredicate": "owning-component",
   "namedValues": "watched",
   "criteriaBelowHigh": "refused",

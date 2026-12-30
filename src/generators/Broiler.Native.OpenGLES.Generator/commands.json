@@ -1,0 +1,159 @@
+{
+  "$comment": [
+    "What Broiler.Native.OpenGLES binds. The generator reads this and the Khronos registry, and writes src/Broiler.Native.OpenGLES/Generated.",
+    "Signatures and numbers come from the registry. This file says which commands are wanted, why, and what the registry leaves open."
+  ],
+
+  "registry": {
+    "$comment": "Pinned. eng/fetch-gl-registry.mjs downloads it and refuses any other content.",
+    "url": "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml",
+    "sha256": "b9ca2cfa5c676e901c20d34af3407f1687cde0f1336a5ff7a8974d04c7494ad3"
+  },
+
+  "core": {
+    "$comment": "Every command and constant of these versions. A driver has to have all commands. For desktop OpenGL that is so from the version given here, and the generator checks it.",
+    "features": ["GL_ES_VERSION_2_0", "GL_ES_VERSION_3_0"],
+    "desktopVersion": "4.3"
+  },
+
+  "groups": [
+    {
+      "name": "Robustness",
+      "reason": "Whoever draws for untrusted content has to notice that the driver was reset, and glReadPixels has to know how much room there is.",
+      "commands": ["glGetGraphicsResetStatus", "glReadnPixels"],
+      "extensions": ["GL_KHR_robustness", "GL_ARB_robustness", "GL_EXT_robustness"],
+      "constantsOf": ["GL_KHR_robustness"]
+    },
+    {
+      "name": "DebugOutput",
+      "reason": "Tests and debug builds ask the driver what was wrong with a call. The log can be read without a callback from the driver's threads.",
+      "commands": ["glDebugMessageCallback", "glDebugMessageControl", "glDebugMessageInsert", "glGetDebugMessageLog"],
+      "extensions": ["GL_KHR_debug"],
+      "constantsOf": ["GL_KHR_debug"]
+    },
+    {
+      "name": "EglImage",
+      "reason": "Two contexts share a picture without a copy through main memory.",
+      "commands": ["glEGLImageTargetTexture2DOES", "glEGLImageTargetRenderbufferStorageOES"],
+      "extensions": ["GL_OES_EGL_image"],
+      "constantsOf": []
+    },
+    {
+      "name": "EglImageStorage",
+      "reason": "The same for textures whose size and format cannot change any more. Desktop contexts have it too.",
+      "commands": ["glEGLImageTargetTexStorageEXT"],
+      "extensions": ["GL_EXT_EGL_image_storage"],
+      "constantsOf": []
+    },
+    {
+      "name": "ParallelCompile",
+      "reason": "The driver compiles shaders on threads of its own, and nobody has to wait to find out whether it is done.",
+      "commands": ["glMaxShaderCompilerThreadsKHR"],
+      "extensions": ["GL_KHR_parallel_shader_compile", "GL_ARB_parallel_shader_compile"],
+      "constantsOf": ["GL_KHR_parallel_shader_compile"]
+    },
+    {
+      "name": "TimerQueries",
+      "reason": "Pages can measure how long the graphics card works, and a watch on drawing time needs the same.",
+      "commands": ["glQueryCounter", "glGetQueryObjecti64v", "glGetQueryObjectui64v"],
+      "extensions": ["GL_ARB_timer_query", "GL_EXT_disjoint_timer_query"],
+      "constantsOf": ["GL_ARB_timer_query", "GL_EXT_disjoint_timer_query"]
+    },
+    {
+      "name": "IndexedDrawBuffers",
+      "reason": "Each of several colour buffers has its own blending and its own mask.",
+      "commands": ["glEnablei", "glDisablei", "glBlendEquationi", "glBlendEquationSeparatei", "glBlendFunci", "glBlendFuncSeparatei", "glColorMaski", "glIsEnabledi"],
+      "extensions": ["GL_OES_draw_buffers_indexed", "GL_EXT_draw_buffers_indexed"],
+      "constantsOf": []
+    },
+    {
+      "name": "ClipControl",
+      "reason": "The driver turns a picture the right way up, or uses depths from 0 to 1, without a change to the shaders.",
+      "commands": ["glClipControl"],
+      "extensions": ["GL_ARB_clip_control", "GL_EXT_clip_control"],
+      "constantsOf": ["GL_ARB_clip_control"]
+    }
+  ],
+
+  "constants": {
+    "$comment": "Single constants, each for a reason.",
+    "GL_CONTEXT_PROFILE_MASK": "Tells a core profile from others on a desktop context.",
+    "GL_CONTEXT_CORE_PROFILE_BIT": "The answer for a core profile.",
+    "GL_PROGRAM_POINT_SIZE": "A desktop context ignores the point size of a shader until this is switched on.",
+    "GL_FRAMEBUFFER_SRGB": "A desktop context does not convert colours for an sRGB target until this is switched on.",
+    "GL_TEXTURE_CUBE_MAP_SEAMLESS": "A desktop context does not filter across the edges of a cube until this is switched on."
+  },
+
+  "pointers": {
+    "$comment": "What a pointer means where the registry does not say it, or says it wrongly. The generator refuses a pointer that is described nowhere.",
+
+    "text": {
+      "$comment": "A string that ends with a zero.",
+      "parameters": ["glBindAttribLocation.name", "glGetAttribLocation.name", "glGetFragDataLocation.name", "glGetUniformBlockIndex.uniformBlockName", "glGetUniformLocation.name"]
+    },
+
+    "state": {
+      "$comment": [
+        "The driver writes as many values as the state has, and does not ask how many fit. No state of OpenGL ES 3.0 has more than 16, except for three lists of formats.",
+        "The registry gives fixed numbers for glGetVertexAttrib*: 4, and 1 for the two with an I. All of them write four values for GL_CURRENT_VERTEX_ATTRIB and one for everything else."
+      ],
+      "withLists": ["glGetBooleanv.data", "glGetFloatv.data", "glGetInteger64v.data", "glGetIntegerv.data"],
+      "parameters": [
+        "glGetBooleanv.data", "glGetFloatv.data", "glGetInteger64v.data", "glGetIntegerv.data", "glGetInteger64i_v.data", "glGetIntegeri_v.data",
+        "glGetBufferParameteri64v.params", "glGetBufferParameteriv.params", "glGetFramebufferAttachmentParameteriv.params", "glGetProgramiv.params",
+        "glGetQueryObjecti64v.params", "glGetQueryObjectui64v.params", "glGetQueryObjectuiv.params", "glGetQueryiv.params", "glGetRenderbufferParameteriv.params",
+        "glGetSamplerParameterfv.params", "glGetSamplerParameteriv.params", "glGetShaderiv.params", "glGetTexParameterfv.params", "glGetTexParameteriv.params",
+        "glGetUniformfv.params", "glGetUniformiv.params", "glGetUniformuiv.params",
+        "glGetVertexAttribIiv.params", "glGetVertexAttribIuiv.params", "glGetVertexAttribfv.params", "glGetVertexAttribiv.params"
+      ]
+    },
+
+    "values": {
+      "$comment": "The driver reads one value or up to four, depending on what is set.",
+      "parameters": [
+        "glClearBufferfv.value", "glClearBufferiv.value", "glClearBufferuiv.value", "glSamplerParameterfv.param", "glSamplerParameteriv.param",
+        "glTexParameterfv.params", "glTexParameteriv.params"
+      ]
+    },
+
+    "offset": {
+      "$comment": "Not a pointer but an offset into the buffer that is bound to the target.",
+      "GL_ARRAY_BUFFER": ["glVertexAttribIPointer.pointer", "glVertexAttribPointer.pointer"],
+      "GL_ELEMENT_ARRAY_BUFFER": ["glDrawElements.indices", "glDrawElementsInstanced.indices", "glDrawRangeElements.indices"]
+    },
+
+    "pixels": {
+      "$comment": "Pixels in memory, or an offset into the buffer that is bound to GL_PIXEL_UNPACK_BUFFER. There is one method for each. In memory, only compressed pixels say how many bytes there are.",
+      "parameters": [
+        "glCompressedTexImage2D.data", "glCompressedTexImage3D.data", "glCompressedTexSubImage2D.data", "glCompressedTexSubImage3D.data",
+        "glTexImage2D.pixels", "glTexImage3D.pixels", "glTexSubImage2D.pixels", "glTexSubImage3D.pixels"
+      ]
+    },
+
+    "length": {
+      "$comment": "The registry only says COMPSIZE. The length is that of another parameter.",
+      "glGetActiveUniformsiv.params": "uniformCount"
+    },
+
+    "address": {
+      "$comment": "Handed to a callback as it is. The driver does not look at it.",
+      "parameters": ["glDebugMessageCallback.userParam"]
+    }
+  },
+
+  "byHand": {
+    "$comment": "Only the function pointer is generated. The method needs code of its own, in GlesFunctions.Special.cs.",
+    "glDebugMessageInsert": "Takes a string.",
+    "glEGLImageTargetTexStorageEXT": "Takes a list of attributes, and none is defined.",
+    "glGetActiveUniformBlockiv": "Writes a list whose length is another property of the block.",
+    "glGetUniformIndices": "Takes a list of strings.",
+    "glReadPixels": "Uses glReadnPixels where the driver has it, and can write to a buffer instead.",
+    "glShaderSource": "Takes a list of strings with their lengths, and one string is enough.",
+    "glTransformFeedbackVaryings": "Takes a list of strings."
+  },
+
+  "hidden": {
+    "$comment": "Only the function pointer is generated, and there is no method of this name.",
+    "glReadnPixels": "ReadPixels uses it."
+  }
+}

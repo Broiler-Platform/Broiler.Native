@@ -10,6 +10,7 @@ using Broiler.Native.Linux.Input;
 using Broiler.Native.Linux.Memory;
 using Broiler.Native.Linux.Printing;
 using Broiler.Native.Linux.Scanner;
+using Broiler.Native.OpenGLES;
 using Broiler.Native.Windows;
 using Broiler.Native.Windows.Credentials;
 using Broiler.Native.Windows.Dialogs;
@@ -17,6 +18,7 @@ using Broiler.Native.Windows.Direct2D;
 using Broiler.Native.Windows.HyperV;
 using Broiler.Native.Windows.Memory;
 using Broiler.Native.Windows.Network;
+using Broiler.Native.Windows.OpenGL;
 using Broiler.Native.Windows.Wasapi;
 using Broiler.Native.Windows.Wia;
 using Broiler.Native.Windows.Input;
@@ -140,7 +142,7 @@ internal class Program
                 try
                 {
                     Assembly[] assemblies = [typeof(NativeLibraryProbe).Assembly, typeof(WindowNative).Assembly,
-                        typeof(LinuxNativeMethods).Assembly, typeof(AndroidEglNative).Assembly];
+                        typeof(LinuxNativeMethods).Assembly, typeof(AndroidEglNative).Assembly, typeof(GlesFunctions).Assembly];
                     foreach (Assembly assembly in assemblies)
                         Check(!assembly.GetReferencedAssemblies().Any(reference =>
                             reference.Name!.StartsWith("Broiler.", StringComparison.Ordinal) &&
@@ -158,6 +160,7 @@ internal class Program
                 Size<WindowNative.RECT>(16);
                 Size<WindowNative.WNDCLASSEX>(nint.Size == 8 ? 80 : 48);
                 Size<WindowNative.BITMAPINFOHEADER>(40);
+                Size<WglNative.PIXELFORMATDESCRIPTOR>(40);
                 Size<RawInputReaderNative.RawInputHeader>(nint.Size == 8 ? 24 : 16);
                 Size<RawInputRegistrationNative.RawInputDevice>(nint.Size == 8 ? 16 : 12);
                 Size<WaveFormatEx>(18);

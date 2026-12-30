@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `HUMAN_REVIEW.md`, `hairs.manifest.json` and every generated source header from the
 product tree.
 
-**Human-reviewed: 130 of 1008 relevant units.** This report records what the
+**Human-reviewed: 130 of 1182 relevant units.** This report records what the
 annotations state and no more. A decision recorded here is one person's, bound to one
 version of one declaration, and it is not a claim that the code is assured or safe.
 
@@ -13,15 +13,15 @@ version of one declaration, and it is not a claim that the code is assured or sa
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 60 |
-| Files not covered | 0 |
-| Files carrying an annotation | 60 |
-| Code units | 2534 |
-| Relevant | 1008 |
-| Exempt by predicate | 1526 |
-| Annotated | 1008 of 1008 (100%) |
-| Human reviewed | 130 of 1008 (13%) |
-| Unverified | 878 |
+| Files scanned | 81 |
+| Files not covered | 2 |
+| Files carrying an annotation | 81 |
+| Code units | 2928 |
+| Relevant | 1182 |
+| Exempt by predicate | 1746 |
+| Annotated | 1182 of 1182 (100%) |
+| Human reviewed | 130 of 1182 (11%) |
+| Unverified | 1052 |
 
 ## Review states
 
@@ -29,18 +29,18 @@ version of one declaration, and it is not a claim that the code is assured or sa
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 878 |
+| HUMAN_PENDING | 1052 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 130 |
 | STALE | 0 |
-| EXEMPT | 1526 |
+| EXEMPT | 1746 |
 
 ## IP risk
 
 | Value | Units |
 |---|---:|
 | None | 60 |
-| Low | 948 |
+| Low | 1122 |
 | Medium | 0 |
 | High | 0 |
 | Unknown | 0 |
@@ -51,10 +51,10 @@ version of one declaration, and it is not a claim that the code is assured or sa
 | Value | Units |
 |---|---:|
 | None | 3 |
-| Low | 236 |
-| Medium | 1 |
-| High | 522 |
-| Critical | 246 |
+| Low | 294 |
+| Medium | 2 |
+| High | 605 |
+| Critical | 278 |
 | *not annotated* | 0 |
 
 ## Resource impact
@@ -62,8 +62,8 @@ version of one declaration, and it is not a claim that the code is assured or sa
 | Metric | Value |
 |---|---:|
 | Maximum | 8 / 10 |
-| Average over annotated units | 1.1 / 10 |
-| Units scored | 1008 |
+| Average over annotated units | 1.0 / 10 |
+| Units scored | 1182 |
 
 ## High-security review areas
 
@@ -263,6 +263,71 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Linux.Vulkan.LinuxVulkanNative.VkQueueFamilyProperties` in `src/Broiler.Native.Linux/Vulkan/LinuxVulkanNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Linux.Vulkan.LinuxVulkanNative.VkExtent3D` in `src/Broiler.Native.Linux/Vulkan/LinuxVulkanNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Linux.Vulkan.LinuxVulkanNative.ReadUInt32(IntPtr, int)` in `src/Broiler.Native.Linux/Vulkan/LinuxVulkanNative.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.EglAttributes` in `src/Broiler.Native.OpenGLES/EglAttributes.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglAttributes.WithEnd(ReadOnlySpan<int>)` in `src/Broiler.Native.OpenGLES/EglAttributes.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglAttributes.WithEnd(ReadOnlySpan<nint>)` in `src/Broiler.Native.OpenGLES/EglAttributes.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglAttributes.NarrowWithEnd(ReadOnlySpan<nint>)` in `src/Broiler.Native.OpenGLES/EglAttributes.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglAttributes.RequirePairs(int)` in `src/Broiler.Native.OpenGLES/EglAttributes.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.EglDisplay(EglFunctions, nint, Version)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.QueryString(int)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.ChooseConfig(ReadOnlySpan<int>, Span<nint>, out int)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.GetConfigAttrib(nint, int, out int)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.CreateContext(nint, nint, ReadOnlySpan<int>)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.DestroyContext(nint)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.MakeCurrent(nint, nint, nint)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.CreatePbufferSurface(nint, ReadOnlySpan<int>)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.DestroySurface(nint)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.CreateSync(uint, ReadOnlySpan<nint>)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.DestroySync(nint)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.ClientWaitSync(nint, int, ulong)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.WaitSync(nint, int)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.CreateImage(nint, uint, nint, ReadOnlySpan<nint>)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.DestroyImage(nint)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglDisplay.Terminate()` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglFunctions` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.EglFunctions.EglFunctions(nint)` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.EglFunctions.OpenDisplay(nint)` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglFunctions.OpenPlatformDisplay(uint, nint, ReadOnlySpan<nint>)` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglFunctions.BindAPI(uint)` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglFunctions.ReleaseThread()` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.EglFunctions.GetProcAddress(string)` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.EglFunctions.Initialize(nint, string)` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions.BufferData(uint, nint, uint)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions.DebugMessageInsert(uint, uint, uint, uint, string)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions.EGLImageTargetTexStorageEXT(uint, nint)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions.GetActiveUniformBlockiv(uint, uint, uint, Span<int>)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions.GetUniformIndices(uint, ReadOnlySpan<string>, Span<uint>)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions.ReadPixels(int, int, int, int, uint, uint, Span<byte>)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions.ReadPixelsToBuffer(int, int, int, int, uint, uint, nint)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions.ShaderSource(uint, string)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions.TransformFeedbackVaryings(uint, ReadOnlySpan<string>, uint)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions` in `src/Broiler.Native.OpenGLES/GlesFunctions.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions.LoadCurrentContext(Func<string, nint>)` in `src/Broiler.Native.OpenGLES/GlesFunctions.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.GlesFunctions.RequireRoomForList(uint, int)` in `src/Broiler.Native.OpenGLES/GlesFunctions.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLibrary` in `src/Broiler.Native.OpenGLES/GlesLibrary.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLibrary.TryOpenSystem(out GlesLibrary?, out string)` in `src/Broiler.Native.OpenGLES/GlesLibrary.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLibrary.OpenFrom(string)` in `src/Broiler.Native.OpenGLES/GlesLibrary.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLibrary.GetProcAddress(string)` in `src/Broiler.Native.OpenGLES/GlesLibrary.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLoader` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLoader.GlesLoader(Func<string, nint>)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLoader.RequireVersion(int, int)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLoader.Find(string)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLoader.RequireAll()` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLoader.FindGroup(string[], params ReadOnlySpan<GlesProvider>)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLoader.IsAtLeast(int, int)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLoader.ParseVersion(string)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesLoader.ReadExtensions()` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.GlesProvider.EndingFor(GlesLoader)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Guard` in `src/Broiler.Native.OpenGLES/Guard.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.Guard.Has(bool, string)` in `src/Broiler.Native.OpenGLES/Guard.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.Guard.AtLeast(int, int, string)` in `src/Broiler.Native.OpenGLES/Guard.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.Guard.Same(int, int, string)` in `src/Broiler.Native.OpenGLES/Guard.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.NativeText` in `src/Broiler.Native.OpenGLES/NativeText.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.NativeText.Encode(string, Span<byte>)` in `src/Broiler.Native.OpenGLES/NativeText.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.NativeText.Encode(ReadOnlySpan<string>, out nint[])` in `src/Broiler.Native.OpenGLES/NativeText.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.OpenGLES.NativeText.ToAddresses(byte*, nint[])` in `src/Broiler.Native.OpenGLES/NativeText.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.IStream` in `src/Broiler.Native.Windows/ComNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.IStream.Read(IntPtr, uint, out uint)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=Critical, human line PENDING
 - `Broiler.Native.Windows.IStream.Write(IntPtr, uint, out uint)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=Critical, human line PENDING
@@ -608,6 +673,21 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Windows.Memory.VirtualMemoryNative.FlushInstructionCache(void*, void*, nuint)` in `src/Broiler.Native.Windows/Memory/VirtualMemoryNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.Network.IpHelperNative.GetExtendedTcpTable(IntPtr, ref int, bool, int, int, uint)` in `src/Broiler.Native.Windows/Network/IpHelperNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.Network.IpHelperNative.GetExtendedUdpTable(IntPtr, ref int, bool, int, int, uint)` in `src/Broiler.Native.Windows/Network/IpHelperNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglDisplay` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglDisplay.s_windowProcedure` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglDisplay.WglDisplay()` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglDisplay.CreateContext(ReadOnlySpan<int>, nint)` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglDisplay.DeleteContext(nint)` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglDisplay.MakeCurrent(nint)` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglDisplay.GetProcAddress(string)` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglDisplay.Dispose()` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglDisplay.RegisterWindowClass()` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglDisplay.SetPixelFormat(nint)` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglDisplay.AskDriver()` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglNative` in `src/Broiler.Native.Windows/OpenGL/WglNative.cs` - Security=Critical, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglNative.PIXELFORMATDESCRIPTOR` in `src/Broiler.Native.Windows/OpenGL/WglNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglNative.ChoosePixelFormat(IntPtr, in PIXELFORMATDESCRIPTOR)` in `src/Broiler.Native.Windows/OpenGL/WglNative.cs` - Security=High, human line PENDING
+- `Broiler.Native.Windows.OpenGL.WglNative.SetPixelFormat(IntPtr, int, in PIXELFORMATDESCRIPTOR)` in `src/Broiler.Native.Windows/OpenGL/WglNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.PerformanceCounterNative` in `src/Broiler.Native.Windows/PerformanceCounterNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.PerformanceCounterNative.QueryPerformanceCounter(out long)` in `src/Broiler.Native.Windows/PerformanceCounterNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.Windows.PerformanceCounterNative.QueryPerformanceFrequency(out long)` in `src/Broiler.Native.Windows/PerformanceCounterNative.cs` - Security=High, human line PENDING
@@ -835,13 +915,48 @@ version of one declaration, and it is not a claim that the code is assured or sa
 - `Broiler.Native.Windows.WindowNative.EnumDisplayMonitors(IntPtr, IntPtr, delegate* unmanaged<IntPtr, IntPtr, RECT*, IntPtr, int>, IntPtr)` in `src/Broiler.Native.Windows/WindowNative.cs` - Security=High, human line PENDING
 - `Broiler.Native.NativeLibraryProbe` in `src/Broiler.Native/NativeLibraryProbe.cs` - Security=High, human line MaiRat; Fingerprint=82A0F5
 - `Broiler.Native.NativeLibraryProbe.IsAvailable(string)` in `src/Broiler.Native/NativeLibraryProbe.cs` - Security=High, human line MaiRat; Fingerprint=A7B31A
+- `Broiler.Native.OpenGLES.Generator.CSharp` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.CSharp.TypeOf(string)` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.CSharp.ElementOf(string)` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.CSharp.IsReadOnly(string)` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.CSharp.PointerTypeOf(Command)` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.CSharp.ReturnTypeOf(Command)` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.CSharp.NativeTypeOf(string)` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.CommandList.CommandList(Stream)` in `src/generators/Broiler.Native.OpenGLES.Generator/CommandList.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.CommandList.RuleFor(Command, Parameter, out string)` in `src/generators/Broiler.Native.OpenGLES.Generator/CommandList.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.CommandList.MayBeList(Command, Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/CommandList.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.CommandList.LengthFor(Command, Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/CommandList.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.FileWriter` in `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.FileWriter.Write()` in `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.FileWriter.WriteFunctions(Command[])` in `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.FileWriter.WriteLoading(StringBuilder, Group, Command[])` in `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.FileWriter.LastOf(Command[], string)` in `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.FileWriter.EndingIn(string, string, Command[], string[])` in `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.MethodWriter(CommandList, Command, string?, bool)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.Lines(string)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddCount(Parameter, List<(string Span, int Elements)>)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddPointer(Parameter, bool)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddDescribed(Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddSpan(Parameter, string, string)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddText(Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddState(Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddValues(Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddOffset(string)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddPixels(Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.CountOf(Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.Registry` in `src/generators/Broiler.Native.OpenGLES.Generator/Registry.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.Registry.FirstVersionWith(string, string)` in `src/generators/Broiler.Native.OpenGLES.Generator/Registry.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.Registry.BroughtBy(string, string, string)` in `src/generators/Broiler.Native.OpenGLES.Generator/Registry.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.Registry.ReadCommand(XElement)` in `src/generators/Broiler.Native.OpenGLES.Generator/Registry.cs` - Security=High, human line PENDING
+- `Broiler.Native.OpenGLES.Generator.Registry.ReadDeclaration(XElement)` in `src/generators/Broiler.Native.OpenGLES.Generator/Registry.cs` - Security=High, human line PENDING
 
 ## Falsification criteria
 
 | Metric | Value |
 |---|---:|
-| Units carrying a criterion | 768 |
-| Units required to carry one | 768 |
+| Units carrying a criterion | 883 |
+| Units required to carry one | 883 |
 | Required and missing | 0 |
 
 A `// Hairs-Falsified-If:` line states, at the declaration, the observation that would make
@@ -862,15 +977,15 @@ that the rule is reviewable in one place rather than in several hundred.
 
 | Case | Units |
 |---|---:|
-| TrivialPropertyOrAccessor | 20 |
-| ParameterAssigningConstructor | 1 |
-| TrivialExpressionBodiedMember | 21 |
+| TrivialPropertyOrAccessor | 42 |
+| ParameterAssigningConstructor | 2 |
+| TrivialExpressionBodiedMember | 31 |
 | CompilerSuppliedRecordOrEnumMember | 0 |
 | DelegatingOverrideOrOperator | 0 |
 | InsideAssemblyMarker | 0 |
-| FieldDeclaringStorage | 438 |
-| EnumMemberOfADeclaredVocabulary | 287 |
-| NamedValue | 759 |
+| FieldDeclaringStorage | 530 |
+| EnumMemberOfADeclaredVocabulary | 294 |
+| NamedValue | 847 |
 | DeclaredInSource | 0 |
 
 `NamedValue` is this component's choice (`"namedValues": "watched"`): a `const`
@@ -894,20 +1009,27 @@ No unit in this component states a per-unit exemption.
 
 ## Files not covered
 
-No file under a covered project's directory, and no file a covered project compiles in
-through a `<Compile Include>` it states, is left out of the record.
+These files are under a covered project, or compiled into one, and are left out of the
+record. They carry no generated header, no unit of theirs is in `hairs.manifest.json`, and
+no figure in this report counts them. A path ending in `/` is a directory the tool does not
+enter, and none of its files is covered.
+
+| File | Reason |
+|---|---|
+| `src/Broiler.Native.OpenGLES/Generated/GlesConstants.g.cs` | Generated. The generator, its input commands.json and the samples in ADR 0002 are reviewed instead. CI runs the generator again, and eng/check-gl-bindings.mjs compares the files with the Khronos registry on its own. |
+| `src/Broiler.Native.OpenGLES/Generated/GlesFunctions.g.cs` | Generated. The generator, its input commands.json and the samples in ADR 0002 are reviewed instead. CI runs the generator again, and eng/check-gl-bindings.mjs compares the files with the Khronos registry on its own. |
 
 ## Change detection
 
-`hairs.manifest.json` lists **every** code unit in the 5 covered assemblies -
-2534 of them, exempt and relevant alike - with the fingerprint of its declaration.
+`hairs.manifest.json` lists **every** code unit in the 7 covered assemblies -
+2928 of them, exempt and relevant alike - with the fingerprint of its declaration.
 This manifest is a change-detection record, not a review. A unit listed there is watched, not reviewed:
 the entry records what the declaration's tokens hashed to when the generator last ran, and
 nothing else. What the manifest adds is that a unit the exemption predicate treats as
 trivial is no longer invisible: a semantic change to one moves a value in a generated file
 the check compares byte for byte. `dotnet tool run hairs -- assurance check --root .` holds the manifest to the tree.
 
-Beside the units it lists **every covered file** - 60 of them - with a
+Beside the units it lists **every covered file** - 81 of them - with a
 fingerprint over the complete token stream of its compilation unit. A unit entry exists only
 for a declaration kind the scanner enumerates, and an enumeration is a whitelist: an
 `[assembly: ...]` attribute is a member of nothing and can be in no unit at all.

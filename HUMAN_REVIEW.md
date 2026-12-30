@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `hairs.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PARTIAL.** Human-reviewed: 130 of 1008 relevant units. `dotnet tool run hairs -- assurance check --root . --release`
+> **Status: PARTIAL.** Human-reviewed: 130 of 1182 relevant units. `dotnet tool run hairs -- assurance check --root . --release`
 > fails while any relevant unit is without a decision bound to its current fingerprint.
 
 ## 1. How To Use This File
@@ -49,13 +49,13 @@ did, which is the narrower and the more useful of the two.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 60 |
-| Code units | 2534 |
-| Relevant | 1008 |
-| Exempt | 1526 |
-| Assessed | 1008 of 1008 (100%) |
-| Human reviewed | 130 of 1008 (13%) |
-| Unverified | 878 |
+| Files scanned | 81 |
+| Code units | 2928 |
+| Relevant | 1182 |
+| Exempt | 1746 |
+| Assessed | 1182 of 1182 (100%) |
+| Human reviewed | 130 of 1182 (11%) |
+| Unverified | 1052 |
 | Aliases naming a decision | 1 |
 
 ## 4. Review States
@@ -67,11 +67,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 878 |
+| HUMAN_PENDING | 1052 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 130 |
 | STALE | 0 |
-| EXEMPT | 1526 |
+| EXEMPT | 1746 |
 
 ## 5. Aliases In The Tree
 
@@ -86,7 +86,8 @@ declaration has changed since.
 ## 6. Coverage By File
 
 One row per covered file, carrying that file's generated header. `Unverified` counts the
-relevant units in a state that blocks a release.
+relevant units in a state that blocks a release. The files the configuration leaves out
+are listed in `CODE-ASSURANCE.md`.
 
 | File | Units | Relevant | Exempt | Unverified | IP risk | Security risk | Criteria |
 |---|---:|---:|---:|---:|---|---|---:|
@@ -108,6 +109,18 @@ relevant units in a state that blocks a release.
 | `src/Broiler.Native.Linux/Vulkan/LinuxVulkanDeviceInfo.cs` | 2 | 2 | 0 | 0 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/Vulkan/LinuxVulkanException.cs` | 3 | 3 | 0 | 3 | Low | Low | 0/0 |
 | `src/Broiler.Native.Linux/Vulkan/LinuxVulkanNative.cs` | 70 | 25 | 45 | 25 | Low | Critical | 21/21 |
+| `src/Broiler.Native.OpenGLES/EglAttributes.cs` | 5 | 5 | 0 | 5 | Low | High | 5/5 |
+| `src/Broiler.Native.OpenGLES/EglConstants.cs` | 66 | 1 | 65 | 1 | Low | Low | 0/0 |
+| `src/Broiler.Native.OpenGLES/EglDisplay.cs` | 31 | 17 | 14 | 17 | Low | Critical | 17/17 |
+| `src/Broiler.Native.OpenGLES/EglFunctions.cs` | 36 | 9 | 27 | 9 | Low | Critical | 8/8 |
+| `src/Broiler.Native.OpenGLES/GlesException.cs` | 3 | 3 | 0 | 3 | Low | Low | 0/0 |
+| `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` | 10 | 10 | 0 | 10 | Low | Critical | 10/10 |
+| `src/Broiler.Native.OpenGLES/GlesFunctions.cs` | 8 | 4 | 4 | 4 | Low | Critical | 3/3 |
+| `src/Broiler.Native.OpenGLES/GlesLibrary.cs` | 7 | 5 | 2 | 5 | Low | High | 4/4 |
+| `src/Broiler.Native.OpenGLES/GlesLoader.cs` | 25 | 13 | 12 | 13 | Low | Critical | 10/10 |
+| `src/Broiler.Native.OpenGLES/Guard.cs` | 9 | 5 | 4 | 5 | Low | Critical | 4/4 |
+| `src/Broiler.Native.OpenGLES/NativeText.cs` | 5 | 4 | 1 | 4 | Low | Critical | 4/4 |
+| `src/Broiler.Native.OpenGLES/UncheckedLengthAttribute.cs` | 1 | 1 | 0 | 1 | Low | Low | 0/0 |
 | `src/Broiler.Native.Windows/Accessibility/UiaNative.cs` | 289 | 120 | 169 | 120 | Low | Low | 0/0 |
 | `src/Broiler.Native.Windows/ClipboardNative.cs` | 14 | 12 | 2 | 12 | Low | Low | 0/0 |
 | `src/Broiler.Native.Windows/ComNative.cs` | 34 | 26 | 8 | 26 | Low | Critical | 26/26 |
@@ -141,6 +154,9 @@ relevant units in a state that blocks a release.
 | `src/Broiler.Native.Windows/Memory/VirtualMemoryNative.cs` | 14 | 6 | 8 | 6 | Low | Critical | 4/4 |
 | `src/Broiler.Native.Windows/Network/IpHelperNative.cs` | 3 | 3 | 0 | 3 | Low | High | 2/2 |
 | `src/Broiler.Native.Windows/OleAutNative.cs` | 8 | 8 | 0 | 8 | Low | Low | 0/0 |
+| `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` | 30 | 15 | 15 | 15 | Low | Critical | 11/11 |
+| `src/Broiler.Native.Windows/OpenGL/WglNative.cs` | 47 | 4 | 43 | 4 | Low | Critical | 4/4 |
+| `src/Broiler.Native.Windows/OpenGL/WindowsOpenGlException.cs` | 3 | 3 | 0 | 3 | Low | Low | 0/0 |
 | `src/Broiler.Native.Windows/PerformanceCounterNative.cs` | 3 | 3 | 0 | 3 | Low | High | 3/3 |
 | `src/Broiler.Native.Windows/Printing/PrintDeviceNative.cs` | 71 | 13 | 58 | 13 | Low | Critical | 13/13 |
 | `src/Broiler.Native.Windows/Printing/PrintSpoolerNative.cs` | 29 | 8 | 21 | 8 | Low | Critical | 8/8 |
@@ -150,6 +166,12 @@ relevant units in a state that blocks a release.
 | `src/Broiler.Native.Windows/Wic/WicNative.cs` | 47 | 39 | 8 | 39 | Low | Critical | 39/39 |
 | `src/Broiler.Native.Windows/WindowNative.cs` | 276 | 93 | 183 | 93 | Low | Critical | 71/71 |
 | `src/Broiler.Native/NativeLibraryProbe.cs` | 2 | 2 | 0 | 0 | Low | High | 2/2 |
+| `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` | 11 | 11 | 0 | 11 | Low | High | 7/7 |
+| `src/generators/Broiler.Native.OpenGLES.Generator/CommandList.cs` | 31 | 11 | 20 | 11 | Low | High | 4/4 |
+| `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` | 12 | 12 | 0 | 12 | Low | High | 6/6 |
+| `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` | 27 | 17 | 10 | 17 | Low | High | 13/13 |
+| `src/generators/Broiler.Native.OpenGLES.Generator/Program.cs` | 3 | 3 | 0 | 3 | Low | Low | 0/0 |
+| `src/generators/Broiler.Native.OpenGLES.Generator/Registry.cs` | 24 | 21 | 3 | 21 | Low | High | 5/5 |
 
 ## 7. Decisions Recorded
 
@@ -689,6 +711,136 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: Marshal.SizeOf is not 12, the size of VkExtent3D in vulkan/vulkan_core.h with its uint32_t width, height and depth
 - `Broiler.Native.Linux.Vulkan.LinuxVulkanNative.ReadUInt32(IntPtr, int)` in `src/Broiler.Native.Linux/Vulkan/LinuxVulkanNative.cs` - Security=Critical, Spec=none cited, `B56DE7`, PENDING
   - Falsified if: the value is read at the buffer plus offset times four rather than plus offset, so vendorId at offset 8 is taken from byte 32
+- `Broiler.Native.OpenGLES.EglAttributes` in `src/Broiler.Native.OpenGLES/EglAttributes.cs` - Security=High, Spec=none cited, `5E4F08`, PENDING
+  - Falsified if: EGL can read beyond the end of a list that comes from here, because its last name is not EGL_NONE (0x3038)
+- `Broiler.Native.OpenGLES.EglAttributes.WithEnd(ReadOnlySpan<int>)` in `src/Broiler.Native.OpenGLES/EglAttributes.cs` - Security=High, Spec=none cited, `62E223`, PENDING
+  - Falsified if: the result is not the given 32-bit attributes followed by EGL_NONE, or an odd number of them is accepted
+- `Broiler.Native.OpenGLES.EglAttributes.WithEnd(ReadOnlySpan<nint>)` in `src/Broiler.Native.OpenGLES/EglAttributes.cs` - Security=High, Spec=none cited, `E3727A`, PENDING
+  - Falsified if: the result is not the given pointer-sized attributes followed by EGL_NONE, or an odd number of them is accepted
+- `Broiler.Native.OpenGLES.EglAttributes.NarrowWithEnd(ReadOnlySpan<nint>)` in `src/Broiler.Native.OpenGLES/EglAttributes.cs` - Security=High, Spec=none cited, `263937`, PENDING
+  - Falsified if: an attribute that does not fit into 32 bits is cut off instead of raising an OverflowException
+- `Broiler.Native.OpenGLES.EglAttributes.RequirePairs(int)` in `src/Broiler.Native.OpenGLES/EglAttributes.cs` - Security=High, Spec=none cited, `4D3311`, PENDING
+  - Falsified if: it returns for an odd length, so that the last name has no value and EGL takes the end of the list for it
+- `Broiler.Native.OpenGLES.EglDisplay` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=Critical, Spec=none cited, `3006AB`, PENDING
+  - Falsified if: a method calls a function pointer that is null, or through a signature other than the prototype in EGL/egl.h or EGL/eglext.h that its documentation quotes
+- `Broiler.Native.OpenGLES.EglDisplay.EglDisplay(EglFunctions, nint, Version)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=Critical, Spec=none cited, `E87C7A`, PENDING
+  - Falsified if: a KHR function ends up in the field of a function of EGL 1.5 or the other way round, or HasSync or HasImages is true although one of their functions is missing
+- `Broiler.Native.OpenGLES.EglDisplay.QueryString(int)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `1DC801`, PENDING
+  - Falsified if: differs from const char *eglQueryString(EGLDisplay dpy, EGLint name) in EGL/egl.h, or the text is freed although EGL owns it
+- `Broiler.Native.OpenGLES.EglDisplay.ChooseConfig(ReadOnlySpan<int>, Span<nint>, out int)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=Critical, Spec=none cited, `6174F7`, PENDING
+  - Falsified if: config_size is greater than the length of configs, so that EGL writes beyond the span
+- `Broiler.Native.OpenGLES.EglDisplay.GetConfigAttrib(nint, int, out int)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `0448EA`, PENDING
+  - Falsified if: differs from EGLBoolean eglGetConfigAttrib(EGLDisplay dpy, EGLConfig config, EGLint attribute, EGLint *value) in EGL/egl.h
+- `Broiler.Native.OpenGLES.EglDisplay.CreateContext(nint, nint, ReadOnlySpan<int>)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `E2421C`, PENDING
+  - Falsified if: differs from EGLContext eglCreateContext(EGLDisplay dpy, EGLConfig config, EGLContext share_context, const EGLint *attrib_list) in EGL/egl.h, or attrib_list can move during the call
+- `Broiler.Native.OpenGLES.EglDisplay.DestroyContext(nint)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `550B8D`, PENDING
+  - Falsified if: differs from EGLBoolean eglDestroyContext(EGLDisplay dpy, EGLContext ctx) in EGL/egl.h
+- `Broiler.Native.OpenGLES.EglDisplay.MakeCurrent(nint, nint, nint)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `03FCDB`, PENDING
+  - Falsified if: differs from EGLBoolean eglMakeCurrent(EGLDisplay dpy, EGLSurface draw, EGLSurface read, EGLContext ctx) in EGL/egl.h, such as with draw and read in each other's place
+- `Broiler.Native.OpenGLES.EglDisplay.CreatePbufferSurface(nint, ReadOnlySpan<int>)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `78BED8`, PENDING
+  - Falsified if: differs from EGLSurface eglCreatePbufferSurface(EGLDisplay dpy, EGLConfig config, const EGLint *attrib_list) in EGL/egl.h
+- `Broiler.Native.OpenGLES.EglDisplay.DestroySurface(nint)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `BA1B3E`, PENDING
+  - Falsified if: differs from EGLBoolean eglDestroySurface(EGLDisplay dpy, EGLSurface surface) in EGL/egl.h
+- `Broiler.Native.OpenGLES.EglDisplay.CreateSync(uint, ReadOnlySpan<nint>)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `0FA154`, PENDING
+  - Falsified if: the attributes reach eglCreateSync as 32-bit values, or eglCreateSyncKHR as pointer-sized ones
+- `Broiler.Native.OpenGLES.EglDisplay.DestroySync(nint)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `E5C029`, PENDING
+  - Falsified if: differs from EGLBoolean eglDestroySync(EGLDisplay dpy, EGLSync sync) in EGL/egl.h, or a display without HasSync gets a call through a null pointer
+- `Broiler.Native.OpenGLES.EglDisplay.ClientWaitSync(nint, int, ulong)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `B7D4E5`, PENDING
+  - Falsified if: differs from EGLint eglClientWaitSync(EGLDisplay dpy, EGLSync sync, EGLint flags, EGLTime timeout) in EGL/egl.h, where EGLTime is an unsigned 64-bit number of nanoseconds
+- `Broiler.Native.OpenGLES.EglDisplay.WaitSync(nint, int)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `69BB8F`, PENDING
+  - Falsified if: differs from EGLBoolean eglWaitSync(EGLDisplay dpy, EGLSync sync, EGLint flags) in EGL/egl.h
+- `Broiler.Native.OpenGLES.EglDisplay.CreateImage(nint, uint, nint, ReadOnlySpan<nint>)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `AB2AB0`, PENDING
+  - Falsified if: the attributes reach eglCreateImage as 32-bit values, or eglCreateImageKHR as pointer-sized ones, or buffer and target are in each other's place
+- `Broiler.Native.OpenGLES.EglDisplay.DestroyImage(nint)` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `9FDE04`, PENDING
+  - Falsified if: differs from EGLBoolean eglDestroyImage(EGLDisplay dpy, EGLImage image) in EGL/egl.h
+- `Broiler.Native.OpenGLES.EglDisplay.Terminate()` in `src/Broiler.Native.OpenGLES/EglDisplay.cs` - Security=High, Spec=none cited, `2C2937`, PENDING
+  - Falsified if: its documentation does not say that contexts of everybody else on the same display are lost, or code of this package calls it
+- `Broiler.Native.OpenGLES.EglFunctions` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=Critical, Spec=none cited, `16B230`, PENDING
+  - Falsified if: a field has a type other than the prototype of its function in EGL/egl.h, where EGLDisplay, EGLConfig, EGLSurface and EGLContext are void *, EGLBoolean and EGLenum are unsigned int, and EGLint is int
+- `Broiler.Native.OpenGLES.EglFunctions.EglFunctions(nint)` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=Critical, Spec=none cited, `1C0B0F`, PENDING
+  - Falsified if: it returns although the library lacks one of the 19 functions of EGL 1.4 that are used, so that a later call jumps to address zero
+- `Broiler.Native.OpenGLES.EglFunctions.OpenDisplay(nint)` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=High, Spec=none cited, `3C29E3`, PENDING
+  - Falsified if: differs from EGLDisplay eglGetDisplay(EGLNativeDisplayType display_id) in EGL/egl.h, or a display comes back that eglInitialize has refused
+- `Broiler.Native.OpenGLES.EglFunctions.OpenPlatformDisplay(uint, nint, ReadOnlySpan<nint>)` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=High, Spec=none cited, `40BBDD`, PENDING
+  - Falsified if: the attributes reach eglGetPlatformDisplay as 32-bit values, or eglGetPlatformDisplayEXT as pointer-sized ones
+- `Broiler.Native.OpenGLES.EglFunctions.BindAPI(uint)` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=High, Spec=none cited, `B7C3A4`, PENDING
+  - Falsified if: differs from EGLBoolean eglBindAPI(EGLenum api) in EGL/egl.h
+- `Broiler.Native.OpenGLES.EglFunctions.ReleaseThread()` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=High, Spec=none cited, `B4A4C6`, PENDING
+  - Falsified if: differs from EGLBoolean eglReleaseThread(void) in EGL/egl.h
+- `Broiler.Native.OpenGLES.EglFunctions.GetProcAddress(string)` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=Critical, Spec=none cited, `BA9A6D`, PENDING
+  - Falsified if: the name reaches eglGetProcAddress without a zero at its end, or can move during the call
+- `Broiler.Native.OpenGLES.EglFunctions.Initialize(nint, string)` in `src/Broiler.Native.OpenGLES/EglFunctions.cs` - Security=High, Spec=none cited, `0C30F7`, PENDING
+  - Falsified if: it returns a display although eglInitialize answered EGL_FALSE, or with the major and the minor version in each other's place
+- `Broiler.Native.OpenGLES.GlesFunctions` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, Spec=ADR-0002, `121FD0`, PENDING
+  - Falsified if: a public method takes or returns a pointer, or hands over the address of a span whose length the driver neither learns nor may take for granted, without the mark of UncheckedLengthAttribute
+- `Broiler.Native.OpenGLES.GlesFunctions.BufferData(uint, nint, uint)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=High, Spec=none cited, `FB0DCC`, PENDING
+  - Falsified if: data reaches glBufferData as anything but a null pointer, so that the driver copies memory of the process
+- `Broiler.Native.OpenGLES.GlesFunctions.DebugMessageInsert(uint, uint, uint, uint, string)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=High, Spec=none cited, `9C6668`, PENDING
+  - Falsified if: length counts the zero behind the text, or a context without HasDebugOutput gets the call
+- `Broiler.Native.OpenGLES.GlesFunctions.EGLImageTargetTexStorageEXT(uint, nint)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=High, Spec=none cited, `83AE0F`, PENDING
+  - Falsified if: attrib_list reaches the driver as anything but a null pointer, or a context without HasEglImageStorage gets the call
+- `Broiler.Native.OpenGLES.GlesFunctions.GetActiveUniformBlockiv(uint, uint, uint, Span<int>)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, Spec=none cited, `9527D6`, PENDING
+  - Falsified if: for GL_UNIFORM_BLOCK_ACTIVE_UNIFORM_INDICES it accepts fewer places than GL_UNIFORM_BLOCK_ACTIVE_UNIFORMS says, so that the driver writes beyond the span
+- `Broiler.Native.OpenGLES.GlesFunctions.GetUniformIndices(uint, ReadOnlySpan<string>, Span<uint>)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, Spec=none cited, `F60176`, PENDING
+  - Falsified if: it accepts fewer places than names, or the names can move while the driver reads them
+- `Broiler.Native.OpenGLES.GlesFunctions.ReadPixels(int, int, int, int, uint, uint, Span<byte>)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, Spec=none cited, `3F7B57`, PENDING
+  - Falsified if: a context with HasRobustness gets glReadPixels, or glReadnPixels with a length greater than that of the span
+- `Broiler.Native.OpenGLES.GlesFunctions.ReadPixelsToBuffer(int, int, int, int, uint, uint, nint)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, Spec=none cited, `3081AF`, PENDING
+  - Falsified if: offset changes on its way to the driver, or the documentation does not say that it is an address if no buffer is bound to GL_PIXEL_PACK_BUFFER
+- `Broiler.Native.OpenGLES.GlesFunctions.ShaderSource(uint, string)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, Spec=none cited, `5D2BA8`, PENDING
+  - Falsified if: length is greater than the number of bytes of the text, or the text can move while the driver copies it
+- `Broiler.Native.OpenGLES.GlesFunctions.TransformFeedbackVaryings(uint, ReadOnlySpan<string>, uint)` in `src/Broiler.Native.OpenGLES/GlesFunctions.Special.cs` - Security=Critical, Spec=none cited, `21B811`, PENDING
+  - Falsified if: count is greater than the number of texts, or an address leads anywhere but to the start of its text
+- `Broiler.Native.OpenGLES.GlesFunctions` in `src/Broiler.Native.OpenGLES/GlesFunctions.cs` - Security=Critical, Spec=ADR-0002, `121FD0`, PENDING
+  - Falsified if: a public method takes or returns a pointer, or hands over the address of a span whose length the driver neither learns nor may take for granted, without the mark of UncheckedLengthAttribute
+- `Broiler.Native.OpenGLES.GlesFunctions.LoadCurrentContext(Func<string, nint>)` in `src/Broiler.Native.OpenGLES/GlesFunctions.cs` - Security=Critical, Spec=none cited, `679126`, PENDING
+  - Falsified if: it returns a table although the context is older than OpenGL ES 3.0 and desktop OpenGL 4.3, or although one of the 246 commands has no address
+- `Broiler.Native.OpenGLES.GlesFunctions.RequireRoomForList(uint, int)` in `src/Broiler.Native.OpenGLES/GlesFunctions.cs` - Security=Critical, Spec=none cited, `814927`, PENDING
+  - Falsified if: a state of OpenGL ES 3.0 with more than 16 values is missing here, so that glGetIntegerv writes beyond the room that it gets
+- `Broiler.Native.OpenGLES.GlesLibrary` in `src/Broiler.Native.OpenGLES/GlesLibrary.cs` - Security=High, Spec=ADR-0002, `32E95E`, PENDING
+  - Falsified if: a library is unloaded while its commands can still be called, or one is loaded from a place that neither the system's rules nor the caller has named
+- `Broiler.Native.OpenGLES.GlesLibrary.TryOpenSystem(out GlesLibrary?, out string)` in `src/Broiler.Native.OpenGLES/GlesLibrary.cs` - Security=High, Spec=none cited, `E86374`, PENDING
+  - Falsified if: a file named libEGL.so.1 in the current folder or next to the application is loaded although the rules of the system do not lead there
+- `Broiler.Native.OpenGLES.GlesLibrary.OpenFrom(string)` in `src/Broiler.Native.OpenGLES/GlesLibrary.cs` - Security=High, Spec=none cited, `40FAEF`, PENDING
+  - Falsified if: it accepts a path that is not absolute, or loads libEGL or libGLESv2 from any other folder
+- `Broiler.Native.OpenGLES.GlesLibrary.GetProcAddress(string)` in `src/Broiler.Native.OpenGLES/GlesLibrary.cs` - Security=High, Spec=none cited, `5AB4E7`, PENDING
+  - Falsified if: the address of another name comes back, or the exports of the OpenGL ES library win over the answer of eglGetProcAddress
+- `Broiler.Native.OpenGLES.GlesLoader` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, Spec=ADR-0002, `46B4C7`, PENDING
+  - Falsified if: a command counts as present only because the lookup gave an address for it, although neither the version nor an extension of the context brings it
+- `Broiler.Native.OpenGLES.GlesLoader.GlesLoader(Func<string, nint>)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=Critical, Spec=none cited, `634E5A`, PENDING
+  - Falsified if: it calls through an address of zero, or through a signature other than that of glGetString, glGetIntegerv or glGetStringi in GLES3/gl3.h
+- `Broiler.Native.OpenGLES.GlesLoader.RequireVersion(int, int)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, Spec=none cited, `CA8DC3`, PENDING
+  - Falsified if: it returns for the OpenGL 1.1 of Windows, or for OpenGL ES 2.0
+- `Broiler.Native.OpenGLES.GlesLoader.Find(string)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, Spec=none cited, `54A8DD`, PENDING
+  - Falsified if: a name without an address is not remembered, so that RequireAll lets the table pass
+- `Broiler.Native.OpenGLES.GlesLoader.RequireAll()` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, Spec=none cited, `13CF42`, PENDING
+  - Falsified if: it returns although a name was remembered as missing
+- `Broiler.Native.OpenGLES.GlesLoader.FindGroup(string[], params ReadOnlySpan<GlesProvider>)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=Critical, Spec=none cited, `96C4EE`, PENDING
+  - Falsified if: the answer has addresses for some of the names and zeros for others
+- `Broiler.Native.OpenGLES.GlesLoader.IsAtLeast(int, int)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, Spec=none cited, `35994C`, PENDING
+  - Falsified if: it says yes to a needed version of zero, which stands for one that does not exist
+- `Broiler.Native.OpenGLES.GlesLoader.ParseVersion(string)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, Spec=none cited, `C9AE47`, PENDING
+  - Falsified if: it reads anything but 3.2 from "OpenGL ES 3.2 Mesa 25.2.8" or anything but 4.6 from "4.6.0 NVIDIA 580.65"
+- `Broiler.Native.OpenGLES.GlesLoader.ReadExtensions()` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, Spec=none cited, `968DFF`, PENDING
+  - Falsified if: it asks glGetStringi for an index that is not smaller than GL_NUM_EXTENSIONS
+- `Broiler.Native.OpenGLES.GlesProvider.EndingFor(GlesLoader)` in `src/Broiler.Native.OpenGLES/GlesLoader.cs` - Security=High, Spec=none cited, `A876CF`, PENDING
+  - Falsified if: a context of OpenGL ES gets the ending for desktop OpenGL, or a version or an extension counts that the context does not have
+- `Broiler.Native.OpenGLES.Guard` in `src/Broiler.Native.OpenGLES/Guard.cs` - Security=Critical, Spec=ADR-0002, `32B7B8`, PENDING
+  - Falsified if: a caller can pass one of these checks with spans beyond whose end the driver then reads or writes
+- `Broiler.Native.OpenGLES.Guard.Has(bool, string)` in `src/Broiler.Native.OpenGLES/Guard.cs` - Security=Critical, Spec=none cited, `96425D`, PENDING
+  - Falsified if: it returns although the command is not there, so that a call goes through a null pointer
+- `Broiler.Native.OpenGLES.Guard.AtLeast(int, int, string)` in `src/Broiler.Native.OpenGLES/Guard.cs` - Security=Critical, Spec=none cited, `4225AA`, PENDING
+  - Falsified if: it returns for a length that is smaller than what is needed
+- `Broiler.Native.OpenGLES.Guard.Same(int, int, string)` in `src/Broiler.Native.OpenGLES/Guard.cs` - Security=Critical, Spec=none cited, `F425EF`, PENDING
+  - Falsified if: it returns for two different lengths, although the driver takes the first for both
+- `Broiler.Native.OpenGLES.NativeText` in `src/Broiler.Native.OpenGLES/NativeText.cs` - Security=Critical, Spec=none cited, `736AFC`, PENDING
+  - Falsified if: a text leaves this class without a zero at its end
+- `Broiler.Native.OpenGLES.NativeText.Encode(string, Span<byte>)` in `src/Broiler.Native.OpenGLES/NativeText.cs` - Security=Critical, Spec=none cited, `923915`, PENDING
+  - Falsified if: it accepts a text with a zero inside, or writes beyond the buffer when the UTF-8 form is exactly as long as the buffer
+- `Broiler.Native.OpenGLES.NativeText.Encode(ReadOnlySpan<string>, out nint[])` in `src/Broiler.Native.OpenGLES/NativeText.cs` - Security=Critical, Spec=none cited, `D31AEF`, PENDING
+  - Falsified if: an entry of starts is not the place of the first byte of its text, or the array is shorter than all texts with their zeros
+- `Broiler.Native.OpenGLES.NativeText.ToAddresses(byte*, nint[])` in `src/Broiler.Native.OpenGLES/NativeText.cs` - Security=Critical, Spec=none cited, `BF5930`, PENDING
+  - Falsified if: the addresses are used after the texts are no longer pinned
 - `Broiler.Native.Windows.IStream` in `src/Broiler.Native.Windows/ComNative.cs` - Security=Critical, Spec=none cited, `72C7E0`, PENDING
   - Falsified if: the member order differs from ISequentialStream then IStream in objidlbase.h, whose vtable runs from Read at slot 3 to Clone at slot 13 after the three IUnknown slots
 - `Broiler.Native.Windows.IStream.Read(IntPtr, uint, out uint)` in `src/Broiler.Native.Windows/ComNative.cs` - Security=Critical, Spec=none cited, `EBC476`, PENDING
@@ -1379,6 +1531,36 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: differs from DWORD GetExtendedTcpTable in iphlpapi.h, or caller passes a buffer smaller than the ref size parameter
 - `Broiler.Native.Windows.Network.IpHelperNative.GetExtendedUdpTable(IntPtr, ref int, bool, int, int, uint)` in `src/Broiler.Native.Windows/Network/IpHelperNative.cs` - Security=High, Spec=none cited, `A95F84`, PENDING
   - Falsified if: differs from DWORD GetExtendedUdpTable in iphlpapi.h, or caller passes a buffer smaller than the ref size parameter
+- `Broiler.Native.Windows.OpenGL.WglDisplay` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=Critical, Spec=none cited, `592600`, PENDING
+  - Falsified if: a function pointer here has a type other than the prototype in wingdi.h or GL/wglext.h, or belongs to an opengl32.dll outside the system folder
+- `Broiler.Native.Windows.OpenGL.WglDisplay.s_windowProcedure` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=High, Spec=none cited, `745351`, PENDING
+  - Falsified if: the garbage collector can free the delegate while a window of the class exists, so that Windows calls memory that is gone
+- `Broiler.Native.Windows.OpenGL.WglDisplay.WglDisplay()` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=Critical, Spec=none cited, `34D971`, PENDING
+  - Falsified if: opengl32.dll is loaded by its name alone, so that a planted file on the search path is taken, or a failure leaves the window behind
+- `Broiler.Native.Windows.OpenGL.WglDisplay.CreateContext(ReadOnlySpan<int>, nint)` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=Critical, Spec=none cited, `A61F39`, PENDING
+  - Falsified if: the list reaches wglCreateContextAttribsARB without a zero at its end, or with a name that has no value
+- `Broiler.Native.Windows.OpenGL.WglDisplay.DeleteContext(nint)` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=High, Spec=none cited, `68415E`, PENDING
+  - Falsified if: differs from BOOL wglDeleteContext(HGLRC) in wingdi.h
+- `Broiler.Native.Windows.OpenGL.WglDisplay.MakeCurrent(nint)` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=High, Spec=none cited, `62EECE`, PENDING
+  - Falsified if: differs from BOOL wglMakeCurrent(HDC, HGLRC) in wingdi.h, or a context becomes current with a device context other than that of this window
+- `Broiler.Native.Windows.OpenGL.WglDisplay.GetProcAddress(string)` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=Critical, Spec=none cited, `574254`, PENDING
+  - Falsified if: it returns 1, 2, 3 or -1, with which some drivers say that they do not have the command, so that a caller jumps there
+- `Broiler.Native.Windows.OpenGL.WglDisplay.Dispose()` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=High, Spec=none cited, `C02F76`, PENDING
+  - Falsified if: a second call destroys a window again, which by then can be another one with the same handle
+- `Broiler.Native.Windows.OpenGL.WglDisplay.RegisterWindowClass()` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=High, Spec=none cited, `FECED8`, PENDING
+  - Falsified if: the class is registered without CS_OWNDC (0x0020), or with a CbSize other than the size of WNDCLASSEXW
+- `Broiler.Native.Windows.OpenGL.WglDisplay.SetPixelFormat(nint)` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=High, Spec=none cited, `0E832C`, PENDING
+  - Falsified if: it returns although ChoosePixelFormat answered zero or SetPixelFormat FALSE, or it does not ask for PFD_SUPPORT_OPENGL and PFD_DRAW_TO_WINDOW
+- `Broiler.Native.Windows.OpenGL.WglDisplay.AskDriver()` in `src/Broiler.Native.Windows/OpenGL/WglDisplay.cs` - Security=Critical, Spec=none cited, `BF75E1`, PENDING
+  - Falsified if: after it returns or throws, the context that was current before is not current again, or the plain context still exists
+- `Broiler.Native.Windows.OpenGL.WglNative` in `src/Broiler.Native.Windows/OpenGL/WglNative.cs` - Security=Critical, Spec=none cited, `FA51B2`, PENDING
+  - Falsified if: an import here differs from its prototype in wingdi.h, where HDC is a pointer and BOOL is a 4-byte integer
+- `Broiler.Native.Windows.OpenGL.WglNative.PIXELFORMATDESCRIPTOR` in `src/Broiler.Native.Windows/OpenGL/WglNative.cs` - Security=High, Spec=none cited, `E88063`, PENDING
+  - Falsified if: Marshal.SizeOf is not 40, or DwFlags is not at offset 4 or DwDamageMask not at 36, the layout of PIXELFORMATDESCRIPTOR in wingdi.h
+- `Broiler.Native.Windows.OpenGL.WglNative.ChoosePixelFormat(IntPtr, in PIXELFORMATDESCRIPTOR)` in `src/Broiler.Native.Windows/OpenGL/WglNative.cs` - Security=High, Spec=none cited, `7E361F`, PENDING
+  - Falsified if: differs from int ChoosePixelFormat(HDC hdc, const PIXELFORMATDESCRIPTOR *ppfd) in wingdi.h
+- `Broiler.Native.Windows.OpenGL.WglNative.SetPixelFormat(IntPtr, int, in PIXELFORMATDESCRIPTOR)` in `src/Broiler.Native.Windows/OpenGL/WglNative.cs` - Security=High, Spec=none cited, `40DBA4`, PENDING
+  - Falsified if: differs from BOOL SetPixelFormat(HDC hdc, int format, const PIXELFORMATDESCRIPTOR *ppfd) in wingdi.h
 - `Broiler.Native.Windows.PerformanceCounterNative` in `src/Broiler.Native.Windows/PerformanceCounterNative.cs` - Security=High, Spec=none cited, `641D5D`, PENDING
   - Falsified if: either import differs from BOOL QueryPerformanceCounter(LARGE_INTEGER* lpPerformanceCount) or BOOL QueryPerformanceFrequency(LARGE_INTEGER* lpFrequency) in profileapi.h
 - `Broiler.Native.Windows.PerformanceCounterNative.QueryPerformanceCounter(out long)` in `src/Broiler.Native.Windows/PerformanceCounterNative.cs` - Security=High, Spec=none cited, `F43BED`, PENDING
@@ -1833,6 +2015,76 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a probe through IsAvailable leaves a library the process had not loaded before still mapped after the call returns, true or false
 - `Broiler.Native.NativeLibraryProbe.IsAvailable(string)` in `src/Broiler.Native/NativeLibraryProbe.cs` - Security=High, Spec=none cited, `A7B31A`, MaiRat; Fingerprint=A7B31A
   - Falsified if: the success path returns true without passing the TryLoad handle to NativeLibrary.Free, so a library the process had not loaded stays mapped
+- `Broiler.Native.OpenGLES.Generator.CSharp` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, Spec=ADR-0002, `93770D`, PENDING
+  - Falsified if: a type of C is called something in C# that the driver would read differently
+- `Broiler.Native.OpenGLES.Generator.CSharp.TypeOf(string)` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, Spec=none cited, `826107`, PENDING
+  - Falsified if: a type gets a C# type of another size or sign than the C compiler gives it with GLES3/gl3.h, such as anything but uint for GLenum
+- `Broiler.Native.OpenGLES.Generator.CSharp.ElementOf(string)` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, Spec=none cited, `6EBA02`, PENDING
+  - Falsified if: a span gets elements of another size than those that the pointer leads to
+- `Broiler.Native.OpenGLES.Generator.CSharp.IsReadOnly(string)` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, Spec=none cited, `03DCCC`, PENDING
+  - Falsified if: a pointer that the driver writes through is taken for one that it only reads
+- `Broiler.Native.OpenGLES.Generator.CSharp.PointerTypeOf(Command)` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, Spec=none cited, `9582C5`, PENDING
+  - Falsified if: the types are in another order than the parameters of the command, or the type of the answer is not the last one
+- `Broiler.Native.OpenGLES.Generator.CSharp.ReturnTypeOf(Command)` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, Spec=none cited, `07AD35`, PENDING
+  - Falsified if: an answer of the driver gets a narrower type than it has, such as int for a GLsync
+- `Broiler.Native.OpenGLES.Generator.CSharp.NativeTypeOf(string)` in `src/generators/Broiler.Native.OpenGLES.Generator/CSharp.cs` - Security=High, Spec=none cited, `4EE317`, PENDING
+  - Falsified if: a type with two stars loses one of them, or GLboolean becomes anything but one byte
+- `Broiler.Native.OpenGLES.Generator.CommandList.CommandList(Stream)` in `src/generators/Broiler.Native.OpenGLES.Generator/CommandList.cs` - Security=High, Spec=none cited, `78E2B6`, PENDING
+  - Falsified if: a parameter gets the rule of another heading than the one under which commands.json lists it
+- `Broiler.Native.OpenGLES.Generator.CommandList.RuleFor(Command, Parameter, out string)` in `src/generators/Broiler.Native.OpenGLES.Generator/CommandList.cs` - Security=High, Spec=none cited, `308DC4`, PENDING
+  - Falsified if: it answers None for a parameter that commands.json has a rule for
+- `Broiler.Native.OpenGLES.Generator.CommandList.MayBeList(Command, Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/CommandList.cs` - Security=High, Spec=none cited, `DF4ABA`, PENDING
+  - Falsified if: it answers false for a parameter that commands.json lists under withLists
+- `Broiler.Native.OpenGLES.Generator.CommandList.LengthFor(Command, Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/CommandList.cs` - Security=High, Spec=none cited, `3A0C15`, PENDING
+  - Falsified if: the words of the registry win over those of commands.json
+- `Broiler.Native.OpenGLES.Generator.FileWriter` in `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` - Security=High, Spec=ADR-0002, `84C223`, PENDING
+  - Falsified if: eng/check-gl-bindings.mjs reports a problem in the files that it writes from the pinned registry
+- `Broiler.Native.OpenGLES.Generator.FileWriter.Write()` in `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` - Security=High, Spec=none cited, `E1509D`, PENDING
+  - Falsified if: it answers with files although desktop OpenGL lacks a core command in the version that commands.json names
+- `Broiler.Native.OpenGLES.Generator.FileWriter.WriteFunctions(Command[])` in `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` - Security=High, Spec=none cited, `D670B5`, PENDING
+  - Falsified if: a field is loaded with the address of another command, or a command without a method is not named in commands.json
+- `Broiler.Native.OpenGLES.Generator.FileWriter.WriteLoading(StringBuilder, Group, Command[])` in `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` - Security=High, Spec=none cited, `89A145`, PENDING
+  - Falsified if: the place of an address in its group is not that of the command whose field gets it
+- `Broiler.Native.OpenGLES.Generator.FileWriter.LastOf(Command[], string)` in `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` - Security=High, Spec=none cited, `EBCD4D`, PENDING
+  - Falsified if: it names a version that lacks one of the commands
+- `Broiler.Native.OpenGLES.Generator.FileWriter.EndingIn(string, string, Command[], string[])` in `src/generators/Broiler.Native.OpenGLES.Generator/FileWriter.cs` - Security=High, Spec=none cited, `D86E68`, PENDING
+  - Falsified if: it names an ending with which the extension does not bring every command, or accepts a variant with other types
+- `Broiler.Native.OpenGLES.Generator.MethodWriter` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=ADR-0002, `EF1223`, PENDING
+  - Falsified if: a method that it writes hands over the address of a span whose length the driver neither learns nor may take for granted, without a mark
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.MethodWriter(CommandList, Command, string?, bool)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=none cited, `B64894`, PENDING
+  - Falsified if: the arguments of the written call are in another order than the parameters of the command
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.Lines(string)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=none cited, `3D5EFB`, PENDING
+  - Falsified if: the call to the driver is written before one of the guards, or outside of the block in which its pointers are fixed
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddCount(Parameter, List<(string Span, int Elements)>)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=none cited, `97237E`, PENDING
+  - Falsified if: the written count can be greater than what one of its spans holds
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddPointer(Parameter, bool)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=none cited, `591540`, PENDING
+  - Falsified if: a pointer is written in another way than its rule in commands.json asks for
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddDescribed(Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=none cited, `C317FF`, PENDING
+  - Falsified if: a pointer that neither the registry nor commands.json describes gets a method instead of stopping the generator
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddSpan(Parameter, string, string)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=none cited, `2543B0`, PENDING
+  - Falsified if: a pointer that the driver writes through becomes a ReadOnlySpan
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddText(Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=none cited, `383A52`, PENDING
+  - Falsified if: the written code hands over a text that did not go through NativeText
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddState(Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=none cited, `EDAF3F`, PENDING
+  - Falsified if: the written code hands over a buffer with fewer than 16 places
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddValues(Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=none cited, `F3A3C3`, PENDING
+  - Falsified if: the written code hands over a buffer with fewer than four values
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddOffset(string)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=none cited, `229579`, PENDING
+  - Falsified if: the written documentation does not say that the driver takes the offset for an address if no buffer is bound
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.AddPixels(Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=none cited, `22FB4A`, PENDING
+  - Falsified if: a span of pixels whose length the driver does not learn is written without the mark of UncheckedLength
+- `Broiler.Native.OpenGLES.Generator.MethodWriter.CountOf(Parameter)` in `src/generators/Broiler.Native.OpenGLES.Generator/MethodWriter.cs` - Security=High, Spec=none cited, `AC4F4A`, PENDING
+  - Falsified if: for a length such as count*4 it names another parameter than count, or a smaller number than 4
+- `Broiler.Native.OpenGLES.Generator.Registry` in `src/generators/Broiler.Native.OpenGLES.Generator/Registry.cs` - Security=High, Spec=ADR-0002, `AE91E4`, PENDING
+  - Falsified if: it says anything else about a command than the pinned gl.xml
+- `Broiler.Native.OpenGLES.Generator.Registry.FirstVersionWith(string, string)` in `src/generators/Broiler.Native.OpenGLES.Generator/Registry.cs` - Security=High, Spec=none cited, `9F6A94`, PENDING
+  - Falsified if: it names a version that does not have the command, or one although a later version has taken the command out
+- `Broiler.Native.OpenGLES.Generator.Registry.BroughtBy(string, string, string)` in `src/generators/Broiler.Native.OpenGLES.Generator/Registry.cs` - Security=High, Spec=none cited, `B292A2`, PENDING
+  - Falsified if: it lists a command that the extension only brings to the other kind of OpenGL
+- `Broiler.Native.OpenGLES.Generator.Registry.ReadCommand(XElement)` in `src/generators/Broiler.Native.OpenGLES.Generator/Registry.cs` - Security=High, Spec=none cited, `BEB09B`, PENDING
+  - Falsified if: the parameters are in another order than in the registry, or one is missing
+- `Broiler.Native.OpenGLES.Generator.Registry.ReadDeclaration(XElement)` in `src/generators/Broiler.Native.OpenGLES.Generator/Registry.cs` - Security=High, Spec=none cited, `1C9A01`, PENDING
+  - Falsified if: a const or a star of the declaration is lost, or the name is still part of the type
 
 ## 10. What This Record Does Not Say
 
@@ -1849,5 +2101,5 @@ An assessment is a comment, so changing one moves no fingerprint anywhere, and n
 mechanical checks that it is right; the check holds its values to their vocabularies and no
 further.
 
-1008 of the 1008 assessed units declare `Origin=AI`. Reading a declaration is the only thing
+1182 of the 1182 assessed units declare `Origin=AI`. Reading a declaration is the only thing
 that makes it read.
