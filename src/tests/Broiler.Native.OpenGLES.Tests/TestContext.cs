@@ -31,10 +31,12 @@ internal sealed class TestContext : IDisposable
         ReadOnlySpan<int> version = isDesktop
             ? [EGL_CONTEXT_MAJOR_VERSION, 4, EGL_CONTEXT_MINOR_VERSION, 3, EGL_CONTEXT_OPENGL_PROFILE_MASK, EGL_CONTEXT_OPENGL_CORE_PROFILE_BIT]
             : [EGL_CONTEXT_MAJOR_VERSION, 3, EGL_CONTEXT_MINOR_VERSION, 0];
-        Handle = display.CreateContext(Config, 0,
-        [
-            .. version, EGL_CONTEXT_OPENGL_ROBUST_ACCESS, 1, EGL_CONTEXT_OPENGL_RESET_NOTIFICATION_STRATEGY, EGL_LOSE_CONTEXT_ON_RESET,
-        ]);
+        ReadOnlySpan<int> robustness = CanBeRobust(display)
+            ? [EGL_CONTEXT_OPENGL_ROBUST_ACCESS, 1, EGL_CONTEXT_OPENGL_RESET_NOTIFICATION_STRATEGY, EGL_LOSE_CONTEXT_ON_RESET]
+            : [];
+
+        // Only a debug context has to report messages.
+        Handle = display.CreateContext(Config, 0, [.. version, .. robustness, EGL_CONTEXT_OPENGL_DEBUG, 1]);
         Must(Handle != 0, "eglCreateContext");
         if (surfaceSize is not null)
         {
@@ -45,6 +47,9 @@ internal sealed class TestContext : IDisposable
         MakeCurrent();
         Gl = GlesFunctions.LoadCurrentContext(library.GetProcAddress);
     }
+
+    /// <summary>Whether the driver can create contexts that keep to their buffers and report a reset.</summary>
+    public static bool CanBeRobust(EglDisplay display) => display.Extensions.Contains("EGL_EXT_create_context_robustness");
 
     public nint Config { get; }
 

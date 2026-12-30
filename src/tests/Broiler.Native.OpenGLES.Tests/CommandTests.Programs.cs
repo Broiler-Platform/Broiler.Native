@@ -472,12 +472,39 @@ internal sealed partial class CommandTests
 
     private void Extensions()
     {
-        // The software driver has all of these. A real one may lack some.
-        Check.That(gl.HasRobustness && gl.HasDebugOutput && gl.HasParallelCompile && gl.HasTimerQueries && gl.HasIndexedDrawBuffers && gl.HasClipControl, "The driver lacks a group.");
-        Check.Same(GL_NO_ERROR, gl.GetGraphicsResetStatus(), "Whether the driver was reset");
-        gl.MaxShaderCompilerThreadsKHR(2);
-        Is(GL_MAX_SHADER_COMPILER_THREADS_KHR, 2);
+        Group(gl.HasRobustness, "HasRobustness", () => Check.Same(GL_NO_ERROR, gl.GetGraphicsResetStatus(), "Whether the driver was reset"));
+        Group(gl.HasParallelCompile, "HasParallelCompile", () =>
+        {
+            gl.MaxShaderCompilerThreadsKHR(2);
+            Is(GL_MAX_SHADER_COMPILER_THREADS_KHR, 2);
+        });
+        Group(gl.HasTimerQueries, "HasTimerQueries", TimerQueries);
+        Group(gl.HasIndexedDrawBuffers, "HasIndexedDrawBuffers", IndexedDrawBuffers);
+        Group(gl.HasClipControl, "HasClipControl", () =>
+        {
+            gl.ClipControl(GL_UPPER_LEFT, GL_ZERO_TO_ONE);
+            Is(GL_CLIP_ORIGIN, GL_UPPER_LEFT);
+            Is(GL_CLIP_DEPTH_MODE, GL_ZERO_TO_ONE);
+        });
+        Group(gl.HasDebugOutput, "HasDebugOutput", DebugOutput);
+    }
 
+    /// <summary>The software driver in CI has all these groups. A real one may lack some, which is no mistake.</summary>
+    private void Group(bool isThere, string flag, Action run)
+    {
+        if (isThere)
+        {
+            run();
+            Works($"the commands behind {flag}");
+            return;
+        }
+
+        Check.That(!gl.GetString(GL_RENDERER)!.Contains("llvmpipe", StringComparison.Ordinal), $"{flag} is false, although Mesa's software driver has these commands.");
+        Console.WriteLine($"  not tested: this driver does not have the commands behind {flag}");
+    }
+
+    private void TimerQueries()
+    {
         var query = new uint[1];
         gl.GenQueries(query);
         gl.QueryCounter(query[0], GL_TIMESTAMP);
@@ -486,7 +513,10 @@ internal sealed partial class CommandTests
         var signed = new long[1];
         gl.GetQueryObjecti64v(query[0], GL_QUERY_RESULT, signed);
         Check.That(time[0] > 0 && signed[0] == (long)time[0], "The time is missing.");
+    }
 
+    private void IndexedDrawBuffers()
+    {
         gl.Enablei(GL_BLEND, 1);
         Check.That(gl.IsEnabledi(GL_BLEND, 1) && !gl.IsEnabledi(GL_BLEND, 0), "The wrong buffer blends.");
         gl.Disablei(GL_BLEND, 1);
@@ -504,25 +534,24 @@ internal sealed partial class CommandTests
         var mask = new int[4];
         gl.GetIntegeri_v(GL_COLOR_WRITEMASK, 1, mask);
         Check.Same([1, 0, 1, 0], mask, "The mask of the second buffer");
-
-        gl.ClipControl(GL_UPPER_LEFT, GL_ZERO_TO_ONE);
-        Is(GL_CLIP_ORIGIN, GL_UPPER_LEFT);
-        Is(GL_CLIP_DEPTH_MODE, GL_ZERO_TO_ONE);
-        Works("the extensions");
-        DebugOutput();
     }
 
     private void DebugOutput()
     {
+        uint[] sources = new uint[3], types = new uint[3], ids = new uint[3], severities = new uint[3];
+        var lengths = new int[3];
+        var messages = new byte[4096];
         gl.Enable(GL_DEBUG_OUTPUT);
         gl.Enable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
         gl.DebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, [], false);
         gl.DebugMessageControl(GL_DEBUG_SOURCE_APPLICATION, GL_DEBUG_TYPE_MARKER, GL_DONT_CARE, [42], true);
+        while (gl.GetDebugMessageLog(sources, types, ids, severities, lengths, messages) > 0)
+        {
+            // What the driver has said by itself until now.
+        }
+
         gl.DebugMessageInsert(GL_DEBUG_SOURCE_APPLICATION, GL_DEBUG_TYPE_MARKER, 41, GL_DEBUG_SEVERITY_NOTIFICATION, "not wanted");
         gl.DebugMessageInsert(GL_DEBUG_SOURCE_APPLICATION, GL_DEBUG_TYPE_MARKER, 42, GL_DEBUG_SEVERITY_NOTIFICATION, "Größe");
-        uint[] sources = new uint[3], types = new uint[3], ids = new uint[3], severities = new uint[3];
-        var lengths = new int[3];
-        var messages = new byte[256];
         Check.Same(1u, gl.GetDebugMessageLog(sources, types, ids, severities, lengths, messages), "The number of messages");
         Check.Same([GL_DEBUG_SOURCE_APPLICATION, GL_DEBUG_TYPE_MARKER, 42, GL_DEBUG_SEVERITY_NOTIFICATION], [sources[0], types[0], ids[0], severities[0]], "The message");
         Check.Same("Größe\0", Encoding.UTF8.GetString(messages, 0, lengths[0]), "The text of the message");
@@ -534,7 +563,6 @@ internal sealed partial class CommandTests
         gl.DebugMessageCallback(0, 0);
         GC.KeepAlive(callback);
         Check.Same("42 called 7", heard, "What the driver called with");
-        Works("the messages");
     }
 
     private delegate void SetFloats(int place, ReadOnlySpan<float> values);

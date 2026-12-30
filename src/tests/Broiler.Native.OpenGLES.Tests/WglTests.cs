@@ -43,15 +43,19 @@ internal static class WglTests
         return display!;
     }
 
-    /// <summary>What the tests of the commands ask for: OpenGL 4.3 without what is outdated, and robust if possible.</summary>
+    /// <summary>
+    /// What the tests of the commands ask for: OpenGL 4.3 without what is outdated, with messages, and robust
+    /// if possible.
+    /// </summary>
     public static int[] Attributes(WglDisplay display)
     {
         var attributes = new List<int>
         {
             WGL_CONTEXT_MAJOR_VERSION_ARB, 4, WGL_CONTEXT_MINOR_VERSION_ARB, 3, WGL_CONTEXT_PROFILE_MASK_ARB, WGL_CONTEXT_CORE_PROFILE_BIT_ARB,
         };
+        attributes.AddRange([WGL_CONTEXT_FLAGS_ARB, WGL_CONTEXT_DEBUG_BIT_ARB | (display.HasRobustness ? WGL_CONTEXT_ROBUST_ACCESS_BIT_ARB : 0)]);
         if (display.HasRobustness)
-            attributes.AddRange([WGL_CONTEXT_FLAGS_ARB, WGL_CONTEXT_ROBUST_ACCESS_BIT_ARB, WGL_CONTEXT_RESET_NOTIFICATION_STRATEGY_ARB, WGL_LOSE_CONTEXT_ON_RESET_ARB]);
+            attributes.AddRange([WGL_CONTEXT_RESET_NOTIFICATION_STRATEGY_ARB, WGL_LOSE_CONTEXT_ON_RESET_ARB]);
         return [.. attributes];
     }
 
@@ -85,7 +89,7 @@ internal static class WglTests
         Check.Same((int)GL_CONTEXT_CORE_PROFILE_BIT, profile[0], "The profile");
         if (!display.HasRobustness)
         {
-            Console.WriteLine("  the driver cannot create robust contexts");
+            Console.WriteLine("  not tested: the driver cannot create robust contexts");
             return;
         }
 

@@ -3,7 +3,6 @@ using Broiler.Native.OpenGLES;
 using Broiler.Native.OpenGLES.Tests;
 using Broiler.Native.Windows.OpenGL;
 using static Broiler.Native.OpenGLES.EglConstants;
-using static Broiler.Native.OpenGLES.GlesConstants;
 
 // Without a driver, the tests that need one are left out and say so. With this variable they fail
 // instead, so that a build machine cannot lose its driver without anybody noticing.
@@ -89,7 +88,6 @@ void TestCommands(string kind, Action<Action<GlesFunctions>> withContext)
 {
     foreach ((string name, Action<CommandTests> run) in CommandTests.All)
         Run($"{kind}: {name}", () => withContext(gl => run(new CommandTests(gl))));
-    withContext(gl => Console.WriteLine($"  {kind} {gl.Version} from {gl.GetString(GL_RENDERER)}"));
 }
 
 void Run(string name, Action run)

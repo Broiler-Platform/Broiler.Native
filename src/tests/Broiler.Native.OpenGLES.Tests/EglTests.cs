@@ -49,6 +49,13 @@ internal sealed class EglTests(GlesLibrary library, EglDisplay display)
             Check.Same(context.Handle, library.Egl.GetCurrentContext(), "The current context");
             Check.Same(display.Handle, library.Egl.GetCurrentDisplay(), "The current display");
             Check.Same(isDesktop, context.Gl.IsDesktop, "The kind of the context");
+            Check.Same(GL_NO_ERROR, context.Gl.GetError(), "The error");
+            if (!TestContext.CanBeRobust(display))
+            {
+                Console.WriteLine("  not tested: the driver cannot create robust contexts");
+                continue;
+            }
+
             Check.That(context.Gl.HasRobustness, "The context does not report a reset.");
             var values = new int[1];
             context.Gl.GetIntegerv(0x90F3, values); // GL_CONTEXT_ROBUST_ACCESS
@@ -226,8 +233,12 @@ internal sealed class EglTests(GlesLibrary library, EglDisplay display)
         {
             File.Copy(original, Path.Combine(folder, "libEGL.so.1"));
             GlesLibrary copy = GlesLibrary.OpenFrom(folder);
+
+            // Both copies talk to the same driver, and the driver remembers which interface was bound last. The
+            // copy does not hear of that, so the original has to leave it as the copy believes it to be.
+            library.Egl.BindAPI(EGL_OPENGL_ES_API);
             using (var context = new TestContext(copy, copy.Egl.OpenPlatformDisplay(EGL_PLATFORM_SURFACELESS_MESA), isDesktop: false))
-                Check.Same(GL_NO_ERROR, context.Gl.GetError(), "The error");
+                Check.That(!context.Gl.IsDesktop && context.Gl.GetError() == GL_NO_ERROR, "The copy does not work.");
             Check.That(File.ReadAllText("/proc/self/maps").Contains(folder, StringComparison.Ordinal), "The library did not come from the folder.");
         }
         finally
