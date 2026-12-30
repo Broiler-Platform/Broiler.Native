@@ -22,35 +22,25 @@ internal static class WglTests
         ("what was current stays current", Current),
     ];
 
-    /// <summary>
-    /// Opens the display while other files named <c>opengl32.dll</c> lie on the search path. They are copies
-    /// of a real library, so they would be loaded if they were found.
-    /// </summary>
+    /// <summary>Opens the display while decoys of <c>opengl32.dll</c> lie on the search path.</summary>
     public static WglDisplay OpenBetweenDecoys()
     {
-        string folder = Directory.CreateTempSubdirectory("broiler-decoys-").FullName;
-        string before = Environment.CurrentDirectory;
-        string? path = Environment.GetEnvironmentVariable("PATH");
-        string[] decoys = [Path.Combine(folder, "opengl32.dll"), Path.Combine(AppContext.BaseDirectory, "opengl32.dll")];
-        try
+        WglDisplay? display = null;
+        Decoys.With(["opengl32.dll"], () =>
         {
-            foreach (string decoy in decoys)
-                File.Copy(Path.Combine(Environment.SystemDirectory, "version.dll"), decoy, overwrite: true);
-            Environment.CurrentDirectory = folder;
-            Environment.SetEnvironmentVariable("PATH", $"{folder};{path}");
-            return WglDisplay.Open();
-        }
-        finally
-        {
-            Environment.CurrentDirectory = before;
-            Environment.SetEnvironmentVariable("PATH", path);
-            using var process = Process.GetCurrentProcess();
-            string[] loaded = [.. process.Modules.Cast<ProcessModule>().Select(module => module.FileName).Where(file => Path.GetFileName(file).Equals("opengl32.dll", StringComparison.OrdinalIgnoreCase))];
-            foreach (string decoy in decoys)
-                File.Delete(decoy);
-            Directory.Delete(folder);
-            Check.That(loaded.Length > 0 && loaded.All(file => file.StartsWith(Environment.SystemDirectory, StringComparison.OrdinalIgnoreCase)), $"The library came from {string.Join(" and ", loaded)}.");
-        }
+            try
+            {
+                display = WglDisplay.Open();
+            }
+            finally
+            {
+                using var process = Process.GetCurrentProcess();
+                string[] loaded = [.. process.Modules.Cast<ProcessModule>().Select(module => module.FileName)
+                    .Where(file => Path.GetFileName(file).Equals("opengl32.dll", StringComparison.OrdinalIgnoreCase))];
+                Check.That(loaded.Length > 0 && loaded.All(file => file.StartsWith(Environment.SystemDirectory, StringComparison.OrdinalIgnoreCase)), $"The library came from {string.Join(" and ", loaded)}.");
+            }
+        });
+        return display!;
     }
 
     /// <summary>What the tests of the commands ask for: OpenGL 4.3 without what is outdated, and robust if possible.</summary>

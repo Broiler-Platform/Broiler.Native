@@ -11,7 +11,7 @@ internal static class LoadingTests
 {
     public static readonly (string Name, Action Run)[] All =
     [
-        ("libraries on the search path are not taken for the driver", Decoys),
+        ("libraries on the search path are not taken for the driver", SystemDriver),
         ("a library comes from a folder that is named, or not at all", Folders),
         ("a lookup that is not one of OpenGL is refused", () =>
             Check.Fails<GlesException>(() => GlesFunctions.LoadCurrentContext(_ => 0), "does not find glGetString")),
@@ -41,43 +41,29 @@ internal static class LoadingTests
     ];
 
     /// <summary>
-    /// Puts a library that is not a driver next to the application and into the current folder. This has to
-    /// run before anything else opens the driver, because the system finds a loaded library again by name.
+    /// This has to run before anything else opens the driver, because the system finds a loaded library
+    /// again by its name.
     /// </summary>
-    private static void Decoys()
+    private static void SystemDriver()
     {
         if (!OperatingSystem.IsLinux())
             return;
-        string library = File.ReadLines("/proc/self/maps").Select(line => line[(line.LastIndexOf(' ') + 1)..])
-            .First(path => Path.GetFileName(path).StartsWith("libm.so", StringComparison.Ordinal) || Path.GetFileName(path).StartsWith("libm-", StringComparison.Ordinal));
-        string before = Environment.CurrentDirectory;
-        string folder = Directory.CreateTempSubdirectory("broiler-decoys-").FullName;
-        string[] decoys = [.. new[] { "libEGL.so.1", "libEGL.so" }.SelectMany(name => new[] { Path.Combine(folder, name), Path.Combine(AppContext.BaseDirectory, name) })];
-        try
+        Decoys.With(["libEGL.so.1", "libEGL.so"], () =>
         {
-            foreach (string decoy in decoys)
-                File.Copy(library, decoy, overwrite: true);
-            Environment.CurrentDirectory = folder;
             GlesLibrary.TryOpenSystem(out _, out string diagnostic);
             Check.That(!diagnostic.Contains("lacks", StringComparison.Ordinal), $"A decoy was loaded: {diagnostic}");
-        }
-        finally
-        {
-            Environment.CurrentDirectory = before;
-            foreach (string decoy in decoys)
-                File.Delete(decoy);
-            Directory.Delete(folder);
-        }
+        });
     }
 
     private static void Folders()
     {
         Check.Fails<ArgumentException>(() => GlesLibrary.OpenFrom("drivers"), "absolute path");
+        string name = OperatingSystem.IsWindows() ? "libEGL.dll" : "libEGL.so.1";
         string folder = Directory.CreateTempSubdirectory("broiler-empty-").FullName;
         try
         {
-            Check.Fails<GlesException>(() => GlesLibrary.OpenFrom(folder), "no EGL library", folder);
-            string broken = Path.Combine(folder, OperatingSystem.IsWindows() ? "libEGL.dll" : "libEGL.so.1");
+            Decoys.With([name], () => Check.Fails<GlesException>(() => GlesLibrary.OpenFrom(folder), "no EGL library", folder));
+            string broken = Path.Combine(folder, name);
             File.WriteAllText(broken, "This is not a library.");
             Check.Fails<GlesException>(() => GlesLibrary.OpenFrom(folder), "cannot be loaded", broken);
         }
