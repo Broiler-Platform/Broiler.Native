@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>OpenGL ES 3.0 and EGL bindings for Linux, Android, and Windows, with spans in place of pointers.</Description>
+    <PackageTags>$(PackageTags);opengl;opengles;gles;egl;webgl</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Broiler.Native/Broiler.Native.csproj" />
+  </ItemGroup>
+</Project>

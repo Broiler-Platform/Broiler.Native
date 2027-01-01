@@ -2,7 +2,10 @@
   <Project Path="src/Broiler.Native.All/Broiler.Native.All.csproj" />
   <Project Path="src/Broiler.Native.Android/Broiler.Native.Android.csproj" />
   <Project Path="src/Broiler.Native.Linux/Broiler.Native.Linux.csproj" />
+  <Project Path="src/Broiler.Native.OpenGLES/Broiler.Native.OpenGLES.csproj" />
   <Project Path="src/Broiler.Native.Windows/Broiler.Native.Windows.csproj" />
   <Project Path="src/Broiler.Native/Broiler.Native.csproj" />
+  <Project Path="src/generators/Broiler.Native.OpenGLES.Generator/Broiler.Native.OpenGLES.Generator.csproj" />
+  <Project Path="src/tests/Broiler.Native.OpenGLES.Tests/Broiler.Native.OpenGLES.Tests.csproj" />
   <Project Path="src/tests/Broiler.Native.Tests/Broiler.Native.Tests.csproj" />
 </Solution>

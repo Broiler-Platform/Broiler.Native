@@ -75,6 +75,16 @@ Graphics. Associated native driver descriptions and native exceptions move here.
 | Native scanner support (WIA / SANE) | `src/Broiler.Native.Windows/Wia/WindowsWiaNative.cs`, `src/Broiler.Native.Linux/Scanner/LinuxSaneNative.cs` |
 | Media Foundation shared attributes & platform startup | `src/Broiler.Native.Windows/MediaFoundation/IMFAttributes.cs`, `src/Broiler.Native.Windows/MediaFoundation/MediaFoundationPlatformNative.cs` |
 
+These bindings did not come from another component. They were written here:
+
+| Source | What it binds |
+| --- | --- |
+| `src/Broiler.Native.OpenGLES/Generated/` | The commands and constants of OpenGL ES 3.0 and of eight groups of extensions, from `gl.xml` |
+| `src/Broiler.Native.OpenGLES/EglFunctions.cs`, `EglDisplay.cs`, `EglConstants.cs` | EGL: displays, contexts without a window, fences, shared pictures |
+| `src/Broiler.Native.Windows/OpenGL/` | WGL: a hidden window, pixel formats, contexts with attributes |
+
+EGL surfaces for windows stay in `LinuxEglNative` and `AndroidEglNative`, where the presenters use them.
+
 Additional consolidation:
 
 - Windows demo and test imports now reuse `WindowNative`, including caption reads

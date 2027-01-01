@@ -57,8 +57,32 @@ jobs:
           fi
           dotnet build Broiler.Native.slnx -c Release --nologo "${args[@]}"
 
+      # Without a driver and a display the OpenGL tests skip themselves. Here they have to run.
+      - name: Set up a software OpenGL driver and a virtual display
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends libegl1 xvfb clang zlib1g-dev
+          Xvfb :99 -noreset -screen 0 1280x1024x24 &> /dev/null &
+          printf '%s\n' DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 BROILER_REQUIRE_OPENGL=1 >> "$GITHUB_ENV"
+
       - name: Test
         run: bash ./eng/run-tests.sh Release
+
+      # The files are checked in. The generator must still write the same ones, and a second reader of the
+      # Khronos registry must agree with them.
+      - name: Check the generated OpenGL ES bindings
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          node eng/fetch-gl-registry.mjs
+          dotnet run --project src/generators/Broiler.Native.OpenGLES.Generator -c Release --no-build -- --check
+          node eng/check-gl-bindings.mjs
+
+      - name: Test the OpenGL ES bindings with Native AOT and trimming
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          dotnet publish src/tests/Broiler.Native.OpenGLES.Tests -c Release -r linux-x64 --nologo -p:TreatWarningsAsErrors=true -o "$RUNNER_TEMP/aot"
+          "$RUNNER_TEMP/aot/Broiler.Native.OpenGLES.Tests"
 
       - name: Pack and verify every package
         if: matrix.os == 'windows-latest'

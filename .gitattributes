@@ -1,3 +1,6 @@
 # Shell scripts must keep LF endings wherever they are checked out; CI runs
 # eng/run-tests.sh on a Linux host, where a CR would break every line.
 *.sh text eol=lf
+
+# Written by src/generators/Broiler.Native.OpenGLES.Generator. Review that and its input instead.
+src/Broiler.Native.OpenGLES/Generated/*.cs linguist-generated=true

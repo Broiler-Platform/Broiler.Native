@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- The tests call every command. That they need no unsafe code for it is part of what they show. -->
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Broiler.Native.OpenGLES/Broiler.Native.OpenGLES.csproj" />
+    <ProjectReference Include="../../Broiler.Native.Linux/Broiler.Native.Linux.csproj" />
+    <ProjectReference Include="../../Broiler.Native.Windows/Broiler.Native.Windows.csproj" />
+  </ItemGroup>
+</Project>
